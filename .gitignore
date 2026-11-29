@@ -1,0 +1,21 @@
+# Binary-only distribution repository - never commit source code or build artifacts
+*.rs
+Cargo.toml
+Cargo.lock
+src/
+rust_ext/
+target/
+*.pdb
+*.d
+*.key
+*.pdf
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Local license certificates and generated outputs
+fluxxy.lic
+*.fxm
+*_summary.csv
+sim_out.json
+infer_out.json
