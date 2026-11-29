@@ -84,13 +84,14 @@ p.write_text(txt, encoding="utf-8")
             echo "ver=${CUR_VER}" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Publish GitHub Release with SHA256 checksums
+      - name: Build structured release notes & publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
           TAG="${{ steps.ver.outputs.tag }}"
+          VER="${{ steps.ver.outputs.ver }}"
           ASSETS=()
           [ -f fluxxy.exe ] && ASSETS+=(fluxxy.exe)
           shopt -s nullglob
@@ -101,10 +102,32 @@ p.write_text(txt, encoding="utf-8")
           sha256sum "${ASSETS[@]}" > SHA256SUMS.txt
           ASSETS+=(SHA256SUMS.txt)
 
+          WHL_NAME="${WHLS[0]:-dist/fluxxy-${VER}-cp39-abi3-win_amd64.whl}"
+          {
+            echo "## FLUXXY ${TAG}"
+            echo ""
+            echo "Pure-Rust $^{13}\\text{C}$-MFA & Simulation-Based Inference engine (Windows x86_64 CLI + \`cp39-abi3\` wheel)."
+            echo ""
+            echo "### Quick Install (Windows)"
+            echo '```powershell'
+            echo "pip install ${WHL_NAME}"
+            echo '.\fluxxy.exe gpu'
+            echo '```'
+            echo ""
+            echo "### Artifact Checksums (SHA-256)"
+            echo "| Artifact | SHA-256 |"
+            echo "|---|---|"
+            while read -r sum fname; do
+              echo "| \`${fname}\` | \`${sum}\` |"
+            done < SHA256SUMS.txt
+          } > RELEASE_NOTES.md
+
           if gh release view "${TAG}" >/dev/null 2>&1; then
             gh release upload "${TAG}" "${ASSETS[@]}" --clobber
+            gh release edit "${TAG}" --notes-file RELEASE_NOTES.md
           else
             gh release create "${TAG}" "${ASSETS[@]}" \
               --title "FLUXXY ${TAG}" \
+              --notes-file RELEASE_NOTES.md \
               --generate-notes
           fi
