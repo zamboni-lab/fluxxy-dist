@@ -1,6 +1,6 @@
 # FLUXXY (`fluxxy`) — Pure-Rust $^{13}\text{C}$-Metabolic Flux Analysis & Simulation-Based Inference
 
-Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.0`), a pure-Rust engine for Elementary Metabolite Unit (EMU) $^{13}\text{C}$-MFA and Simulation-Based Inference (SBI) with a thin ABI3 Python wrapper (`cp39-abi3-win_amd64`) and standalone CLI (`fluxxy.exe`).
+Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.1`), a pure-Rust engine for Elementary Metabolite Unit (EMU) $^{13}\text{C}$-MFA and Simulation-Based Inference (SBI) with a thin ABI3 Python wrapper (`cp39-abi3-win_amd64`) and standalone CLI (`fluxxy.exe`).
 
 **Zero heavy Python ML dependencies** — all FluxML parsing (including symmetric pool scrambling), linear programming (FVA), polytope ellipsoid rounding, Tarjan SCC block-triangular multi-threaded EMU cascades with multi-tracer LU reuse, NIST natural isotope correction, Hit-and-Run MCMC, adaptive SMC, `PolytopeBijector`, Optimal-Transport Flow Matching (`FMPE`), Conditional Coupling Normalizing Flows (`Flow`), and optional pure-Rust **WebGPU (`wgpu` Vulkan/DX12)** GPU compute kernels execute natively in Rust.
 
@@ -9,7 +9,7 @@ Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.0`), a pure-Rust e
 ## Distribution Contents
 
 - **`fluxxy.exe`**: Standalone hardened Windows CLI executable (zero runtime dependencies).
-- **`dist/fluxxy-1.0.0-cp39-abi3-win_amd64.whl`**: Binary ABI3 Python wheel compatible with **Python 3.9–3.14** on 64-bit Windows (requires only `numpy` and `pandas`).
+- **`dist/fluxxy-1.0.1-cp39-abi3-win_amd64.whl`**: Binary ABI3 Python wheel compatible with **Python 3.9–3.14** on 64-bit Windows (requires only `numpy` and `pandas`).
 - **`examples/`**: Runnable Python/CLI examples and standard `13CFLUX2` FluxML (`.fml`) networks (`spiro.fml`, `ecoli_model_level_3.fml`).
 
 ---
@@ -21,7 +21,7 @@ Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.0`), a pure-Rust e
 ```powershell
 git clone https://github.com/zamboni-lab/fluxxy-dist.git
 cd fluxxy-dist
-pip install dist\fluxxy-1.0.0-cp39-abi3-win_amd64.whl
+pip install dist\fluxxy-1.0.1-cp39-abi3-win_amd64.whl
 ```
 
 ### 2. Standalone CLI (`fluxxy.exe`)

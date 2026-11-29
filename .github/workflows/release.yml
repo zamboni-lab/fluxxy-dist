@@ -1,0 +1,110 @@
+name: Release Patch & Publish Binaries
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Ensure patch tag on pushed commit
+        id: ver
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          if [ -f VERSION ]; then
+            CUR_VER="$(tr -d ' \t\r\n' < VERSION)"
+          else
+            CUR_VER="1.0.0"
+          fi
+          HEAD_SHA="$(git rev-parse HEAD)"
+          CUR_TAG="v${CUR_VER}"
+
+          if git rev-parse -q --verify "refs/tags/${CUR_TAG}" >/dev/null 2>&1; then
+            TAG_SHA="$(git rev-list -n 1 "${CUR_TAG}")"
+            if [ "${TAG_SHA}" = "${HEAD_SHA}" ]; then
+              echo "Tag ${CUR_TAG} already points to HEAD; releasing ${CUR_TAG}."
+              echo "tag=${CUR_TAG}" >> "$GITHUB_OUTPUT"
+              echo "ver=${CUR_VER}" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
+            NEW_VER="$(python3 -c '
+import sys
+maj, min_, pat = (int(x) for x in sys.argv[1].split("."))
+print(f"{maj}.{min_}.{pat + 1}")
+' "${CUR_VER}")"
+            NEW_TAG="v${NEW_VER}"
+            while git rev-parse -q --verify "refs/tags/${NEW_TAG}" >/dev/null 2>&1; do
+              NEW_VER="$(python3 -c '
+import sys
+maj, min_, pat = (int(x) for x in sys.argv[1].split("."))
+print(f"{maj}.{min_}.{pat + 1}")
+' "${NEW_VER}")"
+              NEW_TAG="v${NEW_VER}"
+            done
+
+            printf "%s\n" "${NEW_VER}" > VERSION
+            if [ -f README.md ]; then
+              python3 -c '
+import pathlib, re, sys
+p = pathlib.Path("README.md")
+txt = p.read_text(encoding="utf-8")
+txt = re.sub(r"(\*\*FLUXXY\*\*\s*\(`v)\d+\.\d+\.\d+(`\))", rf"\g<1>{sys.argv[1]}\g<2>", txt)
+p.write_text(txt, encoding="utf-8")
+' "${NEW_VER}"
+              git add VERSION README.md
+            else
+              git add VERSION
+            fi
+
+            git commit -m "chore(release): bump patch to ${NEW_TAG} [skip ci]"
+            git tag -a "${NEW_TAG}" -m "FLUXXY ${NEW_TAG}"
+            git push origin HEAD:main "refs/tags/${NEW_TAG}"
+            echo "tag=${NEW_TAG}" >> "$GITHUB_OUTPUT"
+            echo "ver=${NEW_VER}" >> "$GITHUB_OUTPUT"
+          else
+            git tag -a "${CUR_TAG}" -m "FLUXXY ${CUR_TAG}"
+            git push origin "refs/tags/${CUR_TAG}"
+            echo "tag=${CUR_TAG}" >> "$GITHUB_OUTPUT"
+            echo "ver=${CUR_VER}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish GitHub Release with SHA256 checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.ver.outputs.tag }}"
+          ASSETS=()
+          [ -f fluxxy.exe ] && ASSETS+=(fluxxy.exe)
+          shopt -s nullglob
+          WHLS=(dist/fluxxy-*.whl)
+          if [ ${#WHLS[@]} -gt 0 ]; then
+            ASSETS+=("${WHLS[@]}")
+          fi
+          sha256sum "${ASSETS[@]}" > SHA256SUMS.txt
+          ASSETS+=(SHA256SUMS.txt)
+
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${ASSETS[@]}" --clobber
+          else
+            gh release create "${TAG}" "${ASSETS[@]}" \
+              --title "FLUXXY ${TAG}" \
+              --generate-notes
+          fi
