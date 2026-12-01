@@ -1,8 +1,6 @@
-# FLUXXY (`fluxxy`) — Pure-Rust $^{13}\text{C}$ / INST-MFA & GPU Simulation-Based Inference
+# FLUXXY — 13C Metabolic flux analysis, stationary and instationary
 
-Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.3`), a pure-Rust engine for steady-state and Isotopically Non-Stationary $^{13}\text{C}$-Metabolic Flux Analysis (`INST-MFA`) and Simulation-Based Inference (SBI), distributed with a thin ABI3 Python wheel (`cp39-abi3-win_amd64`) and a standalone CLI (`fluxxy.exe`).
-
-**Zero heavy Python ML dependencies** — FluxML Level 1/2/3 parsing (including symmetric pool scrambling, `<msms>`, `<fluxmeasurement>`, `<poolsizemeasurement>`, lumped co-eluting pools, and `13C`/`15N`/`2H` natural abundances), parallel `microlp` LP FVA, polytope ellipsoid rounding, Tarjan SCC block-triangular EMU cascades, stiff L-stable `SDIRK3(2)` `INST-MFA` ODE-EMU integration, Hit-and-Run MCMC, adaptive SMC, `PolytopeBijector`, multi-start MAP/$\chi^2$ fitting, Optimal-Transport Flow Matching (`FMPE`), Rational-Quadratic Spline Normalizing Flows (`Flow`), Posterior Predictive Checks (`PPC`), Simulation-Based Calibration (`SBC`), Fisher Information tracer experimental design (`OED`), and pure-Rust **WebGPU (`wgpu` Vulkan/DX12)** GPU compute kernels all execute natively in Rust.
+Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.3`), a pure-Rust engine for steady-state and Isotopically Non-Stationary $^{13}\text{C}$-Metabolic Flux Analysis and Simulation-Based Inference (SBI), distributed with a thin ABI3 Python wheel (`cp39-abi3-win_amd64`) and a standalone CLI (`fluxxy.exe`).
 
 ---
 
