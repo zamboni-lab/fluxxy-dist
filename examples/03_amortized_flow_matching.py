@@ -1,4 +1,4 @@
-"""03_amortized_flow_matching.py — Train a pure-Rust OT Flow Matching estimator once and reuse."""
+"""03_amortized_flow_matching.py — Train an amortized Flow Matching estimator once and reuse."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import fluxxy
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="FLUXXY pure-Rust amortized Flow Matching demo.")
+    parser = argparse.ArgumentParser(description="FLUXXY amortized Flow Matching demo.")
     parser.add_argument("--method", default="fmpe", choices=["fmpe", "flow"], help="Neural SBI method")
     parser.add_argument("--num-sims", type=int, default=600, help="Prior simulations for training")
     parser.add_argument("--epochs", type=int, default=25, help="Training epochs")
@@ -28,7 +28,7 @@ def main(argv=None) -> int:
     try:
         t0 = time.perf_counter()
         est = prob.fit_amortized(method=args.method, num_simulations=args.num_sims, epochs=args.epochs)
-        print(f"Trained pure-Rust {args.method.upper()} estimator in {time.perf_counter() - t0:.2f} s")
+        print(f"Trained {args.method.upper()} estimator in {time.perf_counter() - t0:.2f} s")
 
         prior_flux = prob.sample_prior(n=args.n_cohort)
         x_cohort = prob.simulate(prior_flux, n_obs=1)

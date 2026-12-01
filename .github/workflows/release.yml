@@ -106,7 +106,7 @@ p.write_text(txt, encoding="utf-8")
           {
             echo "## FLUXXY ${TAG}"
             echo ""
-            echo "Pure-Rust $^{13}\\text{C}$-MFA & Simulation-Based Inference engine (Windows x86_64 CLI + \`cp39-abi3\` wheel)."
+            echo "High-performance $^{13}\\text{C}$-MFA & Simulation-Based Inference engine (Windows x86_64 CLI + Python wheel)."
             echo ""
             echo "### Quick Install (Windows)"
             echo '```powershell'

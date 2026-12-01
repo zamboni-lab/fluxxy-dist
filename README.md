@@ -1,13 +1,15 @@
 # FLUXXY — 13C Metabolic flux analysis, stationary and instationary
 
-Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.3`), a pure-Rust engine for steady-state and Isotopically Non-Stationary $^{13}\text{C}$-Metabolic Flux Analysis and Simulation-Based Inference (SBI), distributed with a thin ABI3 Python wheel (`cp39-abi3-win_amd64`) and a standalone CLI (`fluxxy.exe`).
+Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.7`), a fast native engine for steady-state and Isotopically Non-Stationary $^{13}\text{C}$-Metabolic Flux Analysis (`INST-MFA`) and Simulation-Based Inference (SBI), distributed with a Python wheel (`cp39-abi3-win_amd64`) and a standalone CLI (`fluxxy.exe`).
+
+**Minimal Python dependencies** — requires only `numpy` and `pandas` (no PyTorch, COBRApy, `libsbml`, or `sbi` required). Supports FluxML Level 1/2/3 import/export (`from_fluxml`, `to_fluxml`), Anna JSON (`from_anna_json`, `to_anna_json`), SBML/COBRApy (`from_sbml`, `from_cobra`), IsoCor TSV / El-MAVEN CSV / MDV tables (`load_isocor_tsv`, `load_elmaven_csv`, `load_mdv_table`), Flux Variability Analysis (`fva`), steady-state and `INST-MFA` simulation (dynamic wash-in, growth dilution, inactive dilution pools, dual `13C × 15N`), thermodynamic priors, multi-start MAP/$\chi^2$ fitting (`fit_map`), exact profile-likelihood 95% CIs (`profile_likelihood`), MCMC, SMC, Flow Matching (`fmpe`), Normalizing Flows (`flow`), sequential SBI (`fit_sequential`), automatic solver selection (`method="auto"`), Bayesian model & condition comparison (`compare_models`, `compare_conditions`), Posterior Predictive Checks (`ppc`), Simulation-Based Calibration (`calibrate`), experimental design (`design`), interactive HTML reports (`plot_inst_fit_html`, `plot_condition_diff_html`, `plot_ppc_html`, `plot_sbc_html`, `plot_pathway_html`), Escher JSON export, and automatic GPU/CPU execution.
 
 ---
 
 ## Distribution Contents
 
-- **`fluxxy.exe`**: Standalone hardened Windows CLI executable (zero runtime dependencies).
-- **`dist/fluxxy-1.0.3-cp39-abi3-win_amd64.whl`**: Binary ABI3 Python wheel compatible with **Python 3.9–3.14** on 64-bit Windows (requires only `numpy` and `pandas`).
+- **`fluxxy.exe`**: Standalone Windows CLI executable (zero runtime dependencies).
+- **`dist/fluxxy-1.0.7-cp39-abi3-win_amd64.whl`**: Binary Python wheel compatible with **Python 3.9–3.14** on 64-bit Windows (requires only `numpy` and `pandas`).
 - **`examples/`**: Runnable Python/CLI examples and standard `13CFLUX2` FluxML (`.fml`) networks (`spiro.fml`, `ecoli_model_level_3.fml`).
 
 ---
@@ -19,7 +21,7 @@ Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.3`), a pure-Rust e
 ```powershell
 git clone https://github.com/zamboni-lab/fluxxy-dist.git
 cd fluxxy-dist
-pip install dist\fluxxy-1.0.3-cp39-abi3-win_amd64.whl
+pip install dist\fluxxy-1.0.7-cp39-abi3-win_amd64.whl
 ```
 
 ### 2. Standalone CLI (`fluxxy.exe`)
@@ -28,35 +30,33 @@ Run `.\fluxxy.exe` directly from the repository folder (no Python installation r
 
 ---
 
-## GPU Performance (`wgpu` Vulkan / DX12)
+## Performance Benchmarks
 
-FLUXXY automatically enumerates hardware adapters, selects flagship GPUs cleanly (`FLUXXY_GPU_INDEX` or `FLUXXY_GPU="6000"` can override selection), caches static network topologies/weights in VRAM, and executes coalesced shared-memory `16×16` tiled SGEMM kernels + resident-VRAM training.
+With `--device auto` (default), small interactive runs execute on CPU while large simulation and inference batches automatically offload to available GPUs (`FLUXXY_GPU_INDEX` or `FLUXXY_GPU` can override device selection).
 
-Measured release workstation benchmarks (`ecoli_core`, **NVIDIA RTX 6000 Ada Generation** Vulkan vs 16-core LTO Rust CPU):
+Measured workstation benchmarks (`ecoli_core`, **NVIDIA RTX 6000 Ada Generation** GPU vs 16-core CPU):
 
-| Kernel / Workload | GPU (`RTX 6000 Ada`) | Rust LTO CPU | Speedup |
+| Workload | GPU (`RTX 6000 Ada`) | 16-Core CPU | Speedup |
 |---|---:|---:|---|
-| FMPE RK4 ODE (`1,024 draws`) | **`7.54 ms`** | `26.47 ms` | **3.5× faster than CPU** |
-| FMPE RK4 ODE (`16,384 draws`) | **`64.66 ms`** | `392.70 ms` | **6.1× faster than CPU** |
-| EMU Cascade (`2 tracers × 8,192 fluxes`) | **`11.62 ms`** | `17.21 ms` | **1.48× faster than CPU** |
-| FMPE End-to-End Train (`4,096 sims × 12 epochs, bs=256`) | **`151.62 ms`** | `247.87 ms` | **1.63× faster end-to-end** |
-
-With `--device auto` (default), small runs execute directly in CPU L1 cache (`< 1 ms`) while large batches automatically offload to GPU.
+| Amortized Posterior Sampling (`1,024 draws`) | **`7.54 ms`** | `26.47 ms` | **3.5× faster than CPU** |
+| Amortized Posterior Sampling (`16,384 draws`) | **`64.66 ms`** | `392.70 ms` | **6.1× faster than CPU** |
+| Multi-Tracer Isotope Simulation (`2 tracers × 8,192 fluxes`) | **`11.62 ms`** | `17.21 ms` | **1.48× faster than CPU** |
+| Amortized Model Training (`4,096 simulations × 12 epochs`) | **`151.62 ms`** | `247.87 ms` | **1.63× faster end-to-end** |
 
 ---
 
 ## Built-in Benchmark Models (`9` Total)
 
 - **Stationary $^{13}\text{C}$-MFA**: `spiro`, `spiro_reversible`, `ecoli_core`, `tca_toy`
-- **Dynamic `INST-MFA` (`SDIRK3(2)` ODE-EMUs + Pool Sizes)**: `linea_inst`, `spirallus_inst`, `synechocystis_inst`, `synechocystis_bayes_inst`, `ecoli_inst`
+- **Dynamic `INST-MFA` (Time-Resolved EMUs + Pool Sizes)**: `linea_inst`, `spirallus_inst`, `synechocystis_inst`, `synechocystis_bayes_inst`, `ecoli_inst`
 
 ---
 
-## Licensing (`zamboni-licensing`)
+## Licensing
 
-Structural model inspection (`models`, `info`, `gpu`, FluxML `.fml` parsing, LP Flux Variability Analysis, NIST correction matrices, coordinate transforms) runs **offline without a license**.
+Model, device, and structural inspection (`models`, `info`, `gpu`, FluxML `.fml` parsing, FVA bounds, natural-abundance correction matrices) runs **offline without a license**.
 
-Forward simulation, optimization, experimental design, and posterior inference (`simulate`, `inst-simulate`, `sample_prior`, `fit_map`, `infer`, `fit_amortized`, `ppc`, `calibrate`, `design`) require an active `fluxxy.lic` certificate issued by **Zamboni Lab, ETH Zurich** and fail closed when unlicensed (exit code `77` in CLI / `fluxxy.LicenseError` in Python).
+Forward simulation, optimization, profile likelihood, experimental design, and posterior inference (`simulate`, `inst-simulate`, `sample_prior`, `fit_map`, `profile_likelihood`, `infer`, `fit_amortized`, `fit_sequential`, `ppc`, `calibrate`, `design`) require an active `fluxxy.lic` certificate issued by **Zamboni Lab, ETH Zurich**, and fail closed when unlicensed.
 
 ```powershell
 # Standalone CLI:
@@ -70,7 +70,7 @@ python -m fluxxy status
 python -m fluxxy deactivate
 ```
 
-Certificate discovery order: `--license` -> `set_license_path(...)` -> `FLUXXY_LICENSE_FILE` env var -> `./fluxxy.lic` -> `<exe_dir>/fluxxy.lic`.
+Pass `--license <PATH>` or place `fluxxy.lic` in the working directory or next to `fluxxy.exe`.
 
 ---
 
@@ -88,7 +88,7 @@ prob = fluxxy.FluxProblem.from_builtin("ecoli_core")
 print(prob.summary())
 print(prob.fva())
 
-# 2. Load multi-configuration FluxML or INST-MFA benchmarks natively in Rust
+# 2. Load FluxML or built-in INST-MFA benchmarks
 inst = fluxxy.FluxProblem.from_builtin("synechocystis_bayes_inst")
 print(f"INST-MFA: free_dim={inst.free_dim}, pool_dim={inst.pool_dim}")
 
@@ -100,17 +100,17 @@ x_obs = prob.simulate(truth_flux, n_obs=1, device="auto").iloc[0]
 x_obs_masked = x_obs.copy()
 x_obs_masked.iloc[0] = np.nan
 
-# Multi-start Levenberg-Marquardt MAP optimization & goodness-of-fit chi2 p-value
+# Multi-start MAP optimization & goodness-of-fit chi2 p-value
 map_est = prob.fit_map(x_obs_masked, n_starts=6)
 print(f"MAP SSR={map_est['ssr']:.3f}, p={map_est['chi2_p_value']:.4f}")
 
-# Choose among "smc" (marginal log_evidence), "mcmc" (split-Rhat/ESS, warm_start), "fmpe", or "flow" (use_spline)
+# Choose among "smc", "mcmc", "fmpe", or "flow" (use_spline)
 result = prob.infer(x_obs_masked, method="mcmc", n_samples=400, warm_start=True, device="auto")
 print(result.summary())
 print(result.diagnostics)
 print(result.posterior_predictive(prob, x_obs_masked)["summary"])
 
-# Train an amortized SWA ensemble with masking dropout, SBC calibration & OOD gating
+# Train an amortized estimator ensemble with masking dropout, SBC calibration & OOD gating
 estimator = prob.fit_amortized(
     method="fmpe",
     num_simulations=4096,
@@ -134,17 +134,18 @@ Usage: fluxxy.exe [OPTIONS] <COMMAND>
 
 Commands:
   models           List built-in 13C-MFA & INST-MFA models (unlicensed)
-  info             Inspect stoichiometry, dimensionality, and FVA bounds (unlicensed)
-  gpu              Inspect active & enumerated WebGPU compute devices (unlicensed)
+  info             Inspect stoichiometry, dimensionality, and FVA bounds for models, .fml, or .json (unlicensed)
+  gpu              Inspect active & enumerated compute devices (unlicensed)
   simulate         Simulate fluxes and multi-tracer MDVs/timecourses from model, .fml, or .json (licensed)
-  inst-simulate    Simulate stiff SDIRK3(2) INST-MFA isotopologue trajectories (licensed)
-  map              Fit deterministic multi-start Levenberg-Marquardt MAP/chi2 fluxes (licensed)
-  infer            Infer posterior fluxes via smc, mcmc, fmpe, or flow (licensed)
+  inst-simulate    Simulate time-resolved INST-MFA isotopologue trajectories (licensed)
+  map              Fit deterministic multi-start MAP/chi2 fluxes & CIs (licensed)
+  profile          Compute exact constrained profile-likelihood 95% CIs for fluxes & pools (licensed)
+  infer            Infer posterior fluxes via auto, smc, mcmc, fmpe, or flow (licensed)
   train            Train and save an amortized .fxm estimator ensemble (fmpe or flow) (licensed)
   infer-amortized  Run instant posterior inference + OOD gating from a saved .fxm file (licensed)
   ppc              Run Posterior Predictive Check (PPC) and flag outlying fragments (licensed)
   calibrate        Run Simulation-Based Calibration (SBC) on a trained .fxm file (licensed)
-  design           Rank candidate tracers via Fisher Information D/A-optimality (licensed)
+  design           Rank candidate tracers, blends, or INST timepoints by information optimality (licensed)
   activate         Claim and save a one-time token into fluxxy.lic
   deactivate       Remove local license certificate file(s) [alias: reset]
   status           Inspect license state and daily quota usage
@@ -152,35 +153,30 @@ Commands:
 Global Options:
   --device <auto|gpu|cpu>  Compute backend selection (default: auto)
   --threads <N>            Cap CPU worker threads
-  --config <CFG>           Select <configuration name="..."> in FluxML
+  --config <CFG>           Select <configuration name="..."> in FluxML or tracer/measurement in Anna JSON
   --license <PATH>         Override fluxxy.lic certificate path
 ```
 
-Key options across `simulate` / `map` / `infer` / `train` / `ppc`:
+Key options across `simulate` / `map` / `profile` / `infer` / `train` / `ppc`:
+- `--dilution-pools`: estimate per-metabolite metabolically inactive dilution fractions in `INST-MFA`.
+- `--thermo <JSON>`: apply thermodynamic Gibbs free-energy priors.
+- `--rounds <N>`: multi-round sequential refinement for neural inference (`infer --rounds 3`).
 - `--stddev <JSON>`: override per-channel observation standard deviations (`NaN` entries in `--data` are masked automatically).
-- `--warm-start`: warm-start MCMC chains from deterministic MAP optimization.
+- `--warm-start`: warm-start MCMC/SMC sampling from deterministic MAP optimization.
 - `--mask-dropout <FLOAT>` & `--patience <INT>`: random channel-masking dropout & validation early stopping for amortized training.
-- `--spline`: enable Rational-Quadratic Spline coupling layers (`--method flow`).
+- `--spline`: enable spline coupling layers (`--method flow`).
 - `--already-na-corrected`, `--conditional-labeled`, `--m0-dilution-min <FLOAT>`, `--n-ensemble <INT>`.
 
 See [examples/04_cli_workflow.ps1](examples/04_cli_workflow.ps1) and [examples/](examples/) for end-to-end demonstrations.
 
 ---
 
-## Mathematical Highlights
-
-1. **Pure-Rust Polytope & Coordinate Geometry**: Stoichiometric equality reduction ($S v = 0$), parallel `microlp` FVA bounds, Chebyshev interior centering, symmetric-eigen orthonormal null-space projection, and analytic-center Dikin ellipsoid rounding ($G r \le h$).
-2. **Tarjan SCC EMU Cascade, Stiff `INST-MFA` & WebGPU Kernels**: Tarjan strongly connected component partitioning reorders each EMU weight level $A_w(v) X_w = B_w(v) Y_w$ into block lower-triangular form with multi-tracer LU reuse and zero-allocation scratch; non-stationary models integrate $C_w \frac{dX_w}{dt} = -A_w X_w + B_w Y_w(t)$ with Alexander's L-stable `SDIRK3(2)` solver across dynamic and $c_m=0$ DAE pools. Large-batch polytope sampling, EMU cascades, FMPE RK4 ODE integration, and resident-VRAM FMPE training dispatch to WebGPU (`wgpu`).
-3. **100% Polytope-Compliant Flows, MAP, PPC, SBC & OED**: `PolytopeBijector` maps rounded polytopes and log-pools bijectively to $\mathbb{R}^D$ with closed-form $O(D)$ log-det-Jacobian, powering deterministic MAP/$\chi^2$, split-$\hat{R}$ MCMC, marginal-evidence SMC, SWA-ensembled FMPE / RQS spline flows, OOD gating, PPC, SBC, and Fisher Information tracer design.
-
----
-
 ## Scientific References
 
 1. **Elementary Metabolite Units (EMU)**: Antoniewicz, M. R., Kelleher, J. K., & Stephanopoulos, G. (2007). *Elementary metabolite units (EMU): a novel framework for modeling isotopic distributions.* Metabolic Engineering, 9(1), 68–86.
-2. **Exchange Flux Coordinate Parametrization**: Wiechert, W., & de Graaf, A. A. (1997). *Bidirectional reaction steps in metabolic networks: I. Modeling and simulation of carbon isotope labeling experiments.* Biotechnology and Bioengineering, 55(1), 101–117.
+2. **Exchange Flux Parametrization**: Wiechert, W., & de Graaf, A. A. (1997). *Bidirectional reaction steps in metabolic networks: I. Modeling and simulation of carbon isotope labeling experiments.* Biotechnology and Bioengineering, 55(1), 101–117.
 3. **13CFLUX2 & FluxML Specification**: Weitzel, M., Nöh, K., Dalman, T., Niedenführ, S., Stute, B., & Wiechert, W. (2013). *13CFLUX2—high-performance software suite for $^{13}\text{C}$-metabolic flux analysis.* Bioinformatics, 29(1), 143–145.
-4. **`INST-MFA` Benchmarks & Stiff DAE Formulation**: Nöh, K., Gronke, K., Luo, B., & Wiechert, W. (2007). *J. Biotechnol.*; Young, J. D., Shastri, A. A., Stephanopoulos, G., & Morgan, J. A. (2011). *Mol. Syst. Biol.* 7, 466; Stratmann, A., Beyß, M., Theorell, A., Wiechert, W., & Nöh, K. (2025). *Bioinformatics*.
+4. **`INST-MFA` Formulations & Benchmarks**: Nöh, K., Gronke, K., Luo, B., & Wiechert, W. (2007). *J. Biotechnol.*; Young, J. D., Shastri, A. A., Stephanopoulos, G., & Morgan, J. A. (2011). *Mol. Syst. Biol.* 7, 466; Stratmann, A., Beyß, M., Theorell, A., Wiechert, W., & Nöh, K. (2025). *Bioinformatics*.
 5. **Rounded Polytope Sampling & Bayesian MFA**: Theorell, A., Leweke, S., Wiechert, W., & Nöh, K. (2017). *Biotechnology and Bioengineering*; Haraldsdóttir, H. S., et al. (2017). *CHRR*.
 6. **Natural Isotope Abundance Correction**: Millard, P., et al. (2012/2019); NIST Atomic Weights and Isotopic Compositions.
 7. **Simulation-Based Inference & Flow Matching**: Papamakarios, G., et al. (2021) *JMLR*; Dinh, L., et al. (2017) *Real NVP*; Durkan, C., et al. (2019) *Neural Spline Flows*; Lipman, Y., et al. (2023) *Flow Matching*; Wildberger, J., et al. (2023) *FMPE*.
