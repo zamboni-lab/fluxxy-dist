@@ -2,8 +2,6 @@
 
 Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.7`), a fast native engine for steady-state and Isotopically Non-Stationary $^{13}\text{C}$-Metabolic Flux Analysis (`INST-MFA`) and Simulation-Based Inference (SBI), distributed with a Python wheel (`cp39-abi3-win_amd64`) and a standalone CLI (`fluxxy.exe`).
 
-**Minimal Python dependencies** — requires only `numpy` and `pandas` (no PyTorch, COBRApy, `libsbml`, or `sbi` required). Supports FluxML Level 1/2/3 import/export (`from_fluxml`, `to_fluxml`), Anna JSON (`from_anna_json`, `to_anna_json`), SBML/COBRApy (`from_sbml`, `from_cobra`), IsoCor TSV / El-MAVEN CSV / MDV tables (`load_isocor_tsv`, `load_elmaven_csv`, `load_mdv_table`), Flux Variability Analysis (`fva`), steady-state and `INST-MFA` simulation (dynamic wash-in, growth dilution, inactive dilution pools, dual `13C × 15N`), thermodynamic priors, multi-start MAP/$\chi^2$ fitting (`fit_map`), exact profile-likelihood 95% CIs (`profile_likelihood`), MCMC, SMC, Flow Matching (`fmpe`), Normalizing Flows (`flow`), sequential SBI (`fit_sequential`), automatic solver selection (`method="auto"`), Bayesian model & condition comparison (`compare_models`, `compare_conditions`), Posterior Predictive Checks (`ppc`), Simulation-Based Calibration (`calibrate`), experimental design (`design`), interactive HTML reports (`plot_inst_fit_html`, `plot_condition_diff_html`, `plot_ppc_html`, `plot_sbc_html`, `plot_pathway_html`), Escher JSON export, and automatic GPU/CPU execution.
-
 ---
 
 ## Distribution Contents
