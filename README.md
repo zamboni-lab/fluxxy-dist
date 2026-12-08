@@ -1,13 +1,13 @@
 # FLUXXY — 13C Metabolic flux analysis, stationary and instationary
 
-Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.7`), a fast native engine for steady-state and Isotopically Non-Stationary $^{13}\text{C}$-Metabolic Flux Analysis (`INST-MFA`) and Simulation-Based Inference (SBI), distributed with a Python wheel (`cp39-abi3-win_amd64`) and a standalone CLI (`fluxxy.exe`).
+Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.8`), a fast native engine for steady-state and Isotopically Non-Stationary $^{13}\text{C}$-Metabolic Flux Analysis (`INST-MFA`) and Simulation-Based Inference (SBI), distributed with a Python wheel (`cp39-abi3-win_amd64`) and a standalone CLI (`fluxxy.exe`).
 
 ---
 
 ## Distribution Contents
 
 - **`fluxxy.exe`**: Standalone Windows CLI executable (zero runtime dependencies).
-- **`dist/fluxxy-1.0.7-cp39-abi3-win_amd64.whl`**: Binary Python wheel compatible with **Python 3.9–3.14** on 64-bit Windows (requires only `numpy` and `pandas`).
+- **`dist/fluxxy-1.0.8-cp39-abi3-win_amd64.whl`**: Binary Python wheel compatible with **Python 3.9–3.14** on 64-bit Windows (requires only `numpy` and `pandas`).
 - **`examples/`**: Runnable Python/CLI examples and standard `13CFLUX2` FluxML (`.fml`) networks (`spiro.fml`, `ecoli_model_level_3.fml`).
 
 ---
@@ -19,7 +19,7 @@ Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.7`), a fast native
 ```powershell
 git clone https://github.com/zamboni-lab/fluxxy-dist.git
 cd fluxxy-dist
-pip install dist\fluxxy-1.0.7-cp39-abi3-win_amd64.whl
+pip install dist\fluxxy-1.0.8-cp39-abi3-win_amd64.whl
 ```
 
 ### 2. Standalone CLI (`fluxxy.exe`)
@@ -54,7 +54,9 @@ Measured workstation benchmarks (`ecoli_core`, **NVIDIA RTX 6000 Ada Generation*
 
 Model, device, and structural inspection (`models`, `info`, `gpu`, FluxML `.fml` parsing, FVA bounds, natural-abundance correction matrices) runs **offline without a license**.
 
-Forward simulation, optimization, profile likelihood, experimental design, and posterior inference (`simulate`, `inst-simulate`, `sample_prior`, `fit_map`, `profile_likelihood`, `infer`, `fit_amortized`, `fit_sequential`, `ppc`, `calibrate`, `design`) require an active `fluxxy.lic` certificate issued by **Zamboni Lab, ETH Zurich**, and fail closed when unlicensed.
+For immediate evaluation, compute commands (`simulate`, `inst-simulate`, `sample_prior`, `fit_map`, `profile_likelihood`, `infer`, `fit_amortized`, `fit_sequential`, `ppc`, `calibrate`, `design`) **automatically enroll a free anonymous 1-machine public certificate** on your first run (**`30` runs/day**, **`2` queries/min**, **`15 s` minimum interval**), and fail closed if offline without an activated certificate.
+
+For full academic or commercial usage without public rate/daily quotas, activate a signed `fluxxy.lic` certificate issued by **Zamboni Lab, ETH Zurich**:
 
 ```powershell
 # Standalone CLI:
@@ -90,7 +92,8 @@ print(prob.fva())
 inst = fluxxy.FluxProblem.from_builtin("synechocystis_bayes_inst")
 print(f"INST-MFA: free_dim={inst.free_dim}, pool_dim={inst.pool_dim}")
 
-# 3. Forward simulation, MAP/chi2, PPC, OED & posterior inference (requires active fluxxy.lic)
+# 3. Forward simulation, MAP/chi2, PPC, OED & posterior inference
+#    (auto-enrolls anonymous Public tier on first run, or uses active fluxxy.lic)
 truth_flux = prob.sample_prior(n=1, device="auto")
 x_obs = prob.simulate(truth_flux, n_obs=1, device="auto").iloc[0]
 
