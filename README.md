@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/fluxxy-lockup-dark-transparent.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/fluxxy-lockup-light-transparent.svg">
+    <img alt="FLUXXY" src="docs/assets/fluxxy-lockup-light-transparent.svg" height="96">
+  </picture>
+</p>
+
 # FLUXXY — 13C Metabolic flux analysis, stationary and instationary
 
 Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.8`), a fast native engine for steady-state and Isotopically Non-Stationary $^{13}\text{C}$-Metabolic Flux Analysis (`INST-MFA`) and Simulation-Based Inference (SBI), distributed with a Python wheel (`cp39-abi3-win_amd64`) and a standalone CLI (`fluxxy.exe`).
