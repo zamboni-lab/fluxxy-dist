@@ -1,50 +1,240 @@
-FLUXXY NON-COMMERCIAL EVALUATION AND TESTING LICENSE
+Copyright (c) 2026 ETH Zurich (Zamboni Lab). All rights reserved.
 
-Copyright (c) 2026 Zamboni Lab, ETH Zurich. All rights reserved.
+# FLUXXY Noncommercial License 1.0
 
-1. GRANT OF LIMITED LICENSE (TESTING & NON-COMMERCIAL EVALUATION ONLY)
-Subject to the terms and conditions of this License, Zamboni Lab, ETH Zurich
-("Licensor") grants you a non-exclusive, non-transferable, revocable,
-royalty-free license to download, install, and execute the provided `fluxxy`
-software binaries (`fluxxy.exe`, `fluxxy-1.0.0-cp39-abi3-win_amd64.whl`) and
-accompanying documentation and examples (collectively, the "Software") solely
-for non-commercial testing, evaluation, benchmarking, and academic research.
+## Acceptance
 
-2. NO COMMERCIAL USE
-You may NOT use the Software for any commercial purpose without a separate
-prior written agreement with ETH Zurich / Zamboni Lab. Prohibited commercial
-uses include, without limitation:
-  (a) Selling, leasing, licensing, or otherwise monetizing the Software or
-      any service, platform, or workflow that invokes the Software;
-  (b) Bundling, embedding, or distributing the Software with any commercial
-      instrument, software product, or commercial SaaS workflow;
-  (c) Using the Software in commercial research and development, contract
-      research, fee-for-service analysis, or commercial fluxomics production
-      by or on behalf of any for-profit organization.
+In order to receive any license under these terms, you must agree to them as
+both strict obligations and conditions to all of your rights under this
+License. By downloading, installing, copying, importing, or executing the
+Software, you agree to be bound by these terms.
 
-3. RESTRICTIONS ON REDISTRIBUTION & REVERSE ENGINEERING
-  (a) You may not redistribute, sublicence, or host the Software binaries for
-      third-party access without prior written permission from the Licensor.
-  (b) You may not decompile, disassemble, reverse-engineer, or attempt to
-      extract the underlying source code, proprietary algorithms, or embedded
-      parameters of the Software, except to the extent such restriction is
-      expressly prohibited by applicable law.
+## Grant of Limited License
 
-4. ATTRIBUTION
-Any academic publication, preprint, presentation, or report that includes
-results generated while using the Software shall acknowledge `fluxxy`
-(Zamboni Lab, ETH Zurich) and cite the foundational methodologies listed in
-README.md.
+Subject to your strict compliance with these terms, the Licensor grants you a
+non-exclusive, non-transferable, non-sublicensable, revocable, royalty-free
+license to download, install, import, and execute the distributed `fluxxy`
+software — including compiled CLI binaries (`fluxxy`, `fluxxy.exe`, and any
+other platform binaries), compiled Python wheels (`fluxxy-*.whl`, including
+native extension modules such as `_fluxxy_native.pyd` and `_fluxxy_native*.so`
+and Python wrapper modules), and accompanying documentation and examples
+(collectively, the "Software") — solely for a permitted purpose as defined
+below.
 
-5. DISCLAIMER OF WARRANTY
-THE SOFTWARE IS EXPERIMENTAL AND IS PROVIDED "AS IS", FOR TESTING AND
-EVALUATION ONLY, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
-BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
-PURPOSE, ACCURACY OF SCIENTIFIC OR METABOLIC FLUX PREDICTIONS, AND
-NONINFRINGEMENT.
+No license is granted to modify, patch, create derivative works of, or
+redistribute the Software.
 
-6. LIMITATION OF LIABILITY
-IN NO EVENT SHALL THE AUTHORS, ZAMBONI LAB, OR ETH ZURICH BE LIABLE FOR ANY
-CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR
-OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE
-OR OTHER DEALINGS IN THE SOFTWARE.
+## Permitted Noncommercial Purposes
+
+Subject to all limitations and exclusions in these terms, strictly
+noncommercial academic research, education, teaching, and personal study or
+hobby use — with zero commercial purpose, revenue generation, or fee-charging
+— are permitted purposes.
+
+Personal use for research, experiment, and testing for the benefit of public
+knowledge, personal study, private entertainment, hobby projects, or amateur
+pursuits, without any anticipated commercial application, compensation, or
+fee-charging, is use for a permitted purpose.
+
+For clarity, **any use by or on behalf of a For-Profit Entity — including
+internal R&D, testing, evaluation, validation, or benchmarking — is NOT a
+permitted purpose** and requires a separate written evaluation or commercial
+license from ETH Zurich / ETH transfer.
+
+## Noncommercial Organizations and Fee-for-Service Prohibition
+
+Use by any charitable organization, educational institution, public research
+organization, public safety or health organization, environmental protection
+organization, or government institution is use for a permitted purpose only to
+the extent that the use is NOT:
+
+- for or on behalf of a For-Profit Entity;
+- funded, sponsored, or subsidized by a For-Profit Entity, in whole or in
+  part, for that entity's commercial benefit;
+- **Fee-for-Service Use** — including any paid, billed, contracted, consulting,
+  hosted, analytical, core-facility, recharge-center, or fee-for-service
+  offering provided to any third party or customer, whether for-profit or
+  non-profit (including academic core facilities billing other laboratories or
+  universities, non-profit contract research organizations, hospitals, or
+  government entities);
+- intended, in whole or in part, to produce results, deliverables, flux maps,
+  models, reports, analyses, data, or other outputs for commercial benefit,
+  sale, commercial licensing, or commercial exploitation;
+- used, even by individuals or academic groups prior to incorporation, to
+  develop commercial products or services, form or support a commercial
+  spin-off, sell or commercially license datasets or models, or train,
+  fine-tune, or validate commercial AI/ML models or competing software; or
+- clinical, medical, diagnostic, or patient-care use (even by non-profit
+  hospitals, clinics, or public health organizations).
+
+Any such use is not a permitted purpose and requires a separate written
+commercial license from the Licensor.
+
+## Commercial Services
+
+Use of the Software by any person or entity for **Commercial Use** or
+**Fee-for-Service Use** — including to provide paid, billed, sponsored,
+contracted, consulting, hosted, analytical, core-facility, recharge-center, or
+fee-for-service services to any third party or customer, whether for-profit or
+non-profit — is strictly prohibited and is not a permitted purpose, including
+where the user is otherwise a charitable organization, educational institution,
+public research organization, public safety or health organization,
+environmental protection organization, or government institution.
+
+For clarity, a use is for the benefit of a For-Profit Entity if the For-Profit
+Entity pays for, funds, sponsors, commissions, receives, or commercially
+exploits the service, its outputs, or work derived from it.
+
+## Restrictions on Redistribution, Modification, Reverse Engineering, and Circumvention
+
+You may NOT, directly or indirectly:
+
+1. **Redistribute or Host**: Redistribute, mirror, sublicense, resell, lease,
+   bundle, embed in commercial hardware or software, or host the Software
+   (including via any web portal, API, cloud workflow, or SaaS wrapper) for
+   third-party access without prior written permission from the Licensor.
+2. **Modify or Patch**: Modify, alter, patch, or create derivative works based
+   on the Software, including its CLI binaries or Python native extensions
+   (`_fluxxy_native.pyd`, `_fluxxy_native*.so`).
+3. **Reverse Engineer or Extract Internals**: Decompile, disassemble,
+   reverse-engineer, or attempt to derive or extract the underlying source
+   code, algorithms, GPU shaders, or internal parameters of the Software
+   (including both CLI binaries and Python native extensions such as
+   `_fluxxy_native.pyd` and `_fluxxy_native*.so`), except to the extent such
+   restriction is expressly prohibited by mandatory applicable law.
+4. **Circumvent Licensing Controls**: Bypass, disable, spoof, tamper with,
+   automate around, or share license certificates (`fluxxy.lic`, `public.lic`),
+   machine-identity bindings, cryptographic server grants, quotas, rate
+   limits, or feature gates enforced by the Software or its licensing server.
+
+## Online Licensing and Telemetry
+
+Execution of compute commands in the Software requires communication with the
+Zamboni Lab licensing server over encrypted transport for license activation,
+optional anonymous 1-machine public enrollment (`public.lic`), when enabled on
+the licensing server, online run authorization, abuse prevention, and quota
+enforcement. During licensing requests, the Software transmits license
+metadata, a privacy-preserving cryptographic hash of machine identity, and
+standard network connection data (such as IP address for rate-limiting and
+abuse protection). Standard licensing authorization requests do not upload your
+metabolic networks or measurement datasets.
+
+## Third-Party Open-Source Components
+
+The Software does not incorporate proprietary instrument-vendor SDKs or DLLs.
+It statically incorporates third-party open-source libraries distributed under
+permissive licenses (including Apache-2.0, MIT, BSD, ISC, CC0-1.0, and Zlib
+licenses). Attribution notices and license texts for those components are
+provided in `THIRD_PARTY_NOTICES.txt` (bundled alongside distributed binaries
+and inside distributed Python wheels). Nothing in these terms restricts any
+rights granted directly to you by third-party authors under their respective
+open-source licenses.
+
+## Attribution
+
+Any academic publication, preprint, presentation, thesis, or report that
+includes results, flux estimates, simulations, or visualizations generated with
+the Software shall acknowledge `FLUXXY` (Zamboni Lab, ETH Zurich) and cite the
+foundational methodologies listed in `README.md`.
+
+## Fair Use
+
+You may have statutory "fair use" or mandatory research rights under
+applicable law. These terms do not limit rights that cannot be waived by
+contract.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of your licenses to
+anyone else, or prevent the Licensor from granting licenses to anyone else.
+These terms do not imply any other licenses, including any trademark rights.
+
+## Patent Defense
+
+If you make any written claim that the Software infringes or contributes to
+infringement of any patent, all of your licenses under these terms end
+immediately. If your company makes such a claim, all of your licenses end
+immediately for work on behalf of your company.
+
+## Violations and Termination
+
+All of your licenses end immediately without notice if you violate any of the
+prohibitions in "Restrictions on Redistribution, Modification, Reverse
+Engineering, and Circumvention" or engage in deliberate unauthorized
+Commercial Use or Fee-for-Service Use.
+
+For any other inadvertent violation, the first time you are notified in
+writing, your licenses can continue if you come into full compliance with
+these terms and take practical steps to correct past violations within 32 days
+of receiving notice; otherwise, all of your licenses end immediately.
+
+The Licensor may also suspend or revoke any online license or public
+enrollment at any time for suspected abuse, circumvention, or breach of these
+terms.
+
+## No Warranty and No Liability
+
+THE SOFTWARE IS EXPERIMENTAL, IS NOT LICENSED OR APPROVED FOR CLINICAL,
+MEDICAL, DIAGNOSTIC, OR PATIENT-CARE USE, AND IS PROVIDED "AS IS", WITHOUT
+WARRANTY OR CONDITION OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WITHOUT
+LIMITATION ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
+ACCURACY OF SCIENTIFIC OR METABOLIC FLUX PREDICTIONS, OR NON-INFRINGEMENT.
+
+AS FAR AS THE LAW ALLOWS, THE LICENSOR, THE AUTHORS, ZAMBONI LAB, AND ETH
+ZURICH WILL NOT BE LIABLE TO YOU FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES ARISING OUT OF THESE TERMS OR THE
+USE OR NATURE OF THE SOFTWARE, UNDER ANY KIND OF LEGAL CLAIM.
+
+## Commercial Licensing and Governing Law
+
+To obtain a commercial, enterprise, OEM, evaluation, clinical, or
+fee-for-service license, contact Zamboni Lab / ETH transfer at ETH Zurich.
+
+These terms are governed by the substantive laws of Switzerland, excluding its
+conflict-of-laws rules. Exclusive place of jurisdiction is Zurich, Switzerland.
+
+## Definitions
+
+- **Commercial Use** means any use of the Software:
+  - by or on behalf of a For-Profit Entity (including internal R&D, testing,
+    evaluation, validation, or benchmarking);
+  - that constitutes Fee-for-Service Use;
+  - funded, sponsored, or subsidized, in whole or in part, for commercial
+    benefit;
+  - to provide services, outputs, flux maps, models, or deliverables for
+    business, commercial, operational, or product-development benefit, in whole
+    or in part;
+  - to develop commercial products or services, form or support a commercial
+    spin-off (including prior to incorporation), sell or commercially license
+    datasets or models, or train, fine-tune, or validate commercial AI/ML
+    models or competing software; or
+  - for clinical, medical, diagnostic, or patient-care purposes.
+  Commercial Use is not a permitted purpose under these terms.
+- **Fee-for-Service Use** means any use of the Software in exchange for direct
+  or indirect payment, fees, recharge-center billing, core-facility billing,
+  contract or consulting compensation, subscription revenue, or other financial
+  consideration, regardless of whether the provider or the recipient is a
+  For-Profit Entity or a non-profit, academic, hospital, or government entity.
+  Fee-for-Service Use is not a permitted purpose under these terms.
+- **For-Profit Entity** means any corporation, limited liability company,
+  partnership, sole proprietorship, freelance or independent contractor acting
+  for commercial purposes, commercial subsidiary or spin-off, or other entity
+  organized or operated for profit, together with all entities that control,
+  are controlled by, or are under common control with it. **Control** means
+  ownership of substantially all the assets of an entity, or the power to
+  direct its management and policies by vote, contract, or otherwise (direct or
+  indirect).
+- **Licensor** means ETH Zurich (Swiss Federal Institute of Technology Zurich),
+  acting through Zamboni Lab / ETH transfer.
+- **Software** means the distributed `fluxxy` software, including compiled CLI
+  binaries (`fluxxy`, `fluxxy.exe`, and any other platform binaries), compiled
+  Python wheels (`fluxxy-*.whl`, including native extension modules such as
+  `_fluxxy_native.pyd` and `_fluxxy_native*.so` and Python wrapper modules), and
+  accompanying documentation and examples.
+- **Use** means anything you do with the Software requiring a license under
+  these terms.
+- **You** refers to the individual or entity agreeing to these terms.
+- **Your company** means any legal entity, sole proprietorship, or other kind
+  of organization that you work for, plus all organizations that have control
+  over, are under the control of, or are under common control with that
+  organization.

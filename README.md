@@ -194,4 +194,6 @@ See [examples/04_cli_workflow.ps1](examples/04_cli_workflow.ps1) and [examples/]
 
 ## License
 
-Non-commercial testing, evaluation, and academic research only. See [LICENSE](LICENSE).
+Copyright (c) 2026 ETH Zurich (Zamboni Lab). All rights reserved.
+
+Released under the **FLUXXY Noncommercial License 1.0** — strictly for noncommercial academic research, education, and personal study use. Any for-profit, commercial, fee-for-service (including core-facility or recharge-center billing, whether for-profit or non-profit), or clinical/diagnostic use — as well as redistribution, modification, reverse engineering, or license circumvention — is prohibited without a separate written license from ETH Zurich / ETH transfer. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
