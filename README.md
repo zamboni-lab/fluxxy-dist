@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/fluxxy-lockup-dark-transparent.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/fluxxy-lockup-light-transparent.svg">
-    <img alt="FLUXXY" src="docs/assets/fluxxy-lockup-light-transparent.svg" height="96">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zamboni-lab/fluxxy-dist/main/docs/assets/fluxxy-lockup-dark-transparent.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zamboni-lab/fluxxy-dist/main/docs/assets/fluxxy-lockup-light-transparent.svg">
+    <img alt="FLUXXY" src="https://raw.githubusercontent.com/zamboni-lab/fluxxy-dist/main/docs/assets/fluxxy-lockup-light-transparent.svg" height="96">
   </picture>
 </p>
 
