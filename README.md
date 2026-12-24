@@ -17,7 +17,7 @@ Fast engine for steady-state and isotopically non-stationary $^{13}\text{C}$-Met
 ## Distribution Contents
 
 - **`fluxxy.exe`**: Standalone Windows CLI executable (zero runtime dependencies).
-- **`dist/fluxxy-1.0.8-cp39-abi3-win_amd64.whl`**: Binary Python wheel compatible with **Python 3.9–3.14** on 64-bit Windows (requires only `numpy` and `pandas`).
+- **`dist/fluxxy-1.0.9-cp39-abi3-win_amd64.whl`**: Binary Python wheel compatible with **Python 3.9–3.14** on 64-bit Windows (requires only `numpy` and `pandas`).
 - **`examples/`**: Runnable Python/CLI examples and standard `13CFLUX2` FluxML (`.fml`) networks (`spiro.fml`, `ecoli_model_level_3.fml`).
 
 ---
@@ -29,7 +29,7 @@ Fast engine for steady-state and isotopically non-stationary $^{13}\text{C}$-Met
 ```powershell
 git clone https://github.com/zamboni-lab/fluxxy-dist.git
 cd fluxxy-dist
-pip install dist\fluxxy-1.0.8-cp39-abi3-win_amd64.whl
+pip install dist\fluxxy-1.0.9-cp39-abi3-win_amd64.whl
 ```
 
 ### 2. Standalone CLI (`fluxxy.exe`)
@@ -49,9 +49,12 @@ Run `.\fluxxy.exe` directly from the repository folder (no Python installation r
 
 Model, device, and structural inspection (`models`, `info`, `gpu`, FluxML `.fml` parsing, FVA bounds, natural-abundance correction matrices) runs **offline without a license**.
 
-For immediate evaluation, compute commands (`simulate`, `inst-simulate`, `sample_prior`, `fit_map`, `profile_likelihood`, `infer`, `fit_amortized`, `fit_sequential`, `ppc`, `calibrate`, `design`) **automatically enroll a free anonymous 1-machine public certificate** on your first run (**`30` runs/day**, **`2` queries/min**, **`15 s` minimum interval**), and fail closed if offline without an activated certificate.
+For immediate evaluation, the **anonymous 1-machine Public test-drive tier** auto-enrolls on your first compute run (**`30` runs/day**, **`2` queries/min**, **`15 s` minimum interval**, no session caching, online required):
 
-For full academic or commercial usage without public rate/daily quotas, activate a signed `fluxxy.lic` certificate issued by **Zamboni Lab, ETH Zurich**:
+- **Included (stationary CPU-only core)**: `sample_prior`, `simulate`, `fit_map` (MAP / $\chi^2$ + Laplace 95% CIs), `infer` (`smc` / `mcmc`), and `ppc` with `free_dim <= 20` and `n_samples <= 400` (`--device auto` runs on CPU).
+- **Excluded (requires Academic or Commercial `fluxxy.lic`)**: amortized neural SBI (`fmpe`, `flow`, `fit_amortized` / `train`, `infer-amortized`, `calibrate` / SBC), sequential inference (`fit_sequential` / `infer --rounds > 1`), explicit WebGPU (`--device gpu` / `device="gpu"`), `INST-MFA` (`inst-simulate`, instationary models, `--dilution-pools`), exact `profile_likelihood` / `profile`, all OED (`design_tracers`, `optimize_tracer_mixture`, `optimize_inst_timepoints`, `design`), dual-isotope `13C × 15N`, `ThermoPrior`-coupled compute, `free_dim > 20`, and `n_samples > 400`.
+
+For full academic or commercial usage without public feature or rate/daily limits, activate a signed `fluxxy.lic` certificate issued by **Zamboni Lab, ETH Zurich**:
 
 ```powershell
 # Standalone CLI:
