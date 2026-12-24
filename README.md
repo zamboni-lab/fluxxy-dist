@@ -38,21 +38,6 @@ Run `.\fluxxy.exe` directly from the repository folder (no Python installation r
 
 ---
 
-## Performance Benchmarks
-
-With `--device auto` (default), small interactive runs execute on CPU while large simulation and inference batches automatically offload to available GPUs (`FLUXXY_GPU_INDEX` or `FLUXXY_GPU` can override device selection).
-
-Measured workstation benchmarks (`ecoli_core`, **NVIDIA RTX 6000 Ada Generation** GPU vs 16-core CPU):
-
-| Workload | GPU (`RTX 6000 Ada`) | 16-Core CPU | Speedup |
-|---|---:|---:|---|
-| Amortized Posterior Sampling (`1,024 draws`) | **`7.54 ms`** | `26.47 ms` | **3.5× faster than CPU** |
-| Amortized Posterior Sampling (`16,384 draws`) | **`64.66 ms`** | `392.70 ms` | **6.1× faster than CPU** |
-| Multi-Tracer Isotope Simulation (`2 tracers × 8,192 fluxes`) | **`11.62 ms`** | `17.21 ms` | **1.48× faster than CPU** |
-| Amortized Model Training (`4,096 simulations × 12 epochs`) | **`151.62 ms`** | `247.87 ms` | **1.63× faster end-to-end** |
-
----
-
 ## Built-in Benchmark Models (`9` Total)
 
 - **Stationary $^{13}\text{C}$-MFA**: `spiro`, `spiro_reversible`, `ecoli_core`, `tca_toy`
