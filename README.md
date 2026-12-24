@@ -8,7 +8,7 @@
 
 # FLUXXY — 13C Metabolic flux analysis, stationary and instationary
 
-Prebuilt **Windows (x86\_64)** binaries for **FLUXXY** (`v1.0.8`), a fast native engine for steady-state and Isotopically Non-Stationary $^{13}\text{C}$-Metabolic Flux Analysis (`INST-MFA`) and Simulation-Based Inference (SBI), distributed with a Python wheel (`cp39-abi3-win_amd64`) and a standalone CLI (`fluxxy.exe`).
+Fast engine for steady-state and isotopically non-stationary $^{13}\text{C}$-Metabolic Flux Analysis, distributed with a Python wheel (`cp39-abi3-win_amd64`) and a standalone CLI (`fluxxy.exe`).
 
 **[Live Portfolio & Interactive Showcase](https://zamboni-lab.github.io/fluxxy-dist/)** · [Benchmarks](https://zamboni-lab.github.io/fluxxy-dist/benchmarks.html) · [Spatial Fluxomics](https://zamboni-lab.github.io/fluxxy-dist/spatial.html) · [Human *In Vivo* Infusions](https://zamboni-lab.github.io/fluxxy-dist/human-infusion.html) · [Open Archive](https://zamboni-lab.github.io/fluxxy-dist/downloads.html)
 
