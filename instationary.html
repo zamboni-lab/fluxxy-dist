@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instationary — FLUXXY</title>
+<link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">FLUXXY</a>
+    <nav class="nav-links" aria-label="Primary"><a href="index.html" class="">Overview</a>
+<a href="benchmarks.html" class="">Benchmarks</a>
+<a href="cancer-models.html" class="">Cancer</a>
+<a href="lipid-homeostasis.html" class="">Lipids</a>
+<a href="instationary.html" class="active">Instationary</a>
+<a href="spatial.html" class="">Spatial</a>
+<a href="human-infusion.html" class="">Human</a>
+<a href="downloads.html" class="">Archive</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="hero hero-sm">
+  <h1>Instationary <sup>13</sup>C-MFA &amp; Dilution Pools</h1>
+  <p class="lead">When isotope incorporation is sampled before steady state—during rapid bacterial chemostat shifts, photosynthetic <sup>13</sup>CO<sub>2</sub> fixation, or finite clinical infusions—labeling trajectories depend jointly on both reaction fluxes and intracellular pool sizes. FLUXXY integrates stiff EMU differential equations with L-stable <code>SDIRK3(2)</code> and supports metabolically inactive dilution pools natively.</p>
+</section>
+
+<section class="sec" id="linea">
+  <div class="sec-head"><h2>Stiff ODE Verification &amp; Dynamic Trajectory Recovery</h2></div>
+  <p>The analytical benchmark <code>linea_inst</code> (<a href="https://pubmed.ncbi.nlm.nih.gov/41252427/" target="_blank" rel="noopener">Stratmann, Bey&szlig; &amp; N&ouml;h, 2025</a>; fluxes in <code>mol / (L &middot; s)</code>, pools in <code>mol / L</code>) tests numerical stability across eight orders of magnitude in spectral stiffness, up to &kappa;(<em>J</em>)&nbsp;=&nbsp;10<sup>10</sup>. High-precision <code>SDIRK3(2)</code> holds maximum absolute error below <code>1.5e-07</code> and matches stationary asymptotes to machine precision (<code>2.2e-16</code>).</p>
+  <figure class="fig"><img src="assets/figures/fig11_inst_stiffness_and_linea.png" alt="fig11_inst_stiffness_and_linea.png" loading="lazy"><figcaption><strong>Stiffness sweep and dynamic ODE recovery on <code>linea_inst</code>.</strong> Panel A tracks maximum error versus the exact analytical solution from &kappa;(<em>J</em>)&nbsp;=&nbsp;10<sup>2</sup> to 10<sup>10</sup> under default and high-precision tolerances. Panel B overlays noisy observations, exact trajectories, and SMC 95% credible bands for fast-turning pool <code>A</code> and slower pool <code>B</code>.</figcaption></figure>
+  <p>In addition to fast local covariance (Laplace) approximations, FLUXXY computes exact profile-likelihood confidence intervals directly across the constrained parameter space. Across biological benchmarks, this solver achieves tight fit error on both rapid-sampling <i>E. coli</i> chemostat data (<a href="https://pubmed.ncbi.nlm.nih.gov/31178829/" target="_blank" rel="noopener">Bey&szlig; et al., 2019</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/17207877/" target="_blank" rel="noopener">N&ouml;h et al., 2007</a>; <code>&mu;mol / (gDW &middot; min)</code> and <code>&mu;mol / gDW</code>, flux <i>r</i>&nbsp;=&nbsp;0.9992) and transient <i>Synechocystis</i> <sup>13</sup>CO<sub>2</sub> fixation (<a href="https://pubmed.ncbi.nlm.nih.gov/21907300/" target="_blank" rel="noopener">Young et al., 2011</a>; <code>mmol / (gDW &middot; s)</code> and <code>mmol / gDW</code>).</p>
+  <figure class="fig"><img src="assets/figures/fig11b_inst_profile_and_mdv.png" alt="fig11b_inst_profile_and_mdv.png" loading="lazy"><figcaption><strong>Profile-likelihood calibration and biological INST-MFA fit error.</strong> Panel A compares Laplace (blue) and exact profile-likelihood (red) 95% intervals against exact truth ticks on <code>linea_inst</code> (fluxes in <code>mol/(L&middot;s)</code>; pools in <code>mol/L</code>). Panel B reports MAP MDV RMSE across <code>ecoli_inst</code> (79 free parameters) and three <i>Synechocystis</i> configurations.</figcaption></figure>
+  <div class="dos-group-lbl">Interactive Report</div>
+  <a class="dos-row" href="dossiers/linea_inst_solver_benchmark.html"><div><div class="dos-title">linea_inst 5-Engine ODE Benchmark</div><div class="dos-desc">Compare dense trajectories for Exact, MAP, SMC, MCMC, FMPE, and Flow.</div></div><div class="dos-stat">5 engines<span>mol/(L·s) · mol/L</span></div><div class="dos-open">Open &rarr;</div></a>
+</section>
+
+<section class="sec" id="ecoli-syn">
+  <div class="sec-head"><h2>Inactive Dilution Pools in Photosynthetic <i>Synechocystis</i></h2></div>
+  <p>Transient <sup>13</sup>CO<sub>2</sub> labeling datasets from <a href="https://pubmed.ncbi.nlm.nih.gov/21907300/" target="_blank" rel="noopener">Young et al. (2011)</a> (714 residuals, <code>Syn.fml</code> units <code>mmol / (gDW &middot; s)</code> and <code>mmol / gDW</code>) exhibit severe systematic residuals under standard assumptions because metabolically inactive sub-pools remain unlabeled. Enabling <code>dilution_pools=True</code> parameterizes those fractions directly—identifying dominant unlabeled pools in <code>Suc</code> (76%), <code>Cit</code> (76%), and <code>Fum</code> (69%) and cutting total MAP SSR by <strong>30.8&times;</strong> without removing any measurements.</p>
+  <figure class="fig"><img src="assets/figures/fig12_inst_synechocystis_dilution.png" alt="fig12_inst_synechocystis_dilution.png" loading="lazy"><figcaption><strong>Inactive dilution pools resolve systematic mismatch in <i>Synechocystis</i>.</strong> Panel A compares MAP &chi;<sup>2</sup> SSR with and without inactive dilution pools (32,341 &rarr; 1,051; &chi;<sup>2</sup>/dof drops from 49.5 to 1.65). Panel B ranks the top 10 inferred inactive pool fractions (%), led by TCA organic acids.</figcaption></figure>
+  <div class="dos-group-lbl">Interactive INST-MFA Reports</div>
+  <a class="dos-row" href="dossiers/ecoli_inst_turnover_report.html"><div><div class="dos-title">E. coli Pool Size vs. Turnover Quadrant</div><div class="dos-desc">Separates slow buffer pools from rapid-turnover nodes across 18 metabolites.</div></div><div class="dos-stat">r = 0.999<span>µmol/(gDW·min)</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/ecoli_inst_unified_report.html"><div><div class="dos-title">E. coli Unified INST-MFA Dossier</div><div class="dos-desc">Pathway map, turnover quadrant, and fit diagnostics.</div></div><div class="dos-stat">671 residuals<span>µmol/(gDW·min)</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/ecoli_inst_ppc.html"><div><div class="dos-title">E. coli Residual Check (PPC)</div><div class="dos-desc">Filter all 650 isotopologue channels sorted by residual z-score.</div></div><div class="dos-stat">RMSE 0.0002<span>PPC</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/synechocystis_dilution_comparison.html"><div><div class="dos-title">Synechocystis Dilution Comparison</div><div class="dos-desc">Side-by-side comparison before and after enabling inactive dilution pools.</div></div><div class="dos-stat">30.8× drop<span>mmol/(gDW·s)</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/synechocystis_dilution_ppc.html"><div><div class="dos-title">Synechocystis Dilution PPC</div><div class="dos-desc">Time-course fits across all 714 <sup>13</sup>CO<sub>2</sub> observations.</div></div><div class="dos-stat">χ²/dof = 1.65<span>PPC</span></div><div class="dos-open">Open &rarr;</div></a>
+</section>
+
+<section class="sec" id="inst-table">
+  <div class="sec-head"><h2>Model Specifications &amp; Timings</h2></div>
+  <details class="data-fold">
+    <summary>Show all 6 INST-MFA model dimensions and <i>linea_inst</i> engine timings</summary>
+    <div class="fold-inner"><div class="tbl-wrap">
+      <table class="data"><thead><tr><th>Model</th><th class="num">Reactions</th><th class="num">Free D</th><th class="num">Pools</th><th class="num">Data</th><th class="num">Pool Obs</th></tr></thead><tbody><tr><td><code>linea_inst</code></td><td class='num'>3</td><td class='num'>4</td><td class='num'>2</td><td class='num'>25</td><td class='num'>0</td></tr>
+<tr><td><code>spirallus_inst</code></td><td class='num'>9</td><td class='num'>7</td><td class='num'>4</td><td class='num'>60</td><td class='num'>0</td></tr>
+<tr><td><code>synechocystis_inst</code></td><td class='num'>62</td><td class='num'>61</td><td class='num'>32</td><td class='num'>714</td><td class='num'>0</td></tr>
+<tr><td><code>synechocystis_bayes_inst</code></td><td class='num'>62</td><td class='num'>60</td><td class='num'>31</td><td class='num'>297</td><td class='num'>31</td></tr>
+<tr><td><code>ecoli_inst</code></td><td class='num'>119</td><td class='num'>79</td><td class='num'>46</td><td class='num'>671</td><td class='num'>20</td></tr>
+<tr><td><code>EC_hybrid</code></td><td class='num'>105</td><td class='num'>81</td><td class='num'>46</td><td class='num'>1626</td><td class='num'>0</td></tr></tbody></table>
+      <table class="data" style="margin-top:24px"><thead><tr><th>Engine</th><th class="num">SSR</th><th class="num">MDV RMSE</th><th class="num">PPC 90%</th><th class="num">Total Time</th></tr></thead><tbody><tr><td><strong>MAP (LM)</strong></td><td class='num'>0.00</td><td class='num'>0.00000</td><td class='num'>0%</td><td class='num'>8.1 ms</td></tr>
+<tr><td><strong>SMC</strong></td><td class='num'>1.38</td><td class='num'>0.00120</td><td class='num'>100%</td><td class='num'>125.1 ms</td></tr>
+<tr><td><strong>MCMC</strong></td><td class='num'>10.45</td><td class='num'>0.00326</td><td class='num'>100%</td><td class='num'>25.5 ms</td></tr>
+<tr><td><strong>FMPE (OT-Flow)</strong></td><td class='num'>1449.74</td><td class='num'>0.03882</td><td class='num'>100%</td><td class='num'>1044.2 ms</td></tr>
+<tr><td><strong>Flow (Coupling)</strong></td><td class='num'>23.31</td><td class='num'>0.00492</td><td class='num'>100%</td><td class='num'>1522.0 ms</td></tr></tbody></table>
+    </div></div>
+  </details>
+  <div class="next-ch"><a href="lipid-homeostasis.html">&larr; Lipids</a><a href="spatial.html">Spatial &rarr;</a></div>
+</section>
+
+<footer class="foot">
+  <strong>FLUXXY</strong> &middot; Zamboni Lab, Institute of Molecular Systems Biology, ETH Zurich.
+</footer>
+</main>
+
+<div id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="Expanded figure"></div>
+<script>
+document.querySelectorAll('.fig img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb').classList.add('open');
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lb').classList.remove('open');
+});
+</script>
+
+
+</body>
+</html>

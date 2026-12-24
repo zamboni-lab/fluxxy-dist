@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lipids — FLUXXY</title>
+<link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">FLUXXY</a>
+    <nav class="nav-links" aria-label="Primary"><a href="index.html" class="">Overview</a>
+<a href="benchmarks.html" class="">Benchmarks</a>
+<a href="cancer-models.html" class="">Cancer</a>
+<a href="lipid-homeostasis.html" class="active">Lipids</a>
+<a href="instationary.html" class="">Instationary</a>
+<a href="spatial.html" class="">Spatial</a>
+<a href="human-infusion.html" class="">Human</a>
+<a href="downloads.html" class="">Archive</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="hero hero-sm">
+  <h1>Lipid Homeostasis &amp; Sphingolipid Salvage</h1>
+  <p class="lead">Blind replication of 944 complex-lipid fluxes across 16 conditions spanning sphingolipid (<code>SM42</code>, <code>mol / 100 mol SM 42:1</code>), glycerophospholipid (<code>GPL</code>, <code>mol / 100 mol lipid</code>), and the 188-reaction integrated lipidome (<code>INT</code>, absolute <code>pmol / (well &middot; h)</code> calibrated by 19 LC-MS pool-size slopes).</p>
+</section>
+
+<section class="sec" id="parity">
+  <div class="sec-head"><h2>Blind 944-Flux Parity Against Published INCA Solutions</h2></div>
+  <p>Starting strictly from stoichiometry and raw mass-spectrometry isotopologues—without reference initialization—FLUXXY independently reproduces all 16 published <a href="https://pubmed.ncbi.nlm.nih.gov/24413674/" target="_blank" rel="noopener"><code>INCA</code></a> lipidomics conditions from <a href="https://pubmed.ncbi.nlm.nih.gov/41722571/" target="_blank" rel="noopener">Wessendorf-Rodriguez et al. (2026)</a> at a median <strong><i>R</i><sup>2</sup> = 0.9993</strong> (range 0.9659&ndash;0.9999) in a median runtime of <strong>1.35 seconds per model</strong>, adding full Bayesian 95% credible intervals across every flux.</p>
+  <figure class="fig"><img src="assets/figures/fig09_lipid_parity_and_r2.png" alt="fig09_lipid_parity_and_r2.png" loading="lazy"><figcaption><strong>Blind replication of 944 published lipidomics fluxes across 16 conditions.</strong> Panel A compares published INCA fluxes against FLUXXY posterior means across <code>SM42</code>, <code>GPL</code> (<code>mol / 100 mol</code>), and <code>INT</code> (<code>pmol / (well &middot; h)</code>); the dashed line marks exact identity. Panel B shows per-condition <i>R</i><sup>2</sup> for every model (axis starts at 0.94); all 16 exceed 0.965.</figcaption></figure>
+</section>
+
+<section class="sec" id="perturb">
+  <div class="sec-head"><h2>Serum Scavenging Crossover &amp; Fumonisin B1 Blockade</h2></div>
+  <p>As exogenous serum rises from 1% to 20% FBS in A549 cells, cells shift rapidly from costly <i>de novo</i> fatty-acyl synthesis toward exogenous lipid uptake. In the 188-reaction <code>INT</code> model, sub-saturating ceramide synthase inhibition (<code>2 &mu;M</code> Fumonisin B1) reveals absolute molar pathway rerouting in <code>pmol / (well &middot; h)</code>: partial blockade of <code>CERS5/6</code> (<code>18.10 &rarr; 12.08 pmol / (well &middot; h)</code>) relieves feedback on <code>SPT</code> (<code>34.22 &rarr; 42.05</code>) and redirects accumulated sphinganine into <code>CERS2</code> (<code>24:0</code>: <code>7.48 &rarr; 14.68</code>; <code>24:1</code>: <code>8.70 &rarr; 15.36</code>), driving downstream glucosylceramide and ganglioside synthesis.</p>
+  <figure class="fig"><img src="assets/figures/fig10_lipid_serum_and_fub1.png" alt="fig10_lipid_serum_and_fub1.png" loading="lazy"><figcaption><strong>Serum-dependent scavenging crossover and named-enzyme Fumonisin B1 blockade.</strong> Panel A tracks the six most responsive <code>SM42</code> fluxes across 1%, 10%, and 20% FBS (<code>mol / 100 mol SM 42:1</code>), showing <i>de novo</i> synthesis falling as salvage rises. Panel B compares Vehicle (blue) versus <code>2 &mu;M</code> FuB1 (red) across eight key enzymes in the integrated lipidome (absolute <code>pmol / (well &middot; h)</code> with 95% CIs).</figcaption></figure>
+</section>
+
+<section class="sec" id="pcls">
+  <div class="sec-head"><h2>LKB1 Restoration &amp; Intact Precision-Cut Lung Slices</h2></div>
+  <p>Comparing monolayer cultures against intact mouse lung tumor slices (PCLS) exposes how microenvironmental lipid availability and tumor genotype govern sphingolipid salvage. Restoring functional <code>LKB1</code> in A549 cells modestly trims <i>de novo</i> synthesis, whereas intact <code>KP</code> (p53-mutant, LKB1-intact) lung slices exhibit markedly higher ceramide and sphingomyelin turnover than <code>KL</code> (LKB1-mutant) slices.</p>
+  <figure class="fig"><img src="assets/figures/fig10b_lipid_lkb1_and_pcls.png" alt="fig10b_lipid_lkb1_and_pcls.png" loading="lazy"><figcaption><strong>Genetic perturbations in cultured cells and intact lung tissue slices.</strong> Panel A compares isogenic <code>A549 EV</code> and <code>+LKB1</code> cells (<code>mol / 100 mol SM 42:1</code>, 95% CIs). Panel B compares intact <code>KL</code> versus <code>KP</code> precision-cut lung slices (PCLS), highlighting sharp genotype-driven divergence across ceramide synthesis, sphingomyelin assembly, and salvage fluxes.</figcaption></figure>
+  <div class="dos-group-lbl">Interactive Lipidomics Dossiers</div>
+  <a class="dos-row" href="dossiers/lipid_16cond_cohort.html"><div><div class="dos-title">SM42 Cohort Explorer</div><div class="dos-desc">Interactive PCA, heatmap, and model profiles across serum, LKB1, and PCLS.</div></div><div class="dos-stat">9 models<span>mol/100 mol SM42</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/lipid_serum_gradient_diff.html"><div><div class="dos-title">Serum Gradient Diff (1% vs. 20% FBS)</div><div class="dos-desc">Reaction-by-reaction synthesis-to-salvage transition.</div></div><div class="dos-stat">1% → 20% FBS<span>mol/100 mol SM42</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/lipid_pcls_kl_vs_kp_diff.html"><div><div class="dos-title">Lung Slice Diff (KL vs. KP PCLS)</div><div class="dos-desc">Intact tissue genotype comparison with posterior certainty.</div></div><div class="dos-stat">KL vs. KP<span>mol/100 mol SM42</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/lipid_fub1_blockade_diff.html"><div><div class="dos-title">Integrated Lipidome Diff (Vehicle vs. FuB1)</div><div class="dos-desc">Selective CERS5/6 blockade and CERS2 bypass in the 188-reaction INT model.</div></div><div class="dos-stat">INT network<span>pmol/(well·h)</span></div><div class="dos-open">Open &rarr;</div></a>
+</section>
+
+<section class="sec" id="lipid-table">
+  <div class="sec-head"><h2>Complete Summary Table</h2></div>
+  <details class="data-fold">
+    <summary>Show all 16 SM42, GPL &amp; INT model metrics</summary>
+    <div class="fold-inner"><div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Model Key</th><th>Network</th><th>Condition</th><th class="num">Residuals</th><th class="num">Ref SSR</th><th class="num">FLUXXY SSR</th><th class="num">MID RMSD</th><th class="num">Flux R&sup2;</th><th class="num">Time</th></tr></thead>
+      <tbody><tr><td><code>SM42_A549_1pc_FBS</code></td><td>SM42</td><td>A549_1pc_FBS</td><td class='num'>873</td><td class='num'>909.1</td><td class='num'>958.0</td><td class='num'>0.0079</td><td class='num'><strong>0.9996</strong></td><td class='num'>1.23s</td></tr>
+<tr><td><code>SM42_A549_10pc_FBS</code></td><td>SM42</td><td>A549_10pc_FBS</td><td class='num'>870</td><td class='num'>912.0</td><td class='num'>940.7</td><td class='num'>0.0071</td><td class='num'><strong>0.9997</strong></td><td class='num'>1.32s</td></tr>
+<tr><td><code>SM42_A549_20pc_FBS</code></td><td>SM42</td><td>A549_20pc_FBS</td><td class='num'>867</td><td class='num'>806.3</td><td class='num'>821.0</td><td class='num'>0.0072</td><td class='num'><strong>0.9998</strong></td><td class='num'>1.27s</td></tr>
+<tr><td><code>SM42_A549_EV</code></td><td>SM42</td><td>A549_EV</td><td class='num'>822</td><td class='num'>847.0</td><td class='num'>899.1</td><td class='num'>0.0082</td><td class='num'><strong>0.9997</strong></td><td class='num'>1.20s</td></tr>
+<tr><td><code>SM42_A549_LKB1</code></td><td>SM42</td><td>A549_LKB1</td><td class='num'>871</td><td class='num'>847.4</td><td class='num'>919.5</td><td class='num'>0.0085</td><td class='num'><strong>0.9996</strong></td><td class='num'>1.25s</td></tr>
+<tr><td><code>SM42_A549_WT</code></td><td>SM42</td><td>A549_WT</td><td class='num'>771</td><td class='num'>779.6</td><td class='num'>805.7</td><td class='num'>0.0095</td><td class='num'><strong>0.9998</strong></td><td class='num'>1.27s</td></tr>
+<tr><td><code>SM42_H1299_WT</code></td><td>SM42</td><td>H1299_WT</td><td class='num'>830</td><td class='num'>825.3</td><td class='num'>971.8</td><td class='num'>0.0074</td><td class='num'><strong>0.9986</strong></td><td class='num'>1.19s</td></tr>
+<tr><td><code>SM42_KL_PCLS</code></td><td>SM42</td><td>KL_PCLS</td><td class='num'>756</td><td class='num'>760.5</td><td class='num'>1013.9</td><td class='num'>0.0080</td><td class='num'><strong>0.9659</strong></td><td class='num'>1.38s</td></tr>
+<tr><td><code>SM42_KP_PCLS</code></td><td>SM42</td><td>KP_PCLS</td><td class='num'>819</td><td class='num'>845.9</td><td class='num'>1228.9</td><td class='num'>0.0061</td><td class='num'><strong>0.9686</strong></td><td class='num'>1.29s</td></tr>
+<tr><td><code>GPL_A549_1pc_FBS</code></td><td>GPL</td><td>A549_1pc_FBS</td><td class='num'>912</td><td class='num'>821.2</td><td class='num'>833.4</td><td class='num'>0.0089</td><td class='num'><strong>0.9991</strong></td><td class='num'>1.62s</td></tr>
+<tr><td><code>GPL_A549_10pc_FBS</code></td><td>GPL</td><td>A549_10pc_FBS</td><td class='num'>912</td><td class='num'>843.6</td><td class='num'>865.0</td><td class='num'>0.0065</td><td class='num'><strong>0.9999</strong></td><td class='num'>1.94s</td></tr>
+<tr><td><code>GPL_A549_20pc_FBS</code></td><td>GPL</td><td>A549_20pc_FBS</td><td class='num'>912</td><td class='num'>888.8</td><td class='num'>922.9</td><td class='num'>0.0057</td><td class='num'><strong>0.9976</strong></td><td class='num'>2.06s</td></tr>
+<tr><td><code>GPL_A549_EV</code></td><td>GPL</td><td>A549_EV</td><td class='num'>754</td><td class='num'>690.7</td><td class='num'>711.1</td><td class='num'>0.0085</td><td class='num'><strong>0.9998</strong></td><td class='num'>1.94s</td></tr>
+<tr><td><code>GPL_A549_LKB1</code></td><td>GPL</td><td>A549_LKB1</td><td class='num'>736</td><td class='num'>704.5</td><td class='num'>802.6</td><td class='num'>0.0112</td><td class='num'><strong>0.9726</strong></td><td class='num'>1.84s</td></tr>
+<tr><td><code>INT_A549_20pc_Veh</code></td><td>INT</td><td>A549_20pc_Veh</td><td class='num'>5479</td><td class='num'>5331.7</td><td class='num'>6656.2</td><td class='num'>0.0057</td><td class='num'><strong>0.9988</strong></td><td class='num'>31.71s</td></tr>
+<tr><td><code>INT_A549_20pc_FuB1</code></td><td>INT</td><td>A549_20pc_FuB1</td><td class='num'>5483</td><td class='num'>5471.3</td><td class='num'>7039.9</td><td class='num'>0.0062</td><td class='num'><strong>0.9967</strong></td><td class='num'>30.02s</td></tr></tbody>
+    </table></div></div>
+  </details>
+  <div class="next-ch"><a href="cancer-models.html">&larr; Cancer</a><a href="instationary.html">Instationary &rarr;</a></div>
+</section>
+
+<footer class="foot">
+  <strong>FLUXXY</strong> &middot; Zamboni Lab, Institute of Molecular Systems Biology, ETH Zurich.
+</footer>
+</main>
+
+<div id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="Expanded figure"></div>
+<script>
+document.querySelectorAll('.fig img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb').classList.add('open');
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lb').classList.remove('open');
+});
+</script>
+
+
+</body>
+</html>

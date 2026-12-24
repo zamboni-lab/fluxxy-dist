@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLUXXY — 10-Region Brain Ketogenic Fuel-Switching Atlas</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --tint: #f7f6f2;
+  --border: #e4e2dc;
+  --border-subtle: #efede8;
+  --ink: #141413;
+  --muted: #57534e;
+  --subtle: #8c877e;
+  --cobalt: #1b435d;
+  --teal: #2e6f68;
+  --teal-soft: #f7f6f2;
+  --vermilion: #b9382c;
+  --vermilion-soft: #f7f6f2;
+  --amber: #9a6b2f;
+  --amber-soft: #f7f6f2;
+  --blue-soft: #f7f6f2;
+  --radius: 2px;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.fx-wrap { max-width: 1080px; margin: 0 auto; padding: 32px 28px 72px; }
+.fx-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap;
+  border-top: 2px solid var(--ink);
+  padding-top: 18px;
+  margin-bottom: 24px;
+}
+.fx-brand {
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 500; color: var(--muted); margin-bottom: 8px;
+}
+.fx-title {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 400; letter-spacing: -0.015em;
+  line-height: 1.2; margin: 0; color: var(--ink);
+}
+.fx-subtitle { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.fx-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fx-btn {
+  appearance: none; border: 1px solid var(--border); background: transparent;
+  color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 500;
+  letter-spacing: 0.02em; padding: 5px 11px; border-radius: 2px; cursor: pointer;
+  text-decoration: none; transition: border-color 0.12s, background 0.12s;
+}
+.fx-btn:hover { background: var(--tint); border-color: var(--ink); }
+.fx-btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.fx-btn-primary:hover { background: var(--cobalt); border-color: var(--cobalt); }
+.fx-btn-sm { padding: 3px 8px; font-size: 11px; }
+.fx-tabs {
+  display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px; padding: 0;
+}
+.fx-tab {
+  appearance: none; border: none; border-bottom: 2px solid transparent;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12.5px; font-weight: 500;
+  letter-spacing: 0.03em; padding: 8px 0 10px; margin-bottom: -1px;
+  cursor: pointer; transition: color 0.12s, border-color 0.12s;
+}
+.fx-tab:hover { color: var(--ink); }
+.fx-tab.active {
+  color: var(--ink); font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+.fx-subtabs {
+  display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-subtle); padding: 0;
+}
+.fx-subtab {
+  appearance: none; border: none; border-bottom: 1.5px solid transparent;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.02em; padding: 6px 0 8px; margin-bottom: -1px; cursor: pointer;
+}
+.fx-subtab:hover { color: var(--ink); }
+.fx-subtab.active { color: var(--cobalt); border-bottom-color: var(--cobalt); font-weight: 600; }
+.fx-panel-view { display: none; }
+.fx-panel-view.active { display: block; }
+.fx-grid { display: grid; gap: 36px; }
+.fx-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fx-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.fx-grid-auto { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .fx-grid-2, .fx-grid-4 { grid-template-columns: 1fr; gap: 24px; } }
+.fx-card {
+  background: transparent; border: none; border-top: 1px solid var(--border);
+  border-radius: 0; padding: 20px 0 8px;
+}
+.fx-card-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+}
+.fx-card-title {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink); margin: 0;
+}
+.fx-sec-num {
+  font-family: var(--font-mono); font-size: 11px; color: var(--subtle);
+  margin-right: 8px; font-weight: 400; letter-spacing: 0.04em;
+}
+.fx-card-desc { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+.fx-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.fx-strip-cell { padding: 16px 20px 16px 0; }
+.fx-strip-cell + .fx-strip-cell {
+  border-left: 1px solid var(--border-subtle); padding-left: 20px;
+}
+@media (max-width: 780px) {
+  .fx-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fx-strip-cell:nth-child(3) { border-left: none; padding-left: 0; }
+  .fx-strip-cell:nth-child(n+3) { border-top: 1px solid var(--border-subtle); }
+}
+.fx-kpi-label {
+  font-family: var(--font-mono);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--subtle); font-weight: 500; margin-bottom: 5px;
+}
+.fx-kpi-val {
+  font-family: var(--font-serif);
+  font-size: 23px; font-weight: 400; letter-spacing: -0.015em;
+  color: var(--ink); line-height: 1.2;
+}
+.fx-kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.fx-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0; border-radius: 0;
+  background: transparent; color: var(--muted); white-space: nowrap;
+}
+.fx-badge::before {
+  content: ""; display: inline-block; width: 5px; height: 5px;
+  background: currentColor; flex-shrink: 0;
+}
+.fx-badge-good { color: var(--teal); }
+.fx-badge-high { color: var(--vermilion); }
+.fx-badge-low { color: var(--cobalt); }
+.fx-badge-warn { color: var(--amber); }
+.fx-badge-muted { color: var(--subtle); }
+.fx-badge-muted::before { display: none; }
+.fx-mono { font-family: var(--font-mono); font-size: 11.5px; }
+.fx-bullets { display: grid; gap: 12px; }
+.fx-bullet {
+  border-left: 2px solid var(--border);
+  padding: 2px 0 2px 14px;
+  background: transparent; border-radius: 0;
+}
+.fx-bullet-headline {
+  font-family: var(--font-serif);
+  font-weight: 400; font-size: 15.5px; color: var(--ink); line-height: 1.35;
+}
+.fx-bullet-detail { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.fx-fold {
+  border-top: 1px solid var(--border);
+  margin-top: 28px; padding-top: 14px;
+}
+.fx-fold > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); padding: 4px 0;
+  user-select: none;
+}
+.fx-fold > summary::-webkit-details-marker { display: none; }
+.fx-fold > summary:hover { color: var(--ink); }
+.fx-fold > summary::after {
+  content: "+"; font-family: var(--font-mono); font-size: 15px;
+  font-weight: 400; color: var(--subtle);
+}
+.fx-fold[open] > summary::after { content: "−"; color: var(--ink); }
+.fx-fold[open] > summary { color: var(--ink); margin-bottom: 14px; }
+.fx-toolbar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.fx-pill-group {
+  display: inline-flex; border: 1px solid var(--border); border-radius: 2px;
+  overflow: hidden; background: transparent;
+}
+.fx-pill {
+  appearance: none; border: none; border-right: 1px solid var(--border);
+  background: transparent; color: var(--muted); font-family: inherit;
+  font-size: 11.5px; font-weight: 500; padding: 5px 11px; cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.fx-pill:last-child { border-right: none; }
+.fx-pill:hover { color: var(--ink); background: var(--tint); }
+.fx-pill.active { background: var(--ink); color: #fff; }
+.fx-input {
+  border: 1px solid var(--border); border-radius: 2px; padding: 5px 9px;
+  font-family: inherit; font-size: 12px; color: var(--ink); background: var(--surface);
+}
+.fx-input:focus { outline: none; border-color: var(--ink); }
+.fx-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
+.fx-bullet-row { padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }
+.fx-bullet-row:last-child { border-bottom: none; }
+.fx-budget-bar {
+  display: flex; height: 8px; border-radius: 1px; overflow: hidden;
+  background: var(--border-subtle); margin: 8px 0 8px;
+}
+.fx-budget-seg { height: 100%; transition: opacity 0.12s; cursor: pointer; }
+.fx-budget-seg:hover { opacity: 0.78; }
+.fx-budget-leg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+.fx-budget-swatch {
+  display: inline-block; width: 7px; height: 7px; border-radius: 0; margin-right: 5px; vertical-align: middle;
+}
+.fx-table-wrap { overflow-x: auto; max-height: 440px; overflow-y: auto; }
+table.fx-table {
+  width: 100%; border-collapse: collapse; font-size: 12.5px;
+}
+table.fx-table th {
+  position: sticky; top: 0; background: var(--bg); text-align: left;
+  padding: 8px 10px 8px 0; border-bottom: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); font-weight: 600; cursor: pointer; user-select: none;
+}
+table.fx-table td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--border-subtle); }
+table.fx-table tr:hover td { background: var(--tint); }
+.fx-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; }
+@media (max-width: 920px) { .fx-map-layout { grid-template-columns: 1fr; } }
+.fx-drawer {
+  background: transparent; border-left: 1px solid var(--border);
+  border-radius: 0; padding: 0 0 0 20px; font-size: 12.5px;
+}
+@media (max-width: 920px) {
+  .fx-drawer { border-left: none; border-top: 1px solid var(--border); padding: 14px 0 0; }
+}
+.fx-tooltip {
+  position: fixed; z-index: 9999; pointer-events: none; display: none;
+  background: var(--ink); color: #fff; padding: 7px 10px;
+  border-radius: 2px; font-size: 11.5px; line-height: 1.45; max-width: 280px;
+}
+.fx-slider-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; flex-wrap: wrap; }
+.fx-slider-row input[type=range] { flex: 1; min-width: 180px; accent-color: var(--ink); }
+.fx-dil-bar {
+  display: flex; height: 6px; border-radius: 1px; overflow: hidden;
+  background: var(--border-subtle); margin-top: 6px;
+}
+.fx-foot {
+  margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em;
+  color: var(--subtle); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.fx-svg-box svg { width: 100%; height: auto; display: block; }
+@media print {
+  body { background: #fff; }
+  .fx-tabs, .fx-subtabs, .fx-actions, .fx-toolbar, .no-print { display: none !important; }
+  .fx-card { break-inside: avoid; }
+  .fx-wrap { padding: 0; max-width: none; }
+  .fx-panel-view.print-include { display: block !important; }
+}
+
+.br-grid{display:grid;grid-template-columns:minmax(320px,1.4fr) minmax(260px,1fr);gap:28px;margin-top:20px;align-items:start}
+@media(max-width:860px){.br-grid{grid-template-columns:1fr}}
+.mbtns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.mbtn{appearance:none;border:1px solid var(--border);background:#fff;padding:6px 12px;font-size:12px;cursor:pointer;border-radius:2px}
+.mbtn.active{background:var(--cobalt);border-color:var(--cobalt);color:#fff;font-weight:600}
+.reg-row{display:grid;grid-template-columns:120px 1fr 64px;gap:12px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--border-subtle);cursor:pointer}
+.reg-row:hover,.reg-row.sel{background:var(--tint)}
+.bar-bg{height:14px;background:#efede8;position:relative;border-radius:1px}
+.bar-fg{height:100%;transition:width 0.25s}
+.kv{width:100%;border-collapse:collapse;font-size:12.8px;margin-top:10px}
+.kv td{padding:7px 4px;border-bottom:1px solid var(--border-subtle)}
+.kv td:last-child{text-align:right;font-family:var(--font-mono);font-weight:600}
+</style>
+</head>
+<body>
+<!-- FLUXXY_UNIFIED_PORT_NAV_START -->
+<style>.fxp-bar{position:sticky;top:0;z-index:9999;background:rgba(255,255,255,0.98);border-bottom:1px solid #dcdad4;font-family:'Helvetica Neue',Arial,sans-serif;}.fxp-in{max-width:1180px;margin:0 auto;padding:0 24px;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}.fxp-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}.fxp-mark{font-family:'SF Mono',Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:0.15em;color:#161615;text-decoration:none;}.fxp-sep{color:#b5b2aa;font-size:12px;}.fxp-back{font-size:12.5px;color:#1b435d;text-decoration:none;font-weight:500;}.fxp-back:hover{text-decoration:underline;}.fxp-unit{font-family:'SF Mono',Consolas,monospace;font-size:11px;color:#615e57;white-space:nowrap;}.fxp-nav{display:flex;gap:14px;flex-wrap:wrap;}.fxp-a{font-size:12.5px;color:#615e57;text-decoration:none;padding:12px 0;border-bottom:2px solid transparent;white-space:nowrap;}.fxp-a:hover{color:#161615;}.fxp-act{color:#161615;font-weight:600;border-bottom-color:#161615;}@media print{.fxp-bar{display:none!important;}}</style><nav class="fxp-bar" aria-label="FLUXXY"><div class="fxp-in"><div class="fxp-left"><a class="fxp-mark" href="../index.html">FLUXXY</a><span class="fxp-sep">&middot;</span><a class="fxp-back" href="../spatial.html">&larr; Spatial</a><span class="fxp-sep">&middot;</span><span class="fxp-unit">Units: % 3HB share (shift: pp)</span></div><div class="fxp-nav"><a href="../index.html" class="fxp-a">Overview</a><a href="../benchmarks.html" class="fxp-a">Benchmarks</a><a href="../cancer-models.html" class="fxp-a">Cancer</a><a href="../lipid-homeostasis.html" class="fxp-a">Lipids</a><a href="../instationary.html" class="fxp-a">Instationary</a><a href="../spatial.html" class="fxp-a fxp-act">Spatial</a><a href="../human-infusion.html" class="fxp-a">Human</a><a href="../downloads.html" class="fxp-a">Archive</a></div></div></nav>
+<!-- FLUXXY_UNIFIED_PORT_NAV_END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="fx-wrap">
+  <header class="fx-header">
+    <div>
+      <div class="fx-brand">FLUXXY v1.0.8 &middot; Spatial Brain Metabolism &middot; IsoScope Fig. 4c</div>
+      <h1 class="fx-title">10-Region Brain Ketogenic Fuel-Switching Explorer</h1>
+      <p class="fx-subtitle">Quantitative comparison of [U-<sup>13</sup>C]Glucose vs. [U-<sup>13</sup>C]3-Hydroxybutyrate across gray matter, white matter, and progenitor niches (Wang et al., <i>Nature Methods</i> 2022).</p>
+    </div>
+  </header>
+  <div class="mbtns" id="mbtns">
+    <button class="mbtn active" data-k="delta_ketone_share_pp">&Delta; Ketone Shift (pp)</button>
+    <button class="mbtn" data-k="KD_ketone_share_pct">KD Ketone Share (%)</button>
+    <button class="mbtn" data-k="ND_ketone_share_pct">ND Ketone Share (%)</button>
+    <button class="mbtn" data-k="bhb_fold_increase">3HB Fold Increase (&times;)</button>
+    <button class="mbtn" data-k="glc_drop_pct">Glucose Drop (%)</button>
+  </div>
+  <div class="br-grid">
+    <div id="bars"></div>
+    <div class="fx-card" style="padding:18px;border:1px solid var(--border);background:var(--tint)">
+      <div class="fx-card-head"><h3 class="fx-card-title" id="d-name">Select Region</h3><span id="d-cls" style="font-family:var(--font-mono);font-size:10px;text-transform:uppercase;color:var(--cobalt)"></span></div>
+      <table class="kv">
+        <tr><td>Normal Diet [U-<sup>13</sup>C]Glc</td><td id="d-ndg">—</td></tr>
+        <tr><td>Normal Diet [U-<sup>13</sup>C]3HB</td><td id="d-ndb">—</td></tr>
+        <tr><td>Ketogenic Diet [U-<sup>13</sup>C]Glc</td><td id="d-kdg">—</td></tr>
+        <tr><td>Ketogenic Diet [U-<sup>13</sup>C]3HB</td><td id="d-kdb">—</td></tr>
+        <tr><td>ND Ketone Share</td><td id="d-nds">—</td></tr>
+        <tr><td>KD Ketone Share</td><td id="d-kds">—</td></tr>
+        <tr><td>&Delta; Ketone Substitution</td><td id="d-del">—</td></tr>
+        <tr><td>3HB Fold Increase</td><td id="d-fold">—</td></tr>
+        <tr><td>Glucose Drop under KD</td><td id="d-drop">—</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+const ROWS = [{"region":"ic","tissue_class":"White matter","ND_glc_frac":0.7626,"ND_3hb_frac":0.0848,"KD_glc_frac":0.557,"KD_3hb_frac":0.2722,"ND_ketone_share_pct":10.01,"KD_ketone_share_pct":32.82,"delta_ketone_share_pp":22.81,"glc_drop_pct":-27.0,"bhb_fold_increase":3.21},{"region":"hippocampus","tissue_class":"Gray matter","ND_glc_frac":0.8386,"ND_3hb_frac":0.0911,"KD_glc_frac":0.5874,"KD_3hb_frac":0.2718,"ND_ketone_share_pct":9.79,"KD_ketone_share_pct":31.64,"delta_ketone_share_pp":21.84,"glc_drop_pct":-30.0,"bhb_fold_increase":2.99},{"region":"septum","tissue_class":"Gray matter","ND_glc_frac":0.8091,"ND_3hb_frac":0.0797,"KD_glc_frac":0.5651,"KD_3hb_frac":0.2414,"ND_ketone_share_pct":8.97,"KD_ketone_share_pct":29.94,"delta_ketone_share_pp":20.97,"glc_drop_pct":-30.2,"bhb_fold_increase":3.03},{"region":"cc","tissue_class":"White matter","ND_glc_frac":0.8315,"ND_3hb_frac":0.0798,"KD_glc_frac":0.6189,"KD_3hb_frac":0.2479,"ND_ketone_share_pct":8.76,"KD_ketone_share_pct":28.6,"delta_ketone_share_pp":19.84,"glc_drop_pct":-25.6,"bhb_fold_increase":3.11},{"region":"cerebellum","tissue_class":"Gray matter","ND_glc_frac":0.8497,"ND_3hb_frac":0.0753,"KD_glc_frac":0.6669,"KD_3hb_frac":0.2496,"ND_ketone_share_pct":8.14,"KD_ketone_share_pct":27.23,"delta_ketone_share_pp":19.09,"glc_drop_pct":-21.5,"bhb_fold_increase":3.31},{"region":"striatum","tissue_class":"Gray matter","ND_glc_frac":0.8909,"ND_3hb_frac":0.0737,"KD_glc_frac":0.6462,"KD_3hb_frac":0.235,"ND_ketone_share_pct":7.64,"KD_ketone_share_pct":26.67,"delta_ketone_share_pp":19.03,"glc_drop_pct":-27.5,"bhb_fold_increase":3.19},{"region":"thalamus","tissue_class":"Gray matter","ND_glc_frac":0.879,"ND_3hb_frac":0.0762,"KD_glc_frac":0.6569,"KD_3hb_frac":0.2428,"ND_ketone_share_pct":7.98,"KD_ketone_share_pct":26.99,"delta_ketone_share_pp":19.01,"glc_drop_pct":-25.3,"bhb_fold_increase":3.19},{"region":"cortex","tissue_class":"Gray matter","ND_glc_frac":0.8541,"ND_3hb_frac":0.0803,"KD_glc_frac":0.6922,"KD_3hb_frac":0.2479,"ND_ketone_share_pct":8.59,"KD_ketone_share_pct":26.37,"delta_ketone_share_pp":17.78,"glc_drop_pct":-19.0,"bhb_fold_increase":3.09},{"region":"svz","tissue_class":"Progenitor","ND_glc_frac":0.8391,"ND_3hb_frac":0.0789,"KD_glc_frac":0.6645,"KD_3hb_frac":0.2262,"ND_ketone_share_pct":8.6,"KD_ketone_share_pct":25.4,"delta_ketone_share_pp":16.8,"glc_drop_pct":-20.8,"bhb_fold_increase":2.87},{"region":"midbrain","tissue_class":"Gray matter","ND_glc_frac":0.8716,"ND_3hb_frac":0.0675,"KD_glc_frac":0.7197,"KD_3hb_frac":0.2,"ND_ketone_share_pct":7.18,"KD_ketone_share_pct":21.75,"delta_ketone_share_pp":14.56,"glc_drop_pct":-17.4,"bhb_fold_increase":2.96}];
+let curKey = "delta_ketone_share_pp";
+let selIdx = 0;
+function colorFor(cls) {
+  return cls === "White matter" ? "#b9382c" : (cls === "Progenitor" ? "#9a6b2f" : "#1b435d");
+}
+function showDetail(i) {
+  selIdx = i;
+  const r = ROWS[i];
+  document.getElementById("d-name").textContent = r.region.toUpperCase();
+  document.getElementById("d-cls").textContent = r.tissue_class;
+  document.getElementById("d-ndg").textContent = (r.ND_glc_frac*100).toFixed(1) + "%";
+  document.getElementById("d-ndb").textContent = (r.ND_3hb_frac*100).toFixed(1) + "%";
+  document.getElementById("d-kdg").textContent = (r.KD_glc_frac*100).toFixed(1) + "%";
+  document.getElementById("d-kdb").textContent = (r.KD_3hb_frac*100).toFixed(1) + "%";
+  document.getElementById("d-nds").textContent = r.ND_ketone_share_pct.toFixed(1) + "%";
+  document.getElementById("d-kds").textContent = r.KD_ketone_share_pct.toFixed(1) + "%";
+  document.getElementById("d-del").textContent = "+" + r.delta_ketone_share_pp.toFixed(1) + " pp";
+  document.getElementById("d-fold").textContent = r.bhb_fold_increase.toFixed(2) + "×";
+  document.getElementById("d-drop").textContent = r.glc_drop_pct.toFixed(1) + "%";
+  document.querySelectorAll(".reg-row").forEach((el, idx) => el.classList.toggle("sel", idx === i));
+}
+function render() {
+  const vals = ROWS.map(r => Math.abs(r[curKey]));
+  const mx = Math.max(...vals, 1e-6);
+  const wrap = document.getElementById("bars");
+  wrap.innerHTML = "";
+  ROWS.forEach((r, i) => {
+    const row = document.createElement("div");
+    row.className = "reg-row" + (i === selIdx ? " sel" : "");
+    row.onclick = () => showDetail(i);
+    const v = r[curKey];
+    const pct = Math.min(100, Math.abs(v) / mx * 100);
+    const fmt = curKey === "bhb_fold_increase" ? v.toFixed(2) + "×" : (curKey === "delta_ketone_share_pp" ? "+" + v.toFixed(1) : v.toFixed(1) + "%");
+    row.innerHTML = `<div style="font-weight:600;font-size:12.5px">${r.region}<br><span style="font-size:10px;color:var(--ash);font-weight:400">${r.tissue_class}</span></div>
+      <div class="bar-bg"><div class="bar-fg" style="width:${pct}%;background:${colorFor(r.tissue_class)}"></div></div>
+      <div style="font-family:var(--font-mono);font-size:12px;text-align:right;font-weight:600">${fmt}</div>`;
+    wrap.appendChild(row);
+  });
+  showDetail(selIdx);
+}
+document.querySelectorAll(".mbtn").forEach(b => b.onclick = () => {
+  curKey = b.dataset.k;
+  document.querySelectorAll(".mbtn").forEach(x => x.classList.toggle("active", x === b));
+  render();
+});
+render();
+</script>
+</body>
+</html>

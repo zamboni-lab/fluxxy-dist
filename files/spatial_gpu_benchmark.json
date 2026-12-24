@@ -1,0 +1,25 @@
+{
+  "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+  "backend": "Vulkan",
+  "device_used": "gpu",
+  "grid_shape": [
+    64,
+    64
+  ],
+  "n_tissue_pixels": 2207,
+  "n_posterior_draws_per_pixel": 64,
+  "total_posterior_draws": 141248,
+  "maldi_dropout_rate": 0.2,
+  "fmpe_train_time_s": 1.34,
+  "batch_infer_time_ms": 34609.5,
+  "ms_per_pixel": 15.682,
+  "pixels_per_sec": 63.8,
+  "ood_lesion_detection_rate_pct": 100.0,
+  "est_classical_nls_hours": 1.53,
+  "zone_pixel_counts": {
+    "cortex": 1214,
+    "OS": 518,
+    "medulla": 413,
+    "focal_ood_lesion": 62
+  }
+}

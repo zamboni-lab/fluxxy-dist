@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E. coli Chemostat INST-MFA — Unified Report</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --tint: #f7f6f2;
+  --border: #e4e2dc;
+  --border-subtle: #efede8;
+  --ink: #141413;
+  --muted: #57534e;
+  --subtle: #8c877e;
+  --cobalt: #1b435d;
+  --teal: #2e6f68;
+  --teal-soft: #f7f6f2;
+  --vermilion: #b9382c;
+  --vermilion-soft: #f7f6f2;
+  --amber: #9a6b2f;
+  --amber-soft: #f7f6f2;
+  --blue-soft: #f7f6f2;
+  --radius: 2px;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.fx-wrap { max-width: 1080px; margin: 0 auto; padding: 32px 28px 72px; }
+.fx-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap;
+  border-top: 2px solid var(--ink);
+  padding-top: 18px;
+  margin-bottom: 24px;
+}
+.fx-brand {
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 500; color: var(--muted); margin-bottom: 8px;
+}
+.fx-title {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 400; letter-spacing: -0.015em;
+  line-height: 1.2; margin: 0; color: var(--ink);
+}
+.fx-subtitle { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.fx-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fx-btn {
+  appearance: none; border: 1px solid var(--border); background: transparent;
+  color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 500;
+  letter-spacing: 0.02em; padding: 5px 11px; border-radius: 2px; cursor: pointer;
+  text-decoration: none; transition: border-color 0.12s, background 0.12s;
+}
+.fx-btn:hover { background: var(--tint); border-color: var(--ink); }
+.fx-btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.fx-btn-primary:hover { background: var(--cobalt); border-color: var(--cobalt); }
+.fx-btn-sm { padding: 3px 8px; font-size: 11px; }
+.fx-tabs {
+  display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px; padding: 0;
+}
+.fx-tab {
+  appearance: none; border: none; border-bottom: 2px solid transparent;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12.5px; font-weight: 500;
+  letter-spacing: 0.03em; padding: 8px 0 10px; margin-bottom: -1px;
+  cursor: pointer; transition: color 0.12s, border-color 0.12s;
+}
+.fx-tab:hover { color: var(--ink); }
+.fx-tab.active {
+  color: var(--ink); font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+.fx-subtabs {
+  display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-subtle); padding: 0;
+}
+.fx-subtab {
+  appearance: none; border: none; border-bottom: 1.5px solid transparent;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.02em; padding: 6px 0 8px; margin-bottom: -1px; cursor: pointer;
+}
+.fx-subtab:hover { color: var(--ink); }
+.fx-subtab.active { color: var(--cobalt); border-bottom-color: var(--cobalt); font-weight: 600; }
+.fx-panel-view { display: none; }
+.fx-panel-view.active { display: block; }
+.fx-grid { display: grid; gap: 36px; }
+.fx-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fx-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.fx-grid-auto { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .fx-grid-2, .fx-grid-4 { grid-template-columns: 1fr; gap: 24px; } }
+.fx-card {
+  background: transparent; border: none; border-top: 1px solid var(--border);
+  border-radius: 0; padding: 20px 0 8px;
+}
+.fx-card-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+}
+.fx-card-title {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink); margin: 0;
+}
+.fx-sec-num {
+  font-family: var(--font-mono); font-size: 11px; color: var(--subtle);
+  margin-right: 8px; font-weight: 400; letter-spacing: 0.04em;
+}
+.fx-card-desc { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+.fx-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.fx-strip-cell { padding: 16px 20px 16px 0; }
+.fx-strip-cell + .fx-strip-cell {
+  border-left: 1px solid var(--border-subtle); padding-left: 20px;
+}
+@media (max-width: 780px) {
+  .fx-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fx-strip-cell:nth-child(3) { border-left: none; padding-left: 0; }
+  .fx-strip-cell:nth-child(n+3) { border-top: 1px solid var(--border-subtle); }
+}
+.fx-kpi-label {
+  font-family: var(--font-mono);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--subtle); font-weight: 500; margin-bottom: 5px;
+}
+.fx-kpi-val {
+  font-family: var(--font-serif);
+  font-size: 23px; font-weight: 400; letter-spacing: -0.015em;
+  color: var(--ink); line-height: 1.2;
+}
+.fx-kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.fx-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0; border-radius: 0;
+  background: transparent; color: var(--muted); white-space: nowrap;
+}
+.fx-badge::before {
+  content: ""; display: inline-block; width: 5px; height: 5px;
+  background: currentColor; flex-shrink: 0;
+}
+.fx-badge-good { color: var(--teal); }
+.fx-badge-high { color: var(--vermilion); }
+.fx-badge-low { color: var(--cobalt); }
+.fx-badge-warn { color: var(--amber); }
+.fx-badge-muted { color: var(--subtle); }
+.fx-badge-muted::before { display: none; }
+.fx-mono { font-family: var(--font-mono); font-size: 11.5px; }
+.fx-bullets { display: grid; gap: 12px; }
+.fx-bullet {
+  border-left: 2px solid var(--border);
+  padding: 2px 0 2px 14px;
+  background: transparent; border-radius: 0;
+}
+.fx-bullet-headline {
+  font-family: var(--font-serif);
+  font-weight: 400; font-size: 15.5px; color: var(--ink); line-height: 1.35;
+}
+.fx-bullet-detail { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.fx-fold {
+  border-top: 1px solid var(--border);
+  margin-top: 28px; padding-top: 14px;
+}
+.fx-fold > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); padding: 4px 0;
+  user-select: none;
+}
+.fx-fold > summary::-webkit-details-marker { display: none; }
+.fx-fold > summary:hover { color: var(--ink); }
+.fx-fold > summary::after {
+  content: "+"; font-family: var(--font-mono); font-size: 15px;
+  font-weight: 400; color: var(--subtle);
+}
+.fx-fold[open] > summary::after { content: "−"; color: var(--ink); }
+.fx-fold[open] > summary { color: var(--ink); margin-bottom: 14px; }
+.fx-toolbar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.fx-pill-group {
+  display: inline-flex; border: 1px solid var(--border); border-radius: 2px;
+  overflow: hidden; background: transparent;
+}
+.fx-pill {
+  appearance: none; border: none; border-right: 1px solid var(--border);
+  background: transparent; color: var(--muted); font-family: inherit;
+  font-size: 11.5px; font-weight: 500; padding: 5px 11px; cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.fx-pill:last-child { border-right: none; }
+.fx-pill:hover { color: var(--ink); background: var(--tint); }
+.fx-pill.active { background: var(--ink); color: #fff; }
+.fx-input {
+  border: 1px solid var(--border); border-radius: 2px; padding: 5px 9px;
+  font-family: inherit; font-size: 12px; color: var(--ink); background: var(--surface);
+}
+.fx-input:focus { outline: none; border-color: var(--ink); }
+.fx-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
+.fx-bullet-row { padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }
+.fx-bullet-row:last-child { border-bottom: none; }
+.fx-budget-bar {
+  display: flex; height: 8px; border-radius: 1px; overflow: hidden;
+  background: var(--border-subtle); margin: 8px 0 8px;
+}
+.fx-budget-seg { height: 100%; transition: opacity 0.12s; cursor: pointer; }
+.fx-budget-seg:hover { opacity: 0.78; }
+.fx-budget-leg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+.fx-budget-swatch {
+  display: inline-block; width: 7px; height: 7px; border-radius: 0; margin-right: 5px; vertical-align: middle;
+}
+.fx-table-wrap { overflow-x: auto; max-height: 440px; overflow-y: auto; }
+table.fx-table {
+  width: 100%; border-collapse: collapse; font-size: 12.5px;
+}
+table.fx-table th {
+  position: sticky; top: 0; background: var(--bg); text-align: left;
+  padding: 8px 10px 8px 0; border-bottom: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); font-weight: 600; cursor: pointer; user-select: none;
+}
+table.fx-table td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--border-subtle); }
+table.fx-table tr:hover td { background: var(--tint); }
+.fx-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; }
+@media (max-width: 920px) { .fx-map-layout { grid-template-columns: 1fr; } }
+.fx-drawer {
+  background: transparent; border-left: 1px solid var(--border);
+  border-radius: 0; padding: 0 0 0 20px; font-size: 12.5px;
+}
+@media (max-width: 920px) {
+  .fx-drawer { border-left: none; border-top: 1px solid var(--border); padding: 14px 0 0; }
+}
+.fx-tooltip {
+  position: fixed; z-index: 9999; pointer-events: none; display: none;
+  background: var(--ink); color: #fff; padding: 7px 10px;
+  border-radius: 2px; font-size: 11.5px; line-height: 1.45; max-width: 280px;
+}
+.fx-slider-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; flex-wrap: wrap; }
+.fx-slider-row input[type=range] { flex: 1; min-width: 180px; accent-color: var(--ink); }
+.fx-dil-bar {
+  display: flex; height: 6px; border-radius: 1px; overflow: hidden;
+  background: var(--border-subtle); margin-top: 6px;
+}
+.fx-foot {
+  margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em;
+  color: var(--subtle); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.fx-svg-box svg { width: 100%; height: auto; display: block; }
+@media print {
+  body { background: #fff; }
+  .fx-tabs, .fx-subtabs, .fx-actions, .fx-toolbar, .no-print { display: none !important; }
+  .fx-card { break-inside: avoid; }
+  .fx-wrap { padding: 0; max-width: none; }
+  .fx-panel-view.print-include { display: block !important; }
+}
+</style>
+</head>
+<body>
+<!-- FLUXXY_UNIFIED_PORT_NAV_START -->
+<style>.fxp-bar{position:sticky;top:0;z-index:9999;background:rgba(255,255,255,0.98);border-bottom:1px solid #dcdad4;font-family:'Helvetica Neue',Arial,sans-serif;}.fxp-in{max-width:1180px;margin:0 auto;padding:0 24px;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}.fxp-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}.fxp-mark{font-family:'SF Mono',Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:0.15em;color:#161615;text-decoration:none;}.fxp-sep{color:#b5b2aa;font-size:12px;}.fxp-back{font-size:12.5px;color:#1b435d;text-decoration:none;font-weight:500;}.fxp-back:hover{text-decoration:underline;}.fxp-unit{font-family:'SF Mono',Consolas,monospace;font-size:11px;color:#615e57;white-space:nowrap;}.fxp-nav{display:flex;gap:14px;flex-wrap:wrap;}.fxp-a{font-size:12.5px;color:#615e57;text-decoration:none;padding:12px 0;border-bottom:2px solid transparent;white-space:nowrap;}.fxp-a:hover{color:#161615;}.fxp-act{color:#161615;font-weight:600;border-bottom-color:#161615;}@media print{.fxp-bar{display:none!important;}}</style><nav class="fxp-bar" aria-label="FLUXXY"><div class="fxp-in"><div class="fxp-left"><a class="fxp-mark" href="../index.html">FLUXXY</a><span class="fxp-sep">&middot;</span><a class="fxp-back" href="../instationary.html">&larr; Instationary</a><span class="fxp-sep">&middot;</span><span class="fxp-unit">Units: µmol/(gDW·min) · µmol/gDW</span></div><div class="fxp-nav"><a href="../index.html" class="fxp-a">Overview</a><a href="../benchmarks.html" class="fxp-a">Benchmarks</a><a href="../cancer-models.html" class="fxp-a">Cancer</a><a href="../lipid-homeostasis.html" class="fxp-a">Lipids</a><a href="../instationary.html" class="fxp-a fxp-act">Instationary</a><a href="../spatial.html" class="fxp-a">Spatial</a><a href="../human-infusion.html" class="fxp-a">Human</a><a href="../downloads.html" class="fxp-a">Archive</a></div></div></nav>
+<!-- FLUXXY_UNIFIED_PORT_NAV_END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="fx-wrap">
+  <header class="fx-header">
+    <div>
+      <div class="fx-brand">FLUXXY &middot; METABOLIC DOSSIER</div>
+      <h1 class="fx-title">E. coli Chemostat INST-MFA — Unified Report</h1>
+      <p class="fx-subtitle">Model: ecoli_inst · ecoli_inst Metabolic Overview</p>
+    </div>
+    <div class="fx-actions no-print">
+      
+      <button class="fx-btn" onclick="window.print()">Print / PDF</button>
+    </div>
+  </header>
+  
+    <nav class="fx-tabs no-print">
+      <button class="fx-tab" data-view="clinical">Clinical</button>
+      <button class="fx-tab" data-view="pathway">Pathway</button>
+      <button class="fx-tab" data-view="kinetics">Kinetics</button>
+      <button class="fx-tab" data-view="expert">Expert</button>
+    </nav>
+
+    <!-- 1. CLINICAL VIEW -->
+    <section id="view-clinical" class="fx-panel-view print-include">
+      <div class="fx-strip"><div class="fx-strip-cell"><div class="fx-kpi-label">Fit Confidence</div><div class="fx-kpi-val">χ²/dof 0.00</div><div class="fx-kpi-sub">Good fit</div></div><div class="fx-strip-cell"><div class="fx-kpi-label">Key Signals</div><div class="fx-kpi-val">119</div><div class="fx-kpi-sub">Tracked reactions</div></div><div class="fx-strip-cell"><div class="fx-kpi-label">Network Scope</div><div class="fx-kpi-val">119</div><div class="fx-kpi-sub">71 metabolites</div></div><div class="fx-strip-cell"><div class="fx-kpi-label">Method</div><div class="fx-kpi-val">MAP</div><div class="fx-kpi-sub">ecoli_inst</div></div></div>
+      <div style="margin-bottom:32px">
+        <div class="fx-card-head"><h3 class="fx-card-title"><span class="fx-sec-num">00</span>Summary Findings</h3><span class="fx-badge fx-badge-muted">Rule-grounded from posterior draws</span></div>
+        <div class="fx-bullets"><div class="fx-bullet" style="border-left-color:#2E6F68"><div class="fx-bullet-headline">Model fit and inference checks passed <span class="fx-badge fx-badge-muted" style="margin-left:8px">Data Quality</span></div><div class="fx-bullet-detail">Verified: goodness-of-fit χ²/dof = 0.00.</div></div><div class="fx-bullet" style="border-left-color:#9A6B2F"><div class="fx-bullet-headline">Potential bottleneck at Pyruvate, X5P, α-Ketoglutarate <span class="fx-badge fx-badge-muted" style="margin-left:8px">Kinetics</span></div><div class="fx-bullet-detail">High pool size paired with slow turnover suggests a downstream constriction or accumulation.</div></div><div class="fx-bullet" style="border-left-color:#1B435D"><div class="fx-bullet-headline">High hidden demand at Glucose-6-P, DHAP, PEP <span class="fx-badge fx-badge-muted" style="margin-left:8px">Kinetics</span></div><div class="fx-bullet-detail">Small pool size with rapid turnover—active flux that static metabolomics misses.</div></div></div>
+      </div>
+      <div class="fx-grid fx-grid-2" style="margin-bottom:8px">
+        <div class="fx-card">
+          <div class="fx-card-head"><div><h3 class="fx-card-title"><span class="fx-sec-num">01</span>Metabolic Lab Report</h3><p class="fx-card-desc">Shaded band = reference range &middot; Click any metric to highlight on map.</p></div></div>
+          <div id="clin-indices"></div>
+        </div>
+        <div class="fx-card">
+          <div class="fx-card-head"><div><h3 class="fx-card-title"><span class="fx-sec-num">02</span>Fuel &amp; Energy Allocation</h3><p class="fx-card-desc">Carbon, ATP, and redox routing (posterior medians).</p></div></div>
+          <div id="clin-budgets"></div>
+        </div>
+      </div>
+      <div class="fx-card" id="forks-card" style="margin-top:20px;display:none">
+        <div class="fx-card-head">
+          <div>
+            <h3 class="fx-card-title"><span class="fx-sec-num">03</span>Key Metabolic Forks</h3>
+            <p class="fx-card-desc">Decision points governing pathway fate (thin upper bar = baseline &middot; thick bar = current &middot; click any fork to highlight on the map).</p>
+          </div>
+        </div>
+        <div id="clin-forks" class="fx-grid fx-grid-2" style="gap:24px"></div>
+      </div>
+      <details class="fx-fold no-print" id="whatif-card">
+        <summary>04 &middot; Explore hypothetical enzyme perturbation (What-If)</summary>
+        <p class="fx-card-desc" style="margin-bottom:10px">Projected downstream rerouting via posterior covariance conditioning (live solver when running <code>fluxxy serve</code>).</p>
+        <div class="fx-slider-row">
+          <label style="font-size:12px;font-weight:500">Target:</label>
+          <select id="wi-rxn" class="fx-input"></select>
+          <input id="wi-slider" type="range" min="0" max="200" step="5" value="100">
+          <span id="wi-pct" class="fx-badge fx-badge-low" style="min-width:58px;justify-content:center">100%</span>
+          <button class="fx-btn fx-btn-sm" id="wi-reset">Reset</button>
+        </div>
+        <div id="wi-results"></div>
+      </details>
+    </section>
+
+    <!-- 2. PATHWAY VIEW -->
+    <section id="view-pathway" class="fx-panel-view">
+      <div class="fx-toolbar">
+        <div class="fx-pill-group">
+          <button class="fx-pill pw-mode active" data-mode="carbon">Carbon Flow</button>
+          <button class="fx-pill pw-mode" data-mode="diff">Rewiring &Delta;</button>
+          <button class="fx-pill pw-mode" data-mode="fog">Uncertainty Fog</button>
+          <button class="fx-pill pw-mode" data-mode="sankey">Carbon River</button>
+        </div>
+        <label class="fx-toggle"><input type="checkbox" id="pw-xch"> Exchange halos</label>
+        <label class="fx-toggle"><input type="checkbox" id="pw-vals" checked> Values</label>
+        <label class="fx-toggle"><input type="checkbox" id="pw-ids"> Reaction IDs</label>
+        <span id="pw-sk-color-wrap" style="display:none"><label class="fx-toggle"><input type="checkbox" id="pw-sk-delta"> Color by &Delta;</label></span>
+        <button class="fx-btn fx-btn-sm" id="pw-clear-hl" style="display:none">Clear highlight</button>
+        <span id="pw-zoom-wrap" style="margin-left:auto;display:inline-flex;gap:4px;align-items:center">
+          <button class="fx-btn fx-btn-sm" id="pw-zoom-in" title="Zoom in">+</button>
+          <button class="fx-btn fx-btn-sm" id="pw-zoom-out" title="Zoom out">&minus;</button>
+          <button class="fx-btn fx-btn-sm" id="pw-zoom-rst" title="Reset view">1:1</button>
+          <button class="fx-btn fx-btn-sm" onclick="fxDownloadSvg('pw-svg','fluxxy_pathway.svg')">&darr; SVG</button>
+        </span>
+      </div>
+      <div class="fx-map-layout">
+        <div id="pw-canvas" class="fx-svg-box" style="background:#fafaf7;min-height:360px"></div>
+        <aside class="fx-drawer" id="pw-drawer">
+          <div class="fx-kpi-label" style="margin-bottom:8px">Inspector</div>
+          <div id="pw-inspector" style="color:var(--muted)">Click any reaction arrow or metabolite node to inspect posterior flux, uncertainty, and exchange activity.</div>
+        </aside>
+      </div>
+      <details class="fx-fold" style="margin-top:24px">
+        <summary>Show full reaction flux table &amp; 95% credible intervals</summary>
+        <div class="fx-card-head">
+          <span class="fx-card-desc">Search by enzyme name, reaction ID, or pathway</span>
+          <input id="pw-search" class="fx-input" placeholder="Filter reactions...">
+        </div>
+        <div id="pw-table-wrap" class="fx-table-wrap"></div>
+      </details>
+    </section>
+
+    <!-- 3. KINETICS VIEW -->
+    <section id="view-kinetics" class="fx-panel-view">
+      <div class="fx-card" style="margin-bottom:16px">
+        <div class="fx-card-head">
+          <div><h3 class="fx-card-title">Pool Size vs. Turnover Quadrant</h3><p class="fx-card-desc">Distinguishes downstream bottlenecks (high pool, slow turnover) from hidden high-demand nodes (small pool, fast turnover).</p></div>
+          <button class="fx-btn fx-btn-sm" onclick="fxDownloadSvg('rep-quad-svg','turnover_quadrant.svg')">&darr; SVG</button>
+        </div>
+        <div id="rep-quad" class="fx-svg-box"></div>
+      </div>
+      <div class="fx-card" id="rep-dil-card" style="margin-bottom:16px;display:none">
+        <div class="fx-card-head"><h3 class="fx-card-title">Active vs. Inactive / Diluted Pool Fractions</h3></div>
+        <div id="rep-dil-bars"></div>
+      </div>
+      <div class="fx-card" id="rep-inst-card" style="display:none">
+        <div class="fx-card-head"><h3 class="fx-card-title">Dynamic Labeling Trajectories (INST-MFA)</h3><input id="rep-inst-q" class="fx-input" placeholder="Filter fragment..."></div>
+        <div id="rep-inst-grid" class="fx-grid fx-grid-auto"></div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERT VIEW -->
+    <section id="view-expert" class="fx-panel-view">
+      <div class="fx-subtabs">
+        <button class="fx-subtab active" data-sub="contraction">Contraction</button>
+        <button class="fx-subtab" data-sub="corr">Correlations &amp; Ridges</button>
+        <button class="fx-subtab" data-sub="profile">Profile Likelihood</button>
+        <button class="fx-subtab" data-sub="ppc">PPC &amp; SBC</button>
+        <button class="fx-subtab" data-sub="models">Models &amp; OED</button>
+      </div>
+      <div id="ex-contraction" class="ex-pane"></div>
+      <div id="ex-corr" class="ex-pane" style="display:none"></div>
+      <div id="ex-profile" class="ex-pane" style="display:none"></div>
+      <div id="ex-ppc" class="ex-pane" style="display:none"></div>
+      <div id="ex-models" class="ex-pane" style="display:none"></div>
+    </section>
+    
+  <footer class="fx-foot">
+    <span>Offline monograph &middot; zero external dependencies</span>
+    <span>Zamboni Lab &middot; ETH Zurich</span>
+  </footer>
+</div>
+<div id="fx-tooltip" class="fx-tooltip"></div>
+<script id="fx-data" type="application/json">{"title":"E. coli Chemostat INST-MFA \u2014 Unified Report","model_id":"ecoli_inst","labels":["Baseline","Sample"],"default_view":"kinetics","live_api_base":null,"bullets":[{"severity":"good","category":"Data Quality","headline":"Model fit and inference checks passed","detail":"Verified: goodness-of-fit \u03c7\u00b2/dof = 0.00."},{"severity":"warn","category":"Kinetics","headline":"Potential bottleneck at Pyruvate, X5P, \u03b1-Ketoglutarate","detail":"High pool size paired with slow turnover suggests a downstream constriction or accumulation."},{"severity":"info","category":"Kinetics","headline":"High hidden demand at Glucose-6-P, DHAP, PEP","detail":"Small pool size with rapid turnover\u2014active flux that static metabolomics misses."}],"phenotype":{"indices":[],"budgets":[]},"graph":{"model_id":"ecoli_inst","nodes":[{"id":"AKG","label":"\u03b1-Ketoglutarate","compartment":"c","n_carbons":5,"x":0.5,"y":0.14,"throughput":38.616,"pool_size":0.6521649157442341,"is_cofactor":false},{"id":"ATP","label":"ATP","compartment":"c","n_carbons":0,"x":0.36,"y":0.14,"throughput":518.968,"pool_size":null,"is_cofactor":false},{"id":"Ac","label":"Ac","compartment":"c","n_carbons":2,"x":0.36,"y":0.2,"throughput":94.313,"pool_size":null,"is_cofactor":false},{"id":"AcCoA","label":"Acetyl-CoA","compartment":"c","n_carbons":2,"x":0.64,"y":0.14,"throughput":322.353,"pool_size":0.391758806,"is_cofactor":false},{"id":"Ala","label":"Alanine","compartment":"c","n_carbons":3,"x":0.5,"y":0.1677,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Arg","label":"Arg","compartment":"c","n_carbons":6,"x":0.5,"y":0.1954,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Asn","label":"Asn","compartment":"c","n_carbons":4,"x":0.36,"y":0.26,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Asp","label":"Aspartate","compartment":"c","n_carbons":4,"x":0.5,"y":0.2231,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"BM","label":"BM","compartment":"c","n_carbons":0,"x":0.22,"y":0.14,"throughput":0.006,"pool_size":null,"is_cofactor":false},{"id":"BM_ext","label":"BM_ext","compartment":"c","n_carbons":0,"x":0.08,"y":0.14,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"BM_out","label":"BM_out","compartment":"c","n_carbons":0,"x":0.36,"y":0.32,"throughput":0.006,"pool_size":null,"is_cofactor":false},{"id":"CO2","label":"CO\u2082","compartment":"c","n_carbons":1,"x":0.36,"y":0.38,"throughput":345.591,"pool_size":null,"is_cofactor":true},{"id":"CO2_out","label":"CO2_out","compartment":"c","n_carbons":1,"x":0.36,"y":0.44,"throughput":0.0,"pool_size":null,"is_cofactor":true},{"id":"CO2_unlabeled","label":"CO2_unlabeled","compartment":"c","n_carbons":1,"x":0.22,"y":0.26,"throughput":0.0,"pool_size":null,"is_cofactor":true},{"id":"CO2_unlabeled_in","label":"CO2_unlabeled_in","compartment":"c","n_carbons":1,"x":0.08,"y":0.26,"throughput":0.0,"pool_size":null,"is_cofactor":true},{"id":"Cit","label":"Citrate","compartment":"c","n_carbons":6,"x":0.64,"y":0.2,"throughput":0.0,"pool_size":8.54067356982904,"is_cofactor":false},{"id":"Cys","label":"Cys","compartment":"c","n_carbons":3,"x":0.36,"y":0.5,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"DHAP","label":"DHAP","compartment":"c","n_carbons":3,"x":0.64,"y":0.26,"throughput":351.122,"pool_size":0.4614996812229771,"is_cofactor":false},{"id":"E4P","label":"Erythrose-4-P","compartment":"c","n_carbons":4,"x":0.5,"y":0.2508,"throughput":22.207,"pool_size":0.0016807610000029822,"is_cofactor":false},{"id":"F6P","label":"Fructose-6-P","compartment":"c","n_carbons":6,"x":0.36,"y":0.56,"throughput":22.207,"pool_size":0.3509957779574324,"is_cofactor":false},{"id":"FADH2","label":"FADH2","compartment":"c","n_carbons":0,"x":0.64,"y":0.32,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"FBP","label":"Fructose-1,6-BP","compartment":"c","n_carbons":6,"x":0.5,"y":0.2785,"throughput":351.122,"pool_size":null,"is_cofactor":false},{"id":"FTHF","label":"FTHF","compartment":"c","n_carbons":1,"x":0.78,"y":0.14,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Fum","label":"Fumarate","compartment":"c","n_carbons":4,"x":0.5,"y":0.3062,"throughput":0.0,"pool_size":0.2760335289660008,"is_cofactor":false},{"id":"G6P","label":"Glucose-6-P","compartment":"c","n_carbons":6,"x":0.22,"y":0.38,"throughput":555.954,"pool_size":0.3672455874578171,"is_cofactor":false},{"id":"GAP","label":"Glyceraldehyde-3-P","compartment":"c","n_carbons":3,"x":0.5,"y":0.3338,"throughput":713.573,"pool_size":null,"is_cofactor":false},{"id":"Gln","label":"Glutamine","compartment":"c","n_carbons":5,"x":0.36,"y":0.62,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Glu","label":"Glutamate","compartment":"c","n_carbons":5,"x":0.36,"y":0.68,"throughput":0.0,"pool_size":5.550997755852566,"is_cofactor":false},{"id":"Gluc_ext","label":"Gluc_ext","compartment":"c","n_carbons":6,"x":0.08,"y":0.38,"throughput":429.85,"pool_size":null,"is_cofactor":false},{"id":"Gly","label":"Gly","compartment":"c","n_carbons":2,"x":0.64,"y":0.38,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Glyox","label":"Glyox","compartment":"c","n_carbons":2,"x":0.92,"y":0.5,"throughput":9.266,"pool_size":null,"is_cofactor":false},{"id":"His","label":"His","compartment":"c","n_carbons":6,"x":0.5,"y":0.3615,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"ICit","label":"ICit","compartment":"c","n_carbons":6,"x":0.78,"y":0.5,"throughput":47.883,"pool_size":null,"is_cofactor":false},{"id":"Ile","label":"Ile","compartment":"c","n_carbons":6,"x":0.5,"y":0.3892,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"KDPG","label":"KDPG","compartment":"c","n_carbons":6,"x":0.5,"y":0.4169,"throughput":3.064,"pool_size":null,"is_cofactor":false},{"id":"LL_DAP","label":"LL_DAP","compartment":"c","n_carbons":7,"x":0.5,"y":0.4446,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Leu","label":"Leu","compartment":"c","n_carbons":6,"x":0.5,"y":0.4723,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Lys","label":"Lys","compartment":"c","n_carbons":6,"x":0.64,"y":0.44,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"MEETHF","label":"MEETHF","compartment":"c","n_carbons":1,"x":0.64,"y":0.5,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"METHF","label":"METHF","compartment":"c","n_carbons":1,"x":0.36,"y":0.74,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Mal","label":"Malate","compartment":"c","n_carbons":4,"x":0.64,"y":0.56,"throughput":0.441,"pool_size":3.666000284205724,"is_cofactor":false},{"id":"Met","label":"Met","compartment":"c","n_carbons":5,"x":0.5,"y":0.5,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"NADH","label":"NADH","compartment":"c","n_carbons":0,"x":0.22,"y":0.5,"throughput":590.491,"pool_size":null,"is_cofactor":false},{"id":"NADH_ext","label":"NADH_ext","compartment":"c","n_carbons":0,"x":0.08,"y":0.5,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"NADPH","label":"NADPH","compartment":"c","n_carbons":0,"x":0.36,"y":0.8,"throughput":165.161,"pool_size":null,"is_cofactor":false},{"id":"NH3","label":"NH3","compartment":"c","n_carbons":0,"x":0.22,"y":0.62,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"NH3_ext","label":"NH3_ext","compartment":"c","n_carbons":0,"x":0.08,"y":0.62,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"O2","label":"O2","compartment":"c","n_carbons":0,"x":0.22,"y":0.74,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"O2_ext","label":"O2_ext","compartment":"c","n_carbons":0,"x":0.08,"y":0.74,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"OAC","label":"Oxaloacetate","compartment":"c","n_carbons":4,"x":0.5,"y":0.5277,"throughput":78.494,"pool_size":null,"is_cofactor":false},{"id":"PEP","label":"PEP","compartment":"c","n_carbons":3,"x":0.5,"y":0.5554,"throughput":350.501,"pool_size":0.05929554606618839,"is_cofactor":false},{"id":"Phe","label":"Phe","compartment":"c","n_carbons":9,"x":0.5,"y":0.5831,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Pro","label":"Pro","compartment":"c","n_carbons":5,"x":0.5,"y":0.6108,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Pyr","label":"Pyruvate","compartment":"c","n_carbons":3,"x":0.5,"y":0.6385,"throughput":500.488,"pool_size":5.817506607329269,"is_cofactor":false},{"id":"R5P","label":"Ribose-5-P","compartment":"c","n_carbons":5,"x":0.64,"y":0.62,"throughput":0.0,"pool_size":1.3112640608184332,"is_cofactor":false},{"id":"Ru5P","label":"Ribulose-5-P","compartment":"c","n_carbons":5,"x":0.5,"y":0.6662,"throughput":47.489,"pool_size":0.002599999999999999,"is_cofactor":false},{"id":"S7P","label":"Sedoheptulose-7-P","compartment":"c","n_carbons":7,"x":0.64,"y":0.68,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"SO4","label":"SO4","compartment":"c","n_carbons":0,"x":0.22,"y":0.86,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"SO4_ext","label":"SO4_ext","compartment":"c","n_carbons":0,"x":0.08,"y":0.86,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Ser","label":"Serine","compartment":"c","n_carbons":3,"x":0.5,"y":0.6938,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Suc","label":"Succinate","compartment":"c","n_carbons":4,"x":0.5,"y":0.7215,"throughput":14.387,"pool_size":1.376050015218235,"is_cofactor":false},{"id":"SucCoA","label":"SucCoA","compartment":"c","n_carbons":4,"x":0.64,"y":0.74,"throughput":5.121,"pool_size":0.8393762153147402,"is_cofactor":false},{"id":"TA_C3","label":"TA_C3","compartment":"c","n_carbons":3,"x":0.78,"y":0.86,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"TK_C2","label":"TK_C2","compartment":"c","n_carbons":2,"x":0.5,"y":0.7492,"throughput":22.207,"pool_size":null,"is_cofactor":false},{"id":"Thr","label":"Thr","compartment":"c","n_carbons":4,"x":0.5,"y":0.7769,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Trp","label":"Trp","compartment":"c","n_carbons":11,"x":0.5,"y":0.8046,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Tyr","label":"Tyr","compartment":"c","n_carbons":9,"x":0.5,"y":0.8323,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"Val","label":"Val","compartment":"c","n_carbons":5,"x":0.5,"y":0.86,"throughput":0.0,"pool_size":null,"is_cofactor":false},{"id":"X5P","label":"X5P","compartment":"c","n_carbons":5,"x":0.64,"y":0.8,"throughput":47.489,"pool_size":1.2547588499203037,"is_cofactor":false},{"id":"_3PG","label":"_3PG","compartment":"c","n_carbons":3,"x":0.64,"y":0.86,"throughput":362.452,"pool_size":null,"is_cofactor":false},{"id":"_6PG","label":"_6PG","compartment":"c","n_carbons":6,"x":0.36,"y":0.86,"throughput":129.167,"pool_size":0.5844103070588793,"is_cofactor":false}],"edges":[{"id":"EMP1_v1","name":"EMP1_v1","pathway":"Glycolysis","sources":["PEP"],"targets":["Pyr"],"is_boundary":false,"net":143.2834649574315,"mean":143.2834649574315,"ci_low":143.2834649574315,"ci_high":143.2834649574315,"ci_width":0.0,"carbon_flux":429.8503948722945,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"EMP2_v2","name":"EMP2_v2","pathway":"Glycolysis","sources":["G6P"],"targets":["F6P"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"EMP3_v3","name":"EMP3_v3","pathway":"Glycolysis","sources":["F6P","ATP"],"targets":["FBP"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"EMP4_v4","name":"EMP4_v4","pathway":"Glycolysis","sources":["FBP"],"targets":["GAP","DHAP"],"is_boundary":false,"net":117.0406108131956,"mean":117.0406108131956,"ci_low":117.0406108131956,"ci_high":117.0406108131956,"ci_width":0.0,"carbon_flux":702.2436648791736,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"EMP5_v5","name":"EMP5_v5","pathway":"Glycolysis","sources":["DHAP"],"targets":["GAP"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"EMP6_v6","name":"EMP6_v6","pathway":"Glycolysis","sources":["GAP"],"targets":["_3PG","ATP","NADH"],"is_boundary":false,"net":241.63434519770124,"mean":241.63434519770124,"ci_low":241.63434519770124,"ci_high":241.63434519770124,"ci_width":0.0,"carbon_flux":724.9030355931037,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"EMP7_v7","name":"EMP7_v7","pathway":"Glycolysis","sources":["_3PG"],"targets":["PEP"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"EMP8_v8","name":"EMP8_v8","pathway":"Glycolysis","sources":["PEP"],"targets":["Pyr","ATP"],"is_boundary":false,"net":38.05456354404995,"mean":38.05456354404995,"ci_low":38.05456354404995,"ci_high":38.05456354404995,"ci_width":0.0,"carbon_flux":114.16369063214984,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"TCA1_v20","name":"TCA1_v20","pathway":"TCA Cycle","sources":["Pyr"],"targets":["AcCoA","CO2","NADH"],"is_boundary":false,"net":152.02654489749887,"mean":152.02654489749887,"ci_low":152.02654489749887,"ci_high":152.02654489749887,"ci_width":0.0,"carbon_flux":456.0796346924966,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"TCA2_v21","name":"TCA2_v21","pathway":"TCA Cycle","sources":["AcCoA","OAC"],"targets":["Cit"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"TCA4_v23","name":"TCA4_v23","pathway":"TCA Cycle","sources":["ICit"],"targets":["AKG","CO2","NADPH"],"is_boundary":false,"net":12.87214303620301,"mean":12.87214303620301,"ci_low":12.87214303620301,"ci_high":12.87214303620301,"ci_width":0.0,"carbon_flux":77.23285821721805,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"TCA6_v25___1","name":"TCA6_v25___1","pathway":"TCA Cycle","sources":["SucCoA"],"targets":["Suc","ATP"],"is_boundary":false,"net":-2.5605379191764683,"mean":-2.5605379191764683,"ci_low":-2.5605379191764683,"ci_high":-2.5605379191764683,"ci_width":0.0,"carbon_flux":10.242151676705873,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"TCA6_v25___2","name":"TCA6_v25___2","pathway":"TCA Cycle","sources":["SucCoA"],"targets":["Suc","ATP"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"TCA7_v26___1","name":"TCA7_v26___1","pathway":"TCA Cycle","sources":["Suc"],"targets":["Fum","FADH2"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"TCA7_v26___2","name":"TCA7_v26___2","pathway":"TCA Cycle","sources":["Suc"],"targets":["Fum","FADH2"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"TCA8_v27___1","name":"TCA8_v27___1","pathway":"TCA Cycle","sources":["Fum"],"targets":["Mal"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"TCA8_v27___2","name":"TCA8_v27___2","pathway":"TCA Cycle","sources":["Fum"],"targets":["Mal"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"TCA9_v28___1","name":"TCA9_v28___1","pathway":"TCA Cycle","sources":["Mal"],"targets":["OAC","NADH"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"PPP1_v9___1","name":"PPP1_v9___1","pathway":"Pentose Phosphate","sources":["G6P"],"targets":["_6PG","NADPH"],"is_boundary":false,"net":42.03446924231313,"mean":42.03446924231313,"ci_low":42.03446924231313,"ci_high":42.03446924231313,"ci_width":0.0,"carbon_flux":252.2068154538788,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"PPP3_v11___1","name":"PPP3_v11___1","pathway":"Pentose Phosphate","sources":["Ru5P"],"targets":["X5P"],"is_boundary":false,"net":18.99556891058007,"mean":18.99556891058007,"ci_low":18.99556891058007,"ci_high":18.99556891058007,"ci_width":0.0,"carbon_flux":94.97784455290034,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"PPP4_v12___1","name":"PPP4_v12___1","pathway":"Pentose Phosphate","sources":["Ru5P"],"targets":["R5P"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"ANA3_v33___1","name":"ANA3_v33___1","pathway":"Core Network","sources":["PEP","CO2"],"targets":["OAC"],"is_boundary":false,"net":39.24698487675528,"mean":39.24698487675528,"ci_low":39.24698487675528,"ci_high":39.24698487675528,"ci_width":0.0,"carbon_flux":156.9879395070211,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"ANA1_v31___1","name":"ANA1_v31___1","pathway":"Core Network","sources":["Mal"],"targets":["Pyr","NADPH","CO2"],"is_boundary":false,"net":0.2203534089822371,"mean":0.2203534089822371,"ci_low":0.2203534089822371,"ci_high":0.2203534089822371,"ci_width":0.0,"carbon_flux":0.8814136359289484,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA1_v36___1","name":"AA1_v36___1","pathway":"Core Network","sources":["AKG","NADPH","NH3"],"targets":["Glu"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA3_v38___1","name":"AA3_v38___1","pathway":"Core Network","sources":["Glu","NADPH","ATP"],"targets":["Pro"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA2_v37___1","name":"AA2_v37___1","pathway":"Core Network","sources":["Glu","NH3","ATP"],"targets":["Gln"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"G6P_bm___1","name":"G6P_bm___1","pathway":"Core Network","sources":["G6P"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"F6P_bm___1","name":"F6P_bm___1","pathway":"Core Network","sources":["F6P"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"R5P_bm___1","name":"R5P_bm___1","pathway":"Core Network","sources":["R5P"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"_3PG_bm___1","name":"_3PG_bm___1","pathway":"Core Network","sources":["_3PG"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"PEP_bm___1","name":"PEP_bm___1","pathway":"Core Network","sources":["PEP"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Pyr_bm___1","name":"Pyr_bm___1","pathway":"Core Network","sources":["Pyr"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AcCoA_bm___1","name":"AcCoA_bm___1","pathway":"Core Network","sources":["AcCoA"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":2.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AKG_bm___1","name":"AKG_bm___1","pathway":"TCA Cycle","sources":["AKG"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"OAC_bm___1","name":"OAC_bm___1","pathway":"Core Network","sources":["OAC"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Tyr_bm___1","name":"Tyr_bm___1","pathway":"Core Network","sources":["Tyr"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":9.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Phe_bm___1","name":"Phe_bm___1","pathway":"Core Network","sources":["Phe"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":9.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Ala_bm___1","name":"Ala_bm___1","pathway":"Core Network","sources":["Ala"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Val_bm___1","name":"Val_bm___1","pathway":"Core Network","sources":["Val"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"mu1___1","name":"mu1___1","pathway":"Core Network","sources":["BM_ext"],"targets":["BM"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Pro_bm___1","name":"Pro_bm___1","pathway":"Core Network","sources":["Pro"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Gln_bm___1","name":"Gln_bm___1","pathway":"Core Network","sources":["Gln"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Glu_bm___1","name":"Glu_bm___1","pathway":"Core Network","sources":["Glu"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Asn_bm___1","name":"Asn_bm___1","pathway":"Core Network","sources":["Asn"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Ile_bm___1","name":"Ile_bm___1","pathway":"Core Network","sources":["Ile"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Met_bm___1","name":"Met_bm___1","pathway":"Core Network","sources":["Met"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Ser_bm___1","name":"Ser_bm___1","pathway":"Core Network","sources":["Ser"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Gly_bm___1","name":"Gly_bm___1","pathway":"Core Network","sources":["Gly"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":2.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Cys_bm___1","name":"Cys_bm___1","pathway":"Core Network","sources":["Cys"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA8_v44___1","name":"AA8_v44___1","pathway":"Core Network","sources":["Ser"],"targets":["Gly","MEETHF"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"MEETHF_bm___1","name":"MEETHF_bm___1","pathway":"Core Network","sources":["MEETHF"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Lys_bm___1","name":"Lys_bm___1","pathway":"Core Network","sources":["Lys"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Glc_upt___1","name":"Glc_upt___1","pathway":"Core Network","sources":["Gluc_ext"],"targets":["G6P"],"is_boundary":false,"net":143.2834649574315,"mean":143.2834649574315,"ci_low":143.2834649574315,"ci_high":143.2834649574315,"ci_width":0.0,"carbon_flux":859.700789744589,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"PPP2_v10___1","name":"PPP2_v10___1","pathway":"Pentose Phosphate","sources":["_6PG"],"targets":["Ru5P","CO2","NADPH"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"PPP5_v13___1","name":"PPP5_v13___1","pathway":"Pentose Phosphate","sources":["X5P"],"targets":["GAP","TK_C2"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"PPP6_v14___1","name":"PPP6_v14___1","pathway":"Pentose Phosphate","sources":["F6P"],"targets":["TK_C2","E4P"],"is_boundary":false,"net":-7.402445096026669,"mean":-7.402445096026669,"ci_low":-7.402445096026669,"ci_high":-7.402445096026669,"ci_width":0.0,"carbon_flux":44.41467057616001,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"PPP7_v15___1","name":"PPP7_v15___1","pathway":"Pentose Phosphate","sources":["TK_C2","R5P"],"targets":["S7P"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":7.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"GAP_bm___1","name":"GAP_bm___1","pathway":"Glycolysis","sources":["GAP"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"PPP8_v16___1","name":"PPP8_v16___1","pathway":"Pentose Phosphate","sources":["TA_C3","GAP"],"targets":["F6P"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"PPP9_v17___1","name":"PPP9_v17___1","pathway":"Pentose Phosphate","sources":["S7P"],"targets":["TA_C3","E4P"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":7.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"PPP10_v18___1","name":"PPP10_v18___1","pathway":"Pentose Phosphate","sources":["_6PG"],"targets":["KDPG"],"is_boundary":false,"net":1.0213180982460393,"mean":1.0213180982460393,"ci_low":1.0213180982460393,"ci_high":1.0213180982460393,"ci_width":0.0,"carbon_flux":6.1279085894762355,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"PPP11_v19___1","name":"PPP11_v19___1","pathway":"Pentose Phosphate","sources":["KDPG"],"targets":["Pyr","GAP"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"TCA3_v22___1","name":"TCA3_v22___1","pathway":"TCA Cycle","sources":["Cit"],"targets":["ICit"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"TCA5_v24___1","name":"TCA5_v24___1","pathway":"TCA Cycle","sources":["AKG"],"targets":["CO2","SucCoA","NADH"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"GOX1_v29___1","name":"GOX1_v29___1","pathway":"Core Network","sources":["ICit"],"targets":["Suc","Glyox"],"is_boundary":false,"net":3.088755331322715,"mean":3.088755331322715,"ci_low":3.088755331322715,"ci_high":3.088755331322715,"ci_width":0.0,"carbon_flux":18.532531987936288,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"GOX1_v29___2","name":"GOX1_v29___2","pathway":"Core Network","sources":["ICit"],"targets":["Suc","Glyox"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"GOX2_v30___1","name":"GOX2_v30___1","pathway":"Core Network","sources":["Glyox","AcCoA"],"targets":["Mal"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"ANA2_v32___1","name":"ANA2_v32___1","pathway":"Core Network","sources":["Mal"],"targets":["Pyr","CO2","NADH"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"ANA4_v34___1","name":"ANA4_v34___1","pathway":"Core Network","sources":["OAC","ATP"],"targets":["PEP","CO2"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AC1_v35___1","name":"AC1_v35___1","pathway":"Core Network","sources":["AcCoA"],"targets":["Ac","ATP"],"is_boundary":false,"net":94.31333283900106,"mean":94.31333283900106,"ci_low":94.31333283900106,"ci_high":94.31333283900106,"ci_width":0.0,"carbon_flux":188.62666567800213,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":2.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"AA9_v45___1","name":"AA9_v45___1","pathway":"Core Network","sources":["Gly"],"targets":["NADH","NH3","CO2","MEETHF"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":2.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"AA7_v43___1","name":"AA7_v43___1","pathway":"Core Network","sources":["_3PG","Glu"],"targets":["NADH","AKG","Ser"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":8.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA11_v47___1","name":"AA11_v47___1","pathway":"Core Network","sources":["AcCoA","ATP","SO4","NADPH","Ser"],"targets":["Cys","Ac"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA10_v46___1","name":"AA10_v46___1","pathway":"Core Network","sources":["Thr"],"targets":["AcCoA","NADH","Gly"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA23_v42___1","name":"AA23_v42___1","pathway":"Core Network","sources":["Glu","Pyr"],"targets":["AKG","Ala"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":8.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA16_v52___1","name":"AA16_v52___1","pathway":"Core Network","sources":["NADPH","Pyr","Glu"],"targets":["CO2","Val","AKG"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":11.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA4_v39___1","name":"AA4_v39___1","pathway":"Core Network","sources":["ATP","NADPH","CO2","AcCoA","Glu","Gln","Asp"],"targets":["Arg","Ac","Fum","AKG"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":17.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Arg_bm___1","name":"Arg_bm___1","pathway":"Core Network","sources":["Arg"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA21_v57___1","name":"AA21_v57___1","pathway":"Core Network","sources":["ATP","Gln","Ser","PEP","E4P","NADPH","R5P"],"targets":["GAP","Trp","CO2","Glu","Pyr"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":23.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA19_v55___1","name":"AA19_v55___1","pathway":"Core Network","sources":["NADPH","ATP","PEP","E4P","Glu"],"targets":["Phe","CO2","AKG"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":15.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA20_v56___1","name":"AA20_v56___1","pathway":"Core Network","sources":["NADPH","Glu","PEP","E4P","ATP"],"targets":["NADH","Tyr","AKG","CO2"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":15.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA22_v58___1","name":"AA22_v58___1","pathway":"Core Network","sources":["ATP","FTHF","Asp","R5P","Gln"],"targets":["NADH","AKG","His","Fum"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":15.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"His_bm___1","name":"His_bm___1","pathway":"Core Network","sources":["His"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Trp_bm___1","name":"Trp_bm___1","pathway":"Core Network","sources":["Trp"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":11.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Thr_bm___1","name":"Thr_bm___1","pathway":"Core Network","sources":["Thr"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA12_v48___1","name":"AA12_v48___1","pathway":"Core Network","sources":["Asp","Glu","NADPH","SucCoA","Pyr","ATP"],"targets":["LL_DAP","AKG","Suc"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":16.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA12_v48___2","name":"AA12_v48___2","pathway":"Core Network","sources":["Asp","Glu","NADPH","SucCoA","Pyr","ATP"],"targets":["LL_DAP","AKG","Suc"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":16.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA12_v48___3","name":"AA12_v48___3","pathway":"Core Network","sources":["Asp","Glu","NADPH","SucCoA","Pyr","ATP"],"targets":["LL_DAP","AKG","Suc"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":16.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA12_v48___4","name":"AA12_v48___4","pathway":"Core Network","sources":["Asp","Glu","NADPH","SucCoA","Pyr","ATP"],"targets":["LL_DAP","AKG","Suc"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":16.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA6_v41___1","name":"AA6_v41___1","pathway":"Core Network","sources":["ATP","Asp","NH3"],"targets":["Asn"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA14_v50___1","name":"AA14_v50___1","pathway":"Core Network","sources":["NADPH","Asp","ATP"],"targets":["Thr"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA15_v51___1","name":"AA15_v51___1","pathway":"Core Network","sources":["SucCoA","ATP","Asp","NADPH","METHF","Cys"],"targets":["Pyr","Met","NH3","Suc"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":12.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA15_v51___2","name":"AA15_v51___2","pathway":"Core Network","sources":["SucCoA","ATP","Asp","NADPH","METHF","Cys"],"targets":["Pyr","Met","NH3","Suc"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":12.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA18_v54___1","name":"AA18_v54___1","pathway":"Core Network","sources":["Glu","NADPH","Thr","Pyr"],"targets":["Ile","NH3","CO2","AKG"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":12.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA13_v49___1","name":"AA13_v49___1","pathway":"Core Network","sources":["LL_DAP"],"targets":["CO2","Lys"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":7.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA13_v49___2","name":"AA13_v49___2","pathway":"Core Network","sources":["LL_DAP"],"targets":["CO2","Lys"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":7.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA5_v40___1","name":"AA5_v40___1","pathway":"Core Network","sources":["Glu","OAC"],"targets":["AKG","Asp"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":9.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"AA17_v53___1","name":"AA17_v53___1","pathway":"Core Network","sources":["Glu","AcCoA","Pyr","NADPH"],"targets":["AKG","Leu","NADH","CO2"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":13.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Leu_bm___1","name":"Leu_bm___1","pathway":"Core Network","sources":["Leu"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"C2_v60___1","name":"C2_v60___1","pathway":"Core Network","sources":["MEETHF"],"targets":["FTHF","NADPH"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"C1_v59___1","name":"C1_v59___1","pathway":"Core Network","sources":["MEETHF","NADH"],"targets":["METHF"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"OXP2_v62___1","name":"OXP2_v62___1","pathway":"Core Network","sources":["FADH2","O2"],"targets":["ATP"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"OXP1_v61___1","name":"OXP1_v61___1","pathway":"Core Network","sources":["NADH","O2"],"targets":["ATP"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"TP4_v68___1","name":"TP4_v68___1","pathway":"Core Network","sources":["NH3_ext"],"targets":["NH3"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"TP1_v65___1","name":"TP1_v65___1","pathway":"Core Network","sources":["Ac"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":2.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"ATPH1_v64___1","name":"ATPH1_v64___1","pathway":"Core Network","sources":["ATP"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"TP2_v66___1","name":"TP2_v66___1","pathway":"Core Network","sources":["CO2"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"GAS2_v71___1","name":"GAS2_v71___1","pathway":"Core Network","sources":["CO2_unlabeled","CO2"],"targets":["CO2","CO2_out"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":2.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"TP5_v69___1","name":"TP5_v69___1","pathway":"Core Network","sources":["SO4_ext"],"targets":["SO4"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"TH1_v63___1","name":"TH1_v63___1","pathway":"Core Network","sources":["NADH"],"targets":["NADPH"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":true,"diff":null},{"id":"TP3_v67___1","name":"TP3_v67___1","pathway":"Core Network","sources":["O2_ext"],"targets":["O2"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"Asp_bm___1","name":"Asp_bm___1","pathway":"Core Network","sources":["Asp"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"GAS1_CO2_ext___1","name":"GAS1_CO2_ext___1","pathway":"Core Network","sources":["CO2_unlabeled_in"],"targets":["CO2_unlabeled"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"GAS3_CO2_out___1","name":"GAS3_CO2_out___1","pathway":"Core Network","sources":["CO2_out"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"ATP_bm___1","name":"ATP_bm___1","pathway":"Core Network","sources":["ATP"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"NADPH_bm___1","name":"NADPH_bm___1","pathway":"Core Network","sources":["NADPH"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"NADH_bm___1","name":"NADH_bm___1","pathway":"Core Network","sources":["NADH_ext"],"targets":["NADH"],"is_boundary":false,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"mu2_v70___1","name":"mu2_v70___1","pathway":"Core Network","sources":["BM"],"targets":["BM_out"],"is_boundary":false,"net":0.01160852830616974,"mean":0.01160852830616974,"ci_low":0.01160852830616974,"ci_high":0.01160852830616974,"ci_width":0.0,"carbon_flux":0.01160852830616974,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null},{"id":"mu_3___1","name":"mu_3___1","pathway":"Core Network","sources":["BM_out"],"targets":[],"is_boundary":true,"net":0.0,"mean":0.0,"ci_low":0.0,"ci_high":0.0,"ci_width":0.0,"carbon_flux":0.0,"baseline_net":null,"baseline_carbon_flux":null,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.0,"exchange_rho":0.0,"reversible":false,"diff":null}],"branch_points":[{"met_id":"PEP","label":"PEP Fork","reductive":false,"branches":[{"label":"EMP1_v1","rxn_id":"EMP1_v1","value":143.283,"baseline_value":null,"color":"#1B435D","pct":65.0,"baseline_pct":null,"delta_pp":null},{"label":"EMP8_v8","rxn_id":"EMP8_v8","value":38.055,"baseline_value":null,"color":"#2E6F68","pct":17.3,"baseline_pct":null,"delta_pp":null},{"label":"ANA3_v33___1","rxn_id":"ANA3_v33___1","value":39.247,"baseline_value":null,"color":"#9A6B2F","pct":17.8,"baseline_pct":null,"delta_pp":null},{"label":"PEP_bm___1","rxn_id":"PEP_bm___1","value":0.0,"baseline_value":null,"color":"#B9382C","pct":0.0,"baseline_pct":null,"delta_pp":null}]},{"met_id":"G6P","label":"Glucose-6-P Fork","reductive":false,"branches":[{"label":"EMP2_v2","rxn_id":"EMP2_v2","value":0.0,"baseline_value":null,"color":"#1B435D","pct":0.0,"baseline_pct":null,"delta_pp":null},{"label":"PPP1_v9___1","rxn_id":"PPP1_v9___1","value":42.034,"baseline_value":null,"color":"#2E6F68","pct":100.0,"baseline_pct":null,"delta_pp":null},{"label":"G6P_bm___1","rxn_id":"G6P_bm___1","value":0.0,"baseline_value":null,"color":"#9A6B2F","pct":0.0,"baseline_pct":null,"delta_pp":null}]},{"met_id":"GAP","label":"Glyceraldehyde-3-P Fork","reductive":false,"branches":[{"label":"EMP6_v6","rxn_id":"EMP6_v6","value":241.634,"baseline_value":null,"color":"#1B435D","pct":100.0,"baseline_pct":null,"delta_pp":null},{"label":"GAP_bm___1","rxn_id":"GAP_bm___1","value":0.0,"baseline_value":null,"color":"#2E6F68","pct":0.0,"baseline_pct":null,"delta_pp":null},{"label":"PPP8_v16___1","rxn_id":"PPP8_v16___1","value":0.0,"baseline_value":null,"color":"#9A6B2F","pct":0.0,"baseline_pct":null,"delta_pp":null}]}],"sankey":[{"source":"Gluc_ext","target":"G6P","value":859.701,"baseline_value":null,"delta":null,"fog":0.0,"sig":false,"rxn_id":"Glc_upt___1","col_s":0,"col_t":1,"color":"#1B435D"},{"source":"GAP","target":"_3PG","value":724.903,"baseline_value":null,"delta":null,"fog":0.0,"sig":false,"rxn_id":"EMP6_v6","col_s":0,"col_t":1,"color":"#1B435D"},{"source":"FBP","target":"GAP","value":702.244,"baseline_value":null,"delta":null,"fog":0.0,"sig":false,"rxn_id":"EMP4_v4","col_s":0,"col_t":1,"color":"#1B435D"},{"source":"Pyr","target":"AcCoA","value":456.08,"baseline_value":null,"delta":null,"fog":0.0,"sig":false,"rxn_id":"TCA1_v20","col_s":0,"col_t":1,"color":"#1B435D"},{"source":"PEP","target":"Pyr","value":429.85,"baseline_value":null,"delta":null,"fog":0.0,"sig":false,"rxn_id":"EMP1_v1","col_s":0,"col_t":1,"color":"#1B435D"},{"source":"G6P","target":"_6PG","value":252.207,"baseline_value":null,"delta":null,"fog":0.0,"sig":false,"rxn_id":"PPP1_v9___1","col_s":0,"col_t":1,"color":"#1B435D"},{"source":"AcCoA","target":"Ac","value":188.627,"baseline_value":null,"delta":null,"fog":0.0,"sig":false,"rxn_id":"AC1_v35___1","col_s":0,"col_t":1,"color":"#1B435D"},{"source":"PEP","target":"OAC","value":156.988,"baseline_value":null,"delta":null,"fog":0.0,"sig":false,"rxn_id":"ANA3_v33___1","col_s":0,"col_t":1,"color":"#1B435D"},{"source":"PEP","target":"Pyr","value":114.164,"baseline_value":null,"delta":null,"fog":0.0,"sig":false,"rxn_id":"EMP8_v8","col_s":0,"col_t":1,"color":"#1B435D"},{"source":"Ru5P","target":"X5P","value":94.978,"baseline_value":null,"delta":null,"fog":0.0,"sig":false,"rxn_id":"PPP3_v11___1","col_s":0,"col_t":1,"color":"#1B435D"},{"source":"ICit","target":"AKG","value":77.233,"baseline_value":null,"delta":null,"fog":0.0,"sig":false,"rxn_id":"TCA4_v23","col_s":0,"col_t":1,"color":"#1B435D"},{"source":"F6P","target":"TK_C2","value":44.415,"baseline_value":null,"delta":null,"fog":0.0,"sig":false,"rxn_id":"PPP6_v14___1","col_s":0,"col_t":1,"color":"#1B435D"},{"source":"ICit","target":"Suc","value":18.533,"baseline_value":null,"delta":null,"fog":0.0,"sig":false,"rxn_id":"GOX1_v29___1","col_s":0,"col_t":1,"color":"#1B435D"},{"source":"SucCoA","target":"Suc","value":10.242,"baseline_value":null,"delta":null,"fog":0.0,"sig":false,"rxn_id":"TCA6_v25___1","col_s":0,"col_t":1,"color":"#1B435D"}],"sankey_stages":["Fuels","Core Metabolism","Final Fates"],"escher":{"map_name":"ecoli_inst","canvas":{"width":920.0,"height":720.0},"compartments":[],"text_labels":[{"text":"EMP GLYCOLYSIS","x":92.0,"y":260.0},{"text":"PENTOSE PHOSPHATE","x":500.0,"y":48.0},{"text":"TCA CYCLE","x":460.0,"y":592.0},{"text":"OVERFLOW","x":500.0,"y":398.0}],"nodes":[{"id":"1","node_type":"metabolite","x":240.0,"y":100.0,"bigg_id":"G6P","name":"Glucose-6-P","label_x":218.0,"label_y":82.0,"primary":true,"compartment":"c"},{"id":"2","node_type":"metabolite","x":240.0,"y":190.0,"bigg_id":"F6P","name":"Fructose-6-P","label_x":222.0,"label_y":186.0,"primary":true,"compartment":"c"},{"id":"3","node_type":"metabolite","x":240.0,"y":280.0,"bigg_id":"DHAP","name":"DHAP","label_x":222.0,"label_y":284.0,"primary":true,"compartment":"c"},{"id":"4","node_type":"metabolite","x":240.0,"y":375.0,"bigg_id":"PEP","name":"PEP","label_x":222.0,"label_y":379.0,"primary":true,"compartment":"c"},{"id":"5","node_type":"metabolite","x":240.0,"y":465.0,"bigg_id":"Pyr","name":"Pyruvate","label_x":222.0,"label_y":469.0,"primary":true,"compartment":"c"},{"id":"6","node_type":"metabolite","x":380.0,"y":465.0,"bigg_id":"AcCoA","name":"Acetyl-CoA","label_x":380.0,"label_y":445.0,"primary":true,"compartment":"c"},{"id":"7","node_type":"metabolite","x":420.0,"y":90.0,"bigg_id":"_6PG","name":"6-Phosphogluconate","label_x":420.0,"label_y":70.0,"primary":true,"compartment":"c"},{"id":"8","node_type":"metabolite","x":575.0,"y":90.0,"bigg_id":"Ru5P","name":"Ribulose-5-P","label_x":575.0,"label_y":70.0,"primary":true,"compartment":"c"},{"id":"9","node_type":"metabolite","x":690.0,"y":155.0,"bigg_id":"R5P","name":"Ribose-5-P","label_x":708.0,"label_y":159.0,"primary":true,"compartment":"c"},{"id":"10","node_type":"metabolite","x":560.0,"y":185.0,"bigg_id":"X5P","name":"Xylulose-5-P","label_x":574.0,"label_y":205.0,"primary":true,"compartment":"c"},{"id":"11","node_type":"metabolite","x":430.0,"y":225.0,"bigg_id":"E4P","name":"Erythrose-4-P","label_x":430.0,"label_y":249.0,"primary":true,"compartment":"c"},{"id":"12","node_type":"metabolite","x":535.0,"y":515.0,"bigg_id":"Cit","name":"Citrate","label_x":553.0,"label_y":505.0,"primary":true,"compartment":"c"},{"id":"13","node_type":"metabolite","x":640.0,"y":585.0,"bigg_id":"AKG","name":"\u03b1-Ketoglutarate","label_x":652.0,"label_y":609.0,"primary":true,"compartment":"c"},{"id":"14","node_type":"metabolite","x":590.0,"y":655.0,"bigg_id":"SucCoA","name":"Succinyl-CoA","label_x":602.0,"label_y":677.0,"primary":true,"compartment":"c"},{"id":"15","node_type":"metabolite","x":475.0,"y":665.0,"bigg_id":"Suc","name":"Succinate","label_x":475.0,"label_y":689.0,"primary":true,"compartment":"c"},{"id":"16","node_type":"metabolite","x":375.0,"y":635.0,"bigg_id":"Fum","name":"Fumarate","label_x":357.0,"label_y":653.0,"primary":true,"compartment":"c"},{"id":"17","node_type":"metabolite","x":340.0,"y":560.0,"bigg_id":"Mal","name":"Malate","label_x":318.0,"label_y":564.0,"primary":true,"compartment":"c"},{"id":"18","node_type":"metabolite","x":765.0,"y":585.0,"bigg_id":"Glu","name":"Glutamate","label_x":765.0,"label_y":565.0,"primary":true,"compartment":"c"},{"id":"20","node_type":"boundary","x":240.0,"y":28.0,"name":"Glucose"},{"id":"30","node_type":"boundary","x":520.0,"y":425.0,"name":"Acetate"}],"reactions":[{"rxn_id":"Glc_upt","bigg_id":"Glc_upt","name":"Glucose Uptake","reversibility":false,"label_x":258.0,"label_y":64.0,"segments":[{"x1":240.0,"y1":28.0,"x2":240.0,"y2":64.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":true},{"x1":240.0,"y1":64.0,"x2":240.0,"y2":100.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"EMP1","bigg_id":"EMP1","name":"G6P Isomerase","reversibility":true,"label_x":204.0,"label_y":146.0,"segments":[{"x1":240.0,"y1":100.0,"x2":240.0,"y2":145.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":240.0,"y1":145.0,"x2":240.0,"y2":190.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"EMP4","bigg_id":"EMP4","name":"PFK / Aldolase","reversibility":false,"label_x":204.0,"label_y":236.0,"segments":[{"x1":240.0,"y1":190.0,"x2":240.0,"y2":235.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":240.0,"y1":235.0,"x2":240.0,"y2":280.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false},{"x1":240.0,"y1":280.0,"x2":240.0,"y2":375.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"EMP6","bigg_id":"EMP6","name":"Pyruvate Kinase","reversibility":false,"label_x":204.0,"label_y":420.0,"segments":[{"x1":240.0,"y1":375.0,"x2":240.0,"y2":420.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":240.0,"y1":420.0,"x2":240.0,"y2":465.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"EMP8","bigg_id":"EMP8","name":"Pyruvate Dehydrogenase","reversibility":false,"label_x":310.0,"label_y":444.0,"segments":[{"x1":240.0,"y1":465.0,"x2":310.0,"y2":465.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":310.0,"y1":465.0,"x2":380.0,"y2":465.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"PPP1","bigg_id":"PPP1","name":"G6P Dehydrogenase","reversibility":false,"label_x":330.0,"label_y":74.0,"segments":[{"x1":240.0,"y1":100.0,"x2":330.0,"y2":95.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":330.0,"y1":95.0,"x2":420.0,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"PPP3","bigg_id":"PPP3","name":"6PG Dehydrogenase","reversibility":false,"label_x":498.0,"label_y":70.0,"segments":[{"x1":420.0,"y1":90.0,"x2":498.0,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":498.0,"y1":90.0,"x2":575.0,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false},{"x1":575.0,"y1":90.0,"x2":690.0,"y2":155.0,"b1":[632.0,102.0],"b2":[668.0,128.0],"is_secondary":false,"to_is_end":true,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":575.0,"y1":90.0,"x2":560.0,"y2":185.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"PPP6","bigg_id":"PPP6","name":"Ribulose-P Epimerase","reversibility":true,"label_x":632.0,"label_y":196.0,"segments":[{"x1":690.0,"y1":155.0,"x2":626.0,"y2":170.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":626.0,"y1":170.0,"x2":560.0,"y2":185.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"PPP10","bigg_id":"PPP10","name":"Transaldolase (E4P \u2192 F6P)","reversibility":true,"label_x":340.0,"label_y":236.0,"segments":[{"x1":430.0,"y1":225.0,"x2":335.0,"y2":208.0,"b1":[388.0,218.0],"b2":[360.0,212.0],"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":335.0,"y1":208.0,"x2":240.0,"y2":190.0,"b1":[295.0,200.0],"b2":[268.0,194.0],"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false},{"x1":560.0,"y1":185.0,"x2":430.0,"y2":225.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"AC1","bigg_id":"AC1","name":"Acetate Overflow","reversibility":false,"label_x":456.0,"label_y":418.0,"segments":[{"x1":380.0,"y1":465.0,"x2":450.0,"y2":445.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":450.0,"y1":445.0,"x2":520.0,"y2":425.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":true,"from_is_boundary":false}]},{"rxn_id":"TCA1","bigg_id":"TCA1","name":"Citrate Synthase","reversibility":false,"label_x":466.0,"label_y":472.0,"segments":[{"x1":380.0,"y1":465.0,"x2":460.0,"y2":490.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":460.0,"y1":490.0,"x2":535.0,"y2":515.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"TCA4","bigg_id":"TCA4","name":"\u03b1-KG Dehydrogenase","reversibility":false,"label_x":648.0,"label_y":626.0,"segments":[{"x1":640.0,"y1":585.0,"x2":616.0,"y2":622.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":616.0,"y1":622.0,"x2":590.0,"y2":655.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false},{"x1":535.0,"y1":515.0,"x2":640.0,"y2":585.0,"b1":[585.0,535.0],"b2":[620.0,556.0],"is_secondary":false,"to_is_end":true,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":640.0,"y1":585.0,"x2":765.0,"y2":585.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"TCA5","bigg_id":"TCA5","name":"Succinyl-CoA Synthetase","reversibility":false,"label_x":536.0,"label_y":686.0,"segments":[{"x1":590.0,"y1":655.0,"x2":534.0,"y2":660.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":534.0,"y1":660.0,"x2":475.0,"y2":665.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"TCA6","bigg_id":"TCA6","name":"Succinate Dehydrogenase","reversibility":false,"label_x":418.0,"label_y":678.0,"segments":[{"x1":475.0,"y1":665.0,"x2":425.0,"y2":650.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":425.0,"y1":650.0,"x2":375.0,"y2":635.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"TCA7","bigg_id":"TCA7","name":"Fumarase","reversibility":true,"label_x":318.0,"label_y":602.0,"segments":[{"x1":375.0,"y1":635.0,"x2":358.0,"y2":598.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":358.0,"y1":598.0,"x2":340.0,"y2":560.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"GOX1","bigg_id":"GOX1","name":"Glyoxylate Shunt","reversibility":false,"label_x":440.0,"label_y":558.0,"segments":[{"x1":535.0,"y1":515.0,"x2":440.0,"y2":538.0,"b1":[496.0,524.0],"b2":[468.0,531.0],"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":440.0,"y1":538.0,"x2":340.0,"y2":560.0,"b1":[400.0,548.0],"b2":[368.0,556.0],"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"ANA3","bigg_id":"ANA3","name":"PEP Carboxykinase / Anaplerosis","reversibility":false,"label_x":288.0,"label_y":495.0,"segments":[{"x1":340.0,"y1":560.0,"x2":292.0,"y2":470.0,"b1":[320.0,526.0],"b2":[305.0,498.0],"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":292.0,"y1":470.0,"x2":240.0,"y2":375.0,"b1":[278.0,428.0],"b2":[260.0,398.0],"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]}]}},"turnover":[{"id":"G6P","label":"Glucose-6-P","compartment":"c","pool_size":0.3672455874578171,"throughput":92.65896709987231,"turnover_rate":252.30791128434018,"half_life":0.0027472272947430417,"dilution_frac":0.0,"quadrant":"Rapid Depletion","note":"Small pool & fast turnover: high demand hidden from static metabolomics."},{"id":"F6P","label":"Fructose-6-P","compartment":"c","pool_size":0.3509957779574324,"throughput":3.7012225480133343,"turnover_rate":10.544920424832592,"half_life":0.0657328033436487,"dilution_frac":0.0,"quadrant":"Quiescent","note":"Small pool & slow turnover: relatively inactive node."},{"id":"DHAP","label":"DHAP","compartment":"c","pool_size":0.4614996812229771,"throughput":58.5203054065978,"turnover_rate":126.80464968365443,"half_life":0.005466259969876281,"dilution_frac":0.0,"quadrant":"Rapid Depletion","note":"Small pool & fast turnover: high demand hidden from static metabolomics."},{"id":"PEP","label":"PEP","compartment":"c","pool_size":0.05929554606618839,"throughput":110.29250668911837,"turnover_rate":1860.0470694039118,"half_life":0.00037265034415611743,"dilution_frac":0.0,"quadrant":"Rapid Depletion","note":"Small pool & fast turnover: high demand hidden from static metabolomics."},{"id":"Pyr","label":"Pyruvate","compartment":"c","pool_size":5.817506607329269,"throughput":166.7924634039813,"turnover_rate":28.67078194528312,"half_life":0.02417608218299679,"dilution_frac":0.0,"quadrant":"Bottleneck","note":"High pool & slow turnover: potential downstream block or traffic jam."},{"id":"_6PG","label":"_6PG","compartment":"c","pool_size":0.5844103070588793,"throughput":21.527893670279585,"turnover_rate":36.83695070099209,"half_life":0.018816627526699096,"dilution_frac":0.0,"quadrant":"Rapid Depletion","note":"Small pool & fast turnover: high demand hidden from static metabolomics."},{"id":"Ru5P","label":"Ribulose-5-P","compartment":"c","pool_size":0.002599999999999999,"throughput":9.497784455290034,"turnover_rate":3652.994021265399,"half_life":0.00018974769094197387,"dilution_frac":0.0,"quadrant":"Rapid Depletion","note":"Small pool & fast turnover: high demand hidden from static metabolomics."},{"id":"X5P","label":"X5P","compartment":"c","pool_size":1.2547588499203037,"throughput":9.497784455290034,"turnover_rate":7.5694102144753055,"half_life":0.09157215171591711,"dilution_frac":0.0,"quadrant":"Bottleneck","note":"High pool & slow turnover: potential downstream block or traffic jam."},{"id":"R5P","label":"Ribose-5-P","compartment":"c","pool_size":1.3112640608184332,"throughput":0.0,"turnover_rate":null,"half_life":null,"dilution_frac":0.0,"quadrant":"Quiescent","note":"Small pool & slow turnover: relatively inactive node."},{"id":"E4P","label":"Erythrose-4-P","compartment":"c","pool_size":0.0016807610000029822,"throughput":3.7012225480133343,"turnover_rate":2202.111155605566,"half_life":0.0003147648468132547,"dilution_frac":0.0,"quadrant":"Rapid Depletion","note":"Small pool & fast turnover: high demand hidden from static metabolomics."},{"id":"AcCoA","label":"Acetyl-CoA","compartment":"c","pool_size":0.391758806,"throughput":123.16993886824997,"turnover_rate":314.40247668166,"half_life":0.0022046492377404943,"dilution_frac":0.0,"quadrant":"Rapid Depletion","note":"Small pool & fast turnover: high demand hidden from static metabolomics."},{"id":"Cit","label":"Citrate","compartment":"c","pool_size":8.54067356982904,"throughput":0.0,"turnover_rate":null,"half_life":null,"dilution_frac":0.0,"quadrant":"Quiescent","note":"Small pool & slow turnover: relatively inactive node."},{"id":"AKG","label":"\u03b1-Ketoglutarate","compartment":"c","pool_size":0.6521649157442341,"throughput":6.436071518101505,"turnover_rate":9.868779142706295,"half_life":0.07023636566760426,"dilution_frac":0.0,"quadrant":"Bottleneck","note":"High pool & slow turnover: potential downstream block or traffic jam."},{"id":"SucCoA","label":"SucCoA","compartment":"c","pool_size":0.8393762153147402,"throughput":1.2802689595882342,"turnover_rate":1.5252623748793892,"half_life":0.45444455457360655,"dilution_frac":0.0,"quadrant":"Bottleneck","note":"High pool & slow turnover: potential downstream block or traffic jam."},{"id":"Suc","label":"Succinate","compartment":"c","pool_size":1.376050015218235,"throughput":2.8246466252495916,"turnover_rate":2.052720899684461,"half_life":0.33767239407290783,"dilution_frac":0.0,"quadrant":"Bottleneck","note":"High pool & slow turnover: potential downstream block or traffic jam."},{"id":"Fum","label":"Fumarate","compartment":"c","pool_size":0.2760335289660008,"throughput":0.0,"turnover_rate":null,"half_life":null,"dilution_frac":0.0,"quadrant":"Quiescent","note":"Small pool & slow turnover: relatively inactive node."},{"id":"Mal","label":"Malate","compartment":"c","pool_size":3.666000284205724,"throughput":0.11017670449111855,"turnover_rate":0.030053654105209496,"half_life":23.06365735538945,"dilution_frac":0.0,"quadrant":"Bottleneck","note":"High pool & slow turnover: potential downstream block or traffic jam."},{"id":"Glu","label":"Glutamate","compartment":"c","pool_size":5.550997755852566,"throughput":0.0,"turnover_rate":null,"half_life":null,"dilution_frac":0.0,"quadrant":"Quiescent","note":"Small pool & slow turnover: relatively inactive node."}],"turnover_cuts":{"pool":0.6182876114015567,"rate":32.75386632313761},"inst_panels":[],"contraction":[],"corr":{"cols":[],"matrix":[],"samples":[],"means":[],"cov_gains":{}},"ppc":null,"sbc":null,"profile":null,"model_cmp":null,"oed":null}</script>
+<script>
+(function() {
+  window.fxTip = function(evt, htmlText) {
+    var el = document.getElementById('fx-tooltip');
+    if (!el) return;
+    el.innerHTML = htmlText;
+    el.style.display = 'block';
+    var pad = 14;
+    var x = evt.clientX + pad;
+    var y = evt.clientY + pad;
+    if (x + el.offsetWidth > window.innerWidth - 10) x = evt.clientX - el.offsetWidth - pad;
+    if (y + el.offsetHeight > window.innerHeight - 10) y = evt.clientY - el.offsetHeight - pad;
+    el.style.left = Math.max(8, x) + 'px';
+    el.style.top = Math.max(8, y) + 'px';
+  };
+  window.fxHideTip = function() {
+    var el = document.getElementById('fx-tooltip');
+    if (el) el.style.display = 'none';
+  };
+  window.fxEsc = function(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  };
+  window.fxFmt = function(v, digits) {
+    if (v == null || !isFinite(v)) return '—';
+    var d = digits == null ? 2 : digits;
+    var av = Math.abs(v);
+    if (av > 0 && av < 0.01) return v.toExponential(2);
+    return Number(v).toFixed(d);
+  };
+  window.fxDownloadSvg = function(svgId, filename) {
+    var svg = document.getElementById(svgId);
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    var src = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+    var blob = new Blob([src], {type: 'image/svg+xml;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename || (svgId + '.svg');
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+  };
+  window.fxDownloadJson = function(obj, filename) {
+    var blob = new Blob([JSON.stringify(obj, null, 2)], {type: 'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename || 'fluxxy_data.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+  };
+  window.fxBindTabs = function(selector, targetAttr, onSwitch) {
+    var btns = document.querySelectorAll(selector);
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var tgt = btn.getAttribute(targetAttr);
+        btns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+        if (onSwitch) onSwitch(tgt);
+      });
+    });
+  };
+})();
+
+
+    (function(){
+      var D = JSON.parse(document.getElementById('fx-data').textContent);
+      var pwMode = 'carbon', highlighted = new Set();
+
+      function showView(v) {
+        document.querySelectorAll('.fx-tab').forEach(function(b){ b.classList.toggle('active', b.dataset.view === v); });
+        document.querySelectorAll('.fx-panel-view').forEach(function(s){ s.classList.toggle('active', s.id === 'view-' + v); });
+      }
+      fxBindTabs('.fx-tab', 'data-view', function(v){ showView(v); });
+      fxBindTabs('.fx-subtab', 'data-sub', function(s){
+        document.querySelectorAll('.ex-pane').forEach(function(p){ p.style.display = p.id === 'ex-' + s ? 'block' : 'none'; });
+      });
+
+      // ---- Clinical: Bullet Charts ----
+      var idxBox = document.getElementById('clin-indices');
+      var idxs = (D.phenotype && D.phenotype.indices) || [];
+      if (!idxs.length) {
+        idxBox.innerHTML = '<div style="color:#6b7280;font-size:12.5px">No physiological ratios defined for this model. Attach a PhenotypeProfile to add clinical reference bands.</div>';
+      } else {
+        idxBox.innerHTML = idxs.map(function(x, i){
+          var bc = x.status==='high'?'fx-badge-high':(x.status==='low'?'fx-badge-low':(x.status==='uncertain'?'fx-badge-warn':'fx-badge-good'));
+          var vals = [x.ci_low, x.ci_high, x.median];
+          if (x.ref_low != null) vals.push(x.ref_low, x.ref_high);
+          if (x.baseline_median != null) vals.push(x.baseline_median);
+          var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+          var pad = (hi - lo || 1) * 0.18; lo -= pad; hi += pad;
+          var pct = function(v){ return Math.max(0, Math.min(100, (v - lo)/(hi - lo)*100)); };
+          var refBand = (x.ref_low != null && x.ref_high != null)
+            ? '<div style="position:absolute;left:'+pct(x.ref_low)+'%;width:'+Math.max(2, pct(x.ref_high)-pct(x.ref_low))+'%;top:3px;height:14px;background:#e2e8f0;border-radius:4px"></div>' : '';
+          var baseDot = x.baseline_median != null
+            ? '<div title="Baseline: '+fxFmt(x.baseline_median,2)+'" style="position:absolute;left:'+pct(x.baseline_median)+'%;top:2px;width:2px;height:16px;background:#94a3b8"></div>' : '';
+          var dotCol = x.status==='high'?'#B9382C':(x.status==='low'?'#1B435D':(x.status==='uncertain'?'#9A6B2F':'#2E6F68'));
+          var sub = x.narrative ? x.narrative : x.description;
+          return '<div class="fx-bullet-row clin-idx" data-i="'+i+'" style="cursor:pointer">'
+            + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'
+            + '<span style="font-weight:550;font-size:13px">'+fxEsc(x.name)+'</span>'
+            + '<span style="white-space:nowrap"><b>'+fxFmt(x.median,2)+'</b> <span style="font-size:11px;color:#6b7280">'+fxEsc(x.unit)+'</span> <span class="fx-badge '+bc+'">'+fxEsc(x.status_label)+'</span></span></div>'
+            + '<div style="position:relative;height:20px;margin:5px 0">'
+            + '<div style="position:absolute;left:0;right:0;top:9px;height:2px;background:#f1f5f9"></div>'
+            + refBand + baseDot
+            + '<div style="position:absolute;left:'+pct(x.ci_low)+'%;width:'+Math.max(1, pct(x.ci_high)-pct(x.ci_low))+'%;top:8.5px;height:3px;background:'+dotCol+';opacity:.45;border-radius:2px"></div>'
+            + '<div style="position:absolute;left:calc('+pct(x.median)+'% - 5px);top:5px;width:10px;height:10px;border-radius:999px;background:'+dotCol+';border:2px solid #fff"></div>'
+            + '</div><div style="font-size:11px;color:#6b7280">'+fxEsc(sub)+'</div></div>';
+        }).join('');
+        idxBox.querySelectorAll('.clin-idx').forEach(function(el){
+          el.addEventListener('click', function(){
+            var item = idxs[parseInt(el.dataset.i,10)];
+            highlighted = new Set(item.reactions || []);
+            document.getElementById('pw-clear-hl').style.display = highlighted.size ? '' : 'none';
+            showView('pathway'); renderPathway();
+          });
+        });
+      }
+
+      // ---- Clinical: Budgets ----
+      var budBox = document.getElementById('clin-budgets');
+      var buds = (D.phenotype && D.phenotype.budgets) || [];
+      if (!buds.length) {
+        budBox.innerHTML = '<div style="color:#6b7280;font-size:12.5px">No stacked functional budgets configured for this model.</div>';
+      } else {
+        budBox.innerHTML = buds.map(function(b){
+          var segs = b.branches.map(function(br){
+            return '<div class="fx-budget-seg" style="width:'+Math.max(0,br.pct_median)+'%;background:'+br.color+'" onmousemove="fxTip(event,\'<b>'+fxEsc(br.label)+'</b><br>'+br.pct_median.toFixed(1)+'% ['+br.pct_low.toFixed(0)+'–'+br.pct_high.toFixed(0)+'%]'+((br.baseline_pct!=null)?'<br>Baseline: '+br.baseline_pct.toFixed(1)+'%':'')+'\')" onmouseout="fxHideTip()"></div>';
+          }).join('');
+          var leg = b.branches.map(function(br){
+            var dt = br.baseline_pct != null ? ' <span style="color:#94a3b8">('+(br.pct_median>=br.baseline_pct?'+':'')+(br.pct_median-br.baseline_pct).toFixed(0)+'pp)</span>' : '';
+            return '<span><span class="fx-budget-swatch" style="background:'+br.color+'"></span>'+fxEsc(br.label)+' <b>'+br.pct_median.toFixed(0)+'%</b>'+dt+'</span>';
+          }).join('');
+          return '<div class="fx-bullet-row"><div style="display:flex;justify-content:space-between"><span style="font-weight:550;font-size:13px">'+fxEsc(b.name)+'</span><span style="font-size:11px;color:#6b7280">'+fxEsc(b.category)+'</span></div><div class="fx-budget-bar">'+segs+'</div><div class="fx-budget-leg">'+leg+'</div></div>';
+        }).join('');
+      }
+
+      // ---- Clinical: What-If Perturbation Sandbox ----
+      var wiCard = document.getElementById('whatif-card');
+      var gains = (D.corr && D.corr.cov_gains) || {};
+      var wiKeys = Object.keys(gains);
+      if (!wiKeys.length) {
+        wiCard.style.display = 'none';
+      } else {
+        var wiSel = document.getElementById('wi-rxn');
+        var wiSlider = document.getElementById('wi-slider');
+        var wiPct = document.getElementById('wi-pct');
+        var wiRes = document.getElementById('wi-results');
+        var rxnNames = {};
+        (D.graph.edges || []).forEach(function(e){ rxnNames[e.id] = e.name; });
+        wiSel.innerHTML = wiKeys.map(function(k){ return '<option value="'+fxEsc(k)+'">'+fxEsc(rxnNames[k]||k)+' ('+fxEsc(k)+')</option>'; }).join('');
+        function runWhatIf() {
+          var k = wiSel.value, frac = parseFloat(wiSlider.value) / 100.0;
+          wiPct.textContent = Math.round(frac * 100) + '%';
+          if (D.live_api_base) {
+            fetch(D.live_api_base + '/api/perturb', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({reaction_id:k, target_fraction:frac})})
+              .then(function(r){ return r.json(); })
+              .then(function(res){ renderWhatIfRows(res.rows || []); })
+              .catch(runOfflineWhatIf);
+          } else { runOfflineWhatIf(); }
+        }
+        function runOfflineWhatIf() {
+          var k = wiSel.value, frac = parseFloat(wiSlider.value) / 100.0;
+          var cols = D.corr.all_cols, means = D.corr.all_means, meds = D.corr.all_medians, g = gains[k];
+          var idx = cols.indexOf(k);
+          var dv = (frac * meds[idx]) - means[idx];
+          var rows = cols.map(function(c, i){
+            var b = means[i], p = b + g[i]*dv, d = p - b;
+            return {id:c, name:rxnNames[c]||c, baseline:b, perturbed:p, delta:d};
+          }).filter(function(r){ return Math.abs(r.delta) > 0.05; });
+          rows.sort(function(a,b){ return Math.abs(b.delta) - Math.abs(a.delta); });
+          renderWhatIfRows(rows.slice(0, 6));
+        }
+        function renderWhatIfRows(rows) {
+          if (!rows.length) { wiRes.innerHTML = '<div style="font-size:12px;color:#6b7280">Move the slider to simulate inhibiting (&lt;100%) or boosting (&gt;100%) the selected reaction.</div>'; return; }
+          wiRes.innerHTML = '<div class="fx-grid fx-grid-auto" style="margin-top:8px">' + rows.map(function(r){
+            var col = r.delta >= 0 ? '#2E6F68' : '#B9382C';
+            return '<div style="border-top:1px solid var(--border-subtle);padding:8px 0"><div style="font-size:12px;font-weight:550">'+fxEsc(r.name)+'</div><div style="display:flex;justify-content:space-between;font-size:12px;margin-top:2px"><span style="color:#57534e">'+fxFmt(r.baseline,2)+' &rarr; <b>'+fxFmt(r.perturbed,2)+'</b></span><span class="fx-mono" style="color:'+col+';font-weight:600">'+(r.delta>=0?'+':'')+fxFmt(r.delta,2)+'</span></div></div>';
+          }).join('') + '</div>';
+        }
+        wiSel.addEventListener('change', runWhatIf);
+        wiSlider.addEventListener('input', runWhatIf);
+        document.getElementById('wi-reset').addEventListener('click', function(){ wiSlider.value = 100; runWhatIf(); });
+        runWhatIf();
+      }
+
+      // ---- Clinical: Key Metabolic Forks (Before / After Switch Cards) ----
+      var forkCard = document.getElementById('forks-card');
+      var forkBox = document.getElementById('clin-forks');
+      var forks = (D.graph && D.graph.branch_points) || [];
+      if (forkCard && forkBox && forks.length) {
+        forkCard.style.display = '';
+        forkBox.innerHTML = forks.map(function(fp, fi){
+          var hasBase = fp.branches.some(function(b){ return b.baseline_pct != null; });
+          var baseBar = hasBase
+            ? '<div style="display:flex;height:4px;background:#efede8;margin:6px 0 3px;overflow:hidden;opacity:0.6">'
+              + fp.branches.map(function(b){ return '<div style="width:'+Math.max(0,b.baseline_pct||0)+'%;background:'+(b.color||'#8C877E')+'"></div>'; }).join('')
+              + '</div>'
+            : '';
+          var curBar = '<div style="display:flex;height:8px;background:#efede8;margin:'+(hasBase?'0':'6px')+' 0 7px;overflow:hidden">'
+            + fp.branches.map(function(b){ return '<div style="width:'+Math.max(0,b.pct||0)+'%;background:'+(b.color||'#1B435D')+'"></div>'; }).join('')
+            + '</div>';
+          var leg = fp.branches.map(function(b){
+            var dTxt = b.delta_pp != null
+              ? ' <span style="color:'+(b.delta_pp>=0?'#2E6F68':'#B9382C')+';font-family:var(--font-mono);font-size:10.5px">('+(b.delta_pp>=0?'+':'')+b.delta_pp.toFixed(0)+'pp)</span>'
+              : '';
+            var bTxt = b.baseline_pct != null ? b.baseline_pct.toFixed(0)+'%→' : '';
+            return '<span><span class="fx-budget-swatch" style="background:'+(b.color||'#1B435D')+'"></span>'+fxEsc(b.label)+' <b>'+bTxt+(b.pct||0).toFixed(0)+'%</b>'+dTxt+'</span>';
+          }).join('');
+          var revNote = fp.reductive ? '<span class="fx-badge fx-badge-warn" style="margin-left:6px">⇄ Reductive</span>' : '';
+          return '<div class="fx-fork-item" data-fi="'+fi+'" style="cursor:pointer;padding:6px 0;border-bottom:1px solid var(--border-subtle)">'
+            + '<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:600;font-size:12.5px">'+fxEsc(fp.label)+revNote+'</span><span class="fx-mono" style="color:var(--subtle);font-size:10px">'+fxEsc(fp.met_id)+'</span></div>'
+            + baseBar + curBar + '<div class="fx-budget-leg">'+leg+'</div></div>';
+        }).join('');
+        forkBox.querySelectorAll('.fx-fork-item').forEach(function(el){
+          el.addEventListener('click', function(){
+            var fp = forks[parseInt(el.dataset.fi,10)];
+            highlighted = new Set((fp.branches||[]).map(function(b){ return b.rxn_id; }));
+            document.getElementById('pw-clear-hl').style.display = highlighted.size ? '' : 'none';
+            showView('pathway'); renderPathway();
+          });
+        });
+      }
+
+      // ---- Pathway: Escher-Compatible Network Engine & 4-Stage Carbon-River Sankey ----
+      var pwZoom = {scale: 1, tx: 0, ty: 0};
+      function inspectEdge(e) {
+        var revTag = e.reversed ? ' <span class="fx-badge fx-badge-warn">⇄ Direction Flipped</span>' : '';
+        var bHtml = e.baseline_net != null ? '<div><b>Baseline:</b> '+fxFmt(e.baseline_net,3)+'</div>' : '';
+        var dHtml = e.diff ? '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #e4e2dc"><b>Condition &Delta;:</b> '+(e.diff.delta_median>=0?'+':'')+fxFmt(e.diff.delta_median,2)+' (P='+((e.diff.prob_direction||0.5)*100).toFixed(0)+'%)</div>' : '';
+        var cHtml = e.contraction_pct != null ? '<div><b>Contraction:</b> '+e.contraction_pct.toFixed(0)+'%</div>' : '';
+        document.getElementById('pw-inspector').innerHTML =
+          '<div style="font-weight:650;font-size:14px;color:#141413">'+fxEsc(e.name)+revTag+'</div>'
+          + '<div class="fx-mono" style="color:#57534e;margin-bottom:8px">'+fxEsc(e.id)+' &middot; '+fxEsc(e.pathway)+'</div>'
+          + '<div><b>Net flux:</b> '+fxFmt(e.net,3)+'</div>'
+          + bHtml
+          + '<div><b>95% CI:</b> ['+fxFmt(e.ci_low,3)+', '+fxFmt(e.ci_high,3)+']</div>'
+          + '<div><b>Carbon flow:</b> '+fxFmt(e.carbon_flux,2)+' C-units</div>'
+          + cHtml
+          + (e.reversible ? '<div><b>Exchange &rho;:</b> '+fxFmt(e.exchange_rho,2)+'</div>' : '')
+          + dHtml;
+      }
+
+      function attachSvgPanZoom(svgId) {
+        var svg = document.getElementById(svgId);
+        if (!svg) return;
+        var grp = svg.querySelector('#pw-pan-group');
+        if (!grp) return;
+        var apply = function(){ grp.setAttribute('transform', 'translate('+pwZoom.tx.toFixed(1)+' '+pwZoom.ty.toFixed(1)+') scale('+pwZoom.scale.toFixed(3)+')'); };
+        apply();
+        var dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+        svg.style.cursor = 'grab';
+        svg.onmousedown = function(ev){
+          if (ev.target && ev.target.classList && ev.target.classList.contains('pw-edge')) return;
+          dragging = true; sx = ev.clientX; sy = ev.clientY; ox = pwZoom.tx; oy = pwZoom.ty; svg.style.cursor = 'grabbing';
+        };
+        window.onmousemove = function(ev){
+          if (!dragging) return;
+          var rect = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          var k = vb.width / Math.max(rect.width, 1);
+          pwZoom.tx = ox + (ev.clientX - sx) * k;
+          pwZoom.ty = oy + (ev.clientY - sy) * k;
+          apply();
+        };
+        window.onmouseup = function(){ dragging = false; if (svg) svg.style.cursor = 'grab'; };
+      }
+
+      function renderPathway() {
+        var box = document.getElementById('pw-canvas');
+        var edges = D.graph.edges || [];
+        var showXch = document.getElementById('pw-xch').checked;
+        var showIds = document.getElementById('pw-ids').checked;
+        var showVals = document.getElementById('pw-vals') ? document.getElementById('pw-vals').checked : true;
+        var skWrap = document.getElementById('pw-sk-color-wrap');
+        if (skWrap) skWrap.style.display = (pwMode === 'sankey' && (D.graph.sankey || []).some(function(l){ return l.delta != null; })) ? '' : 'none';
+        if (pwMode === 'sankey') { renderSankey(box); return; }
+
+        var esc = D.graph.escher;
+        if (esc && esc.reactions && esc.reactions.length) {
+          var w = (esc.canvas && esc.canvas.width) || 960;
+          var h = (esc.canvas && esc.canvas.height) || 740;
+          var eMap = {}; edges.forEach(function(e){ eMap[e.id] = e; });
+          var nMap = {}; (D.graph.nodes || []).forEach(function(n){ nMap[n.id] = n; });
+          var maxC = 1;
+          edges.forEach(function(e){
+            maxC = Math.max(maxC, e.carbon_flux || 0, e.baseline_carbon_flux || 0);
+          });
+          var swOf = function(cf){ return 1.2 + Math.min(7.5, Math.sqrt(Math.max(cf, 0) / maxC) * 7.5); };
+
+          var parts = ['<svg id="pw-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+          parts.push('<defs>'
+            + '<marker id="arr-base" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.8 L9.2,5 L0,9.2 Z" fill="#1B435D"/></marker>'
+            + '<marker id="arr-up" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.8 L9.2,5 L0,9.2 Z" fill="#2E6F68"/></marker>'
+            + '<marker id="arr-dn" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.8 L9.2,5 L0,9.2 Z" fill="#B9382C"/></marker>'
+            + '<marker id="arr-mut" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.8 L9.2,5 L0,9.2 Z" fill="#9C978E"/></marker>'
+            + '</defs>');
+          parts.push('<g id="pw-pan-group">');
+
+          // Compartment frames (e.g. Mitochondria)
+          (esc.compartments || []).forEach(function(c){
+            parts.push('<rect x="'+c.x+'" y="'+c.y+'" width="'+c.width+'" height="'+c.height+'" rx="4" fill="#f3f1eb" fill-opacity="0.45" stroke="#c8c4bc" stroke-width="1.2" stroke-dasharray="6,4"/>');
+            parts.push('<text x="'+(c.x+12)+'" y="'+(c.y+c.height-10)+'" font-size="9.5" letter-spacing="1.5" font-weight="600" fill="#8c877e" font-family="SF Mono,Consolas,monospace">'+fxEsc(c.label)+'</text>');
+          });
+
+          // Pathway section labels
+          (esc.text_labels || []).forEach(function(t){
+            parts.push('<text x="'+t.x+'" y="'+t.y+'" font-size="9.5" letter-spacing="1.4" font-weight="600" fill="#8c877e" font-family="SF Mono,Consolas,monospace">'+fxEsc(t.text)+'</text>');
+          });
+
+          // Reaction segments (Escher Bezier hyperedges with baseline ghost + delta + reversal)
+          esc.reactions.forEach(function(rxn){
+            var e = eMap[rxn.rxn_id] || eMap[rxn.bigg_id] || null;
+            var sw = e ? swOf(e.carbon_flux || 0) : 1.5;
+            var baseSw = (e && e.baseline_carbon_flux != null) ? swOf(e.baseline_carbon_flux) : null;
+            var col = '#1B435D', mk = 'url(#arr-base)', op = 0.88, dash = '';
+            var isNeg = e ? (e.net < 0) : false;
+            if (e) {
+              if (pwMode === 'diff' && e.diff) {
+                if (!e.diff.significant) { col = '#9C978E'; mk = 'url(#arr-mut)'; op = 0.45; }
+                else if (e.diff.delta_median >= 0) { col = '#2E6F68'; mk = 'url(#arr-up)'; op = 0.48 + 0.50*(e.diff.prob_direction||0.5); }
+                else { col = '#B9382C'; mk = 'url(#arr-dn)'; op = 0.48 + 0.50*(e.diff.prob_direction||0.5); }
+              } else if (pwMode === 'fog') {
+                op = 0.96 - 0.72 * (e.fog_score || 0);
+                if ((e.fog_score || 0) > 0.55) { col = '#78716C'; mk = 'url(#arr-mut)'; dash = ' stroke-dasharray="5,4"'; }
+              } else if ((e.fog_score || 0) > 0.72) {
+                dash = ' stroke-dasharray="5,4"'; op = 0.55;
+              }
+              if (highlighted.size && !highlighted.has(e.id)) op *= 0.14;
+              else if (highlighted.size && highlighted.has(e.id)) sw += 1.8;
+            } else {
+              col = '#c8c4bc'; mk = ''; op = 0.5;
+            }
+
+            var tip = e
+              ? ('<b>'+fxEsc(e.name)+'</b> ('+fxEsc(e.id)+')'
+                 +'<br>Net: '+fxFmt(e.net,2)+' ['+fxFmt(e.ci_low,2)+', '+fxFmt(e.ci_high,2)+']'
+                 +(e.baseline_net!=null?'<br>Baseline: '+fxFmt(e.baseline_net,2):'')
+                 +(e.diff?'<br>&Delta;: '+(e.diff.delta_median>=0?'+':'')+fxFmt(e.diff.delta_median,2)+' (P='+(e.diff.prob_direction*100).toFixed(0)+'%)':'')
+                 +(e.reversed?'<br><b>Direction reversed</b>':''))
+              : ('<b>'+fxEsc(rxn.name)+'</b> ('+fxEsc(rxn.bigg_id)+')');
+
+            rxn.segments.forEach(function(seg){
+              var revSeg = isNeg;
+              var x1 = revSeg ? seg.x2 : seg.x1, y1 = revSeg ? seg.y2 : seg.y1;
+              var x2 = revSeg ? seg.x1 : seg.x2, y2 = revSeg ? seg.y1 : seg.y2;
+              var b1 = revSeg ? seg.b2 : seg.b1, b2 = revSeg ? seg.b1 : seg.b2;
+              var dPath;
+              if (b1 && b2) {
+                dPath = 'M'+x1+','+y1+' C'+b1[0]+','+b1[1]+' '+b2[0]+','+b2[1]+' '+x2+','+y2;
+              } else {
+                dPath = 'M'+x1+','+y1+' L'+x2+','+y2;
+              }
+              var segSw = seg.is_secondary ? Math.max(1.0, sw * 0.48) : sw;
+              var segOp = seg.is_secondary ? op * 0.62 : op;
+              var needsArr = revSeg ? seg.from_is_end : seg.to_is_end;
+              // Shorten line/Bezier end slightly so arrowhead sits cleanly outside metabolite circle
+              var dDraw = dPath;
+              if (needsArr) {
+                var trim = (revSeg ? seg.from_is_boundary : seg.to_is_boundary) ? 2 : (seg.is_secondary ? 8 : 13.5);
+                if (b1 && b2) {
+                  var estLen = Math.hypot(b1[0]-x1, b1[1]-y1) + Math.hypot(b2[0]-b1[0], b2[1]-b1[1]) + Math.hypot(x2-b2[0], y2-b2[1]);
+                  var tc = Math.max(0.25, Math.min(0.98, 1 - trim / Math.max(estLen, trim + 8)));
+                  var q0x = x1 + (b1[0]-x1)*tc, q0y = y1 + (b1[1]-y1)*tc;
+                  var q1x = b1[0] + (b2[0]-b1[0])*tc, q1y = b1[1] + (b2[1]-b1[1])*tc;
+                  var q2x = b2[0] + (x2-b2[0])*tc, q2y = b2[1] + (y2-b2[1])*tc;
+                  var r0x = q0x + (q1x-q0x)*tc, r0y = q0y + (q1y-q0y)*tc;
+                  var r1x = q1x + (q2x-q1x)*tc, r1y = q1y + (q2y-q1y)*tc;
+                  var ex = r0x + (r1x-r0x)*tc, ey = r0y + (r1y-r0y)*tc;
+                  dDraw = 'M'+x1+','+y1+' C'+q0x.toFixed(1)+','+q0y.toFixed(1)+' '+r0x.toFixed(1)+','+r0y.toFixed(1)+' '+ex.toFixed(1)+','+ey.toFixed(1);
+                } else {
+                  var dx = x2 - x1, dy = y2 - y1, dd = Math.sqrt(dx*dx + dy*dy) || 1;
+                  if (dd > trim + 4) dDraw = 'M'+x1+','+y1+' L'+(x2 - dx/dd*trim).toFixed(1)+','+(y2 - dy/dd*trim).toFixed(1);
+                }
+              }
+              if (e && pwMode === 'diff' && baseSw != null && !seg.is_secondary) {
+                parts.push('<path d="'+dPath+'" fill="none" stroke="#8C877E" stroke-width="'+(baseSw+1.5).toFixed(1)+'" stroke-opacity="0.22" stroke-dasharray="3,2" stroke-linecap="round"/>');
+              }
+              if (e && showXch && e.reversible && e.exchange_rho > 0.1 && !seg.is_secondary) {
+                parts.push('<path d="'+dPath+'" fill="none" stroke="#9A6B2F" stroke-width="'+(segSw+4.5*e.exchange_rho).toFixed(1)+'" stroke-opacity="0.18" stroke-linecap="round"/>');
+              }
+              var mkAttr = (needsArr && mk) ? (' marker-end="'+mk+'"') : '';
+              parts.push('<path class="pw-edge" data-id="'+fxEsc(e?e.id:rxn.rxn_id)+'" d="'+dDraw+'" fill="none" stroke="'+col+'" stroke-width="'+segSw.toFixed(1)+'" stroke-opacity="'+segOp.toFixed(2)+'"'+dash+' stroke-linecap="'+(needsArr?'butt':'round')+'"'+mkAttr+' style="cursor:pointer" onmousemove="fxTip(event,\''+tip.replace(/'/g,"\\'")+'\')" onmouseout="fxHideTip()"/>');
+            });
+
+            // Inline label (ID and/or flux value / delta)
+            if (e && (showVals || showIds || e.reversed)) {
+              var lParts = [];
+              if (showIds) lParts.push(e.id);
+              if (showVals) {
+                if (pwMode === 'diff' && e.diff) {
+                  var dVal = e.diff.delta_median;
+                  lParts.push((dVal >= 0 ? '+' : '') + fxFmt(dVal, Math.abs(dVal) >= 10 ? 0 : 1) + (e.diff.significant ? '★' : ''));
+                } else {
+                  lParts.push(fxFmt(e.net, Math.abs(e.net) >= 10 ? 0 : 1));
+                }
+              }
+              if (e.reversed) lParts.push('⇄');
+              var txt = lParts.join(' ');
+              if (txt) {
+                var tw = txt.length * 5.6 + 8;
+                var lCol = (pwMode === 'diff' && e.diff && e.diff.significant) ? (e.diff.delta_median >= 0 ? '#2E6F68' : '#B9382C') : '#57534e';
+                parts.push('<g class="pw-edge" data-id="'+fxEsc(e.id)+'" style="cursor:pointer;opacity:'+Math.max(0.25, op).toFixed(2)+'">'
+                  + '<rect x="'+(rxn.label_x - tw/2).toFixed(1)+'" y="'+(rxn.label_y - 9).toFixed(1)+'" width="'+tw.toFixed(1)+'" height="13" rx="2" fill="#fafaf7" fill-opacity="0.9"/>'
+                  + '<text x="'+rxn.label_x+'" y="'+(rxn.label_y + 1).toFixed(1)+'" text-anchor="middle" font-size="8.8" font-family="SF Mono,Consolas,monospace" font-weight="'+(e.reversed || (e.diff && e.diff.significant) ? '700' : '500')+'" fill="'+lCol+'">'+fxEsc(txt)+'</text></g>');
+              }
+            }
+          });
+
+          // Metabolite & boundary nodes
+          esc.nodes.forEach(function(n){
+            if (n.node_type === 'boundary') {
+              if (n.name) {
+                parts.push('<text x="'+n.x+'" y="'+(n.y-6)+'" text-anchor="middle" font-size="8.5" font-family="SF Mono,Consolas,monospace" fill="#8c877e">'+fxEsc(n.name)+'</text>');
+              }
+              return;
+            }
+            var gNode = nMap[n.bigg_id];
+            if (!n.primary) {
+              parts.push('<circle cx="'+n.x+'" cy="'+n.y+'" r="4.8" fill="#fafaf7" stroke="#8c877e" stroke-width="1"/>');
+              parts.push('<text x="'+n.label_x+'" y="'+n.label_y+'" font-size="8" fill="#8c877e">'+fxEsc(n.name)+'</text>');
+              return;
+            }
+            var r = (gNode && gNode.pool_size) ? (9 + Math.min(6, Math.sqrt(gNode.pool_size)*2.8)) : 10.5;
+            var lbl = showIds ? n.bigg_id : n.name;
+            parts.push('<circle cx="'+n.x+'" cy="'+n.y+'" r="'+r.toFixed(1)+'" fill="#ffffff" stroke="#1B435D" stroke-width="1.6"/>');
+            var ta = (n.label_x < n.x - 4) ? 'end' : (n.label_x > n.x + 4 ? 'start' : 'middle');
+            parts.push('<text x="'+n.label_x+'" y="'+n.label_y+'" text-anchor="'+ta+'" font-size="9.8" font-weight="600" fill="#141413">'+fxEsc(lbl)+'</text>');
+          });
+
+          parts.push('</g></svg>');
+          box.innerHTML = parts.join('');
+          attachSvgPanZoom('pw-svg');
+          box.querySelectorAll('.pw-edge').forEach(function(el){
+            el.addEventListener('click', function(){ var found = edges.find(function(x){return x.id===el.dataset.id;}); if (found) inspectEdge(found); });
+          });
+          return;
+        }
+
+        // Forest fallback when no Escher layout or topology exists
+        var top = edges.slice().sort(function(a,b){return Math.abs(b.net)-Math.abs(a.net);}).slice(0,24);
+        var w=700, rh=24, pl=150, pr=30, pt=20, pb=30, h=pt+pb+Math.max(top.length,1)*rh;
+        var lo=0, hi=1; top.forEach(function(e){ lo=Math.min(lo,e.ci_low); hi=Math.max(hi,e.ci_high); });
+        var sx=function(v){return pl+(v-lo)/(hi-lo||1)*(w-pl-pr);};
+        var sp=['<svg id="pw-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+        sp.push('<line x1="'+sx(0)+'" y1="'+pt+'" x2="'+sx(0)+'" y2="'+(h-pb)+'" stroke="#c8c4bc" stroke-dasharray="4,4"/>');
+        top.forEach(function(e,i){
+          var y=pt+(i+0.5)*rh, c=e.net>=0?'#1B435D':'#B9382C';
+          sp.push('<text x="'+(pl-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#141413">'+fxEsc(showIds?e.id:e.name)+'</text>');
+          sp.push('<line x1="'+sx(e.ci_low)+'" y1="'+y+'" x2="'+sx(e.ci_high)+'" y2="'+y+'" stroke="'+c+'" stroke-width="2.5" stroke-opacity="0.45"/>');
+          sp.push('<circle class="pw-edge" data-id="'+fxEsc(e.id)+'" cx="'+sx(e.net)+'" cy="'+y+'" r="4" fill="'+c+'" style="cursor:pointer"/>');
+        });
+        sp.push('</svg>'); box.innerHTML = sp.join('');
+        box.querySelectorAll('.pw-edge').forEach(function(el){ el.addEventListener('click', function(){ var found = edges.find(function(x){return x.id===el.dataset.id;}); if (found) inspectEdge(found); }); });
+      }
+
+      function renderSankey(box) {
+        var links = D.graph.sankey || [];
+        if (!links.length) { box.innerHTML = '<div style="padding:24px;color:#57534e">No boundary carbon flows available for Sankey view.</div>'; return; }
+        var colorByDelta = document.getElementById('pw-sk-delta') ? document.getElementById('pw-sk-delta').checked : false;
+        var stageLabels = D.graph.sankey_stages || [];
+        var maxCol = 0;
+        links.forEach(function(l){ maxCol = Math.max(maxCol, l.col_s || 0, l.col_t || 0); });
+        var nCols = maxCol + 1;
+        var w = 880, h = 440, padX = 128, padTop = 48, padBot = 28, nodeW = 14, gapY = 14;
+        var colX = function(c){ return padX + (nCols > 1 ? (c / (nCols - 1)) * (w - 2*padX - nodeW) : (w - nodeW)/2); };
+
+        // Aggregate node totals per column
+        var nodeMap = {}, cols = {};
+        for (var ci = 0; ci < nCols; ci++) cols[ci] = [];
+        links.forEach(function(l){
+          var ks = l.col_s + '::' + l.source;
+          var kt = l.col_t + '::' + l.target;
+          if (!nodeMap[ks]) { nodeMap[ks] = {key:ks, name:l.source, col:l.col_s, inV:0, outV:0, x:colX(l.col_s), y:0, h:0, inOff:0, outOff:0}; cols[l.col_s].push(nodeMap[ks]); }
+          if (!nodeMap[kt]) { nodeMap[kt] = {key:kt, name:l.target, col:l.col_t, inV:0, outV:0, x:colX(l.col_t), y:0, h:0, inOff:0, outOff:0}; cols[l.col_t].push(nodeMap[kt]); }
+          nodeMap[ks].outV += l.value;
+          nodeMap[kt].inV += l.value;
+        });
+
+        var maxColSum = 1;
+        Object.keys(cols).forEach(function(ck){
+          var s = cols[ck].reduce(function(a, n){ return a + Math.max(n.inV, n.outV); }, 0);
+          maxColSum = Math.max(maxColSum, s);
+        });
+        var availH = h - padTop - padBot;
+        var scale = (availH - 4*gapY) / maxColSum;
+        Object.keys(cols).forEach(function(ck){
+          var arr = cols[ck];
+          var totH = arr.reduce(function(a, n){ return a + Math.max(12, Math.max(n.inV, n.outV)*scale); }, 0) + Math.max(0, arr.length - 1)*gapY;
+          var yc = padTop + Math.max(0, (availH - totH) * 0.5);
+          arr.forEach(function(n){
+            n.h = Math.max(12, Math.max(n.inV, n.outV)*scale);
+            n.y = yc;
+            yc += n.h + gapY;
+          });
+        });
+
+        var p = ['<svg id="pw-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+        stageLabels.forEach(function(st, i){
+          if (i >= nCols) return;
+          var tx = colX(i) + nodeW/2;
+          p.push('<text x="'+tx.toFixed(1)+'" y="22" text-anchor="middle" font-size="9.5" letter-spacing="1.2" font-weight="600" fill="#8c877e" font-family="SF Mono,Consolas,monospace">'+fxEsc(st.toUpperCase())+'</text>');
+        });
+
+        // Ribbons
+        links.forEach(function(l){
+          var ns = nodeMap[l.col_s + '::' + l.source], nt = nodeMap[l.col_t + '::' + l.target];
+          var rh = Math.max(2, l.value * scale);
+          var y0 = ns.y + ns.outOff + rh/2;
+          var y1 = nt.y + nt.inOff + rh/2;
+          ns.outOff += rh; nt.inOff += rh;
+          var x0 = ns.x + nodeW, x1 = nt.x, xm = (x0 + x1) * 0.5;
+          var col = l.color || '#1B435D';
+          if (colorByDelta && l.delta != null) {
+            col = Math.abs(l.delta) < 0.5 ? '#9C978E' : (l.delta > 0 ? '#2E6F68' : '#B9382C');
+          }
+          var op = Math.max(0.24, 0.72 - 0.35*(l.fog||0));
+          var tip = '<b>'+fxEsc(l.source)+' &rarr; '+fxEsc(l.target)+'</b><br>Current: '+fxFmt(l.value,1)+' C-units'
+            +(l.baseline_value!=null?'<br>Baseline: '+fxFmt(l.baseline_value,1)+' C-units<br>&Delta;: '+(l.delta>=0?'+':'')+fxFmt(l.delta,1)+' C-units':'');
+          p.push('<path d="M'+x0.toFixed(1)+','+y0.toFixed(1)+' C'+xm.toFixed(1)+','+y0.toFixed(1)+' '+xm.toFixed(1)+','+y1.toFixed(1)+' '+x1.toFixed(1)+','+y1.toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="'+rh.toFixed(1)+'" stroke-opacity="'+op.toFixed(2)+'" style="cursor:pointer" onmousemove="fxTip(event,\''+tip.replace(/'/g,"\\'")+'\')" onmouseout="fxHideTip()"/>');
+        });
+
+        // Nodes + labels
+        Object.keys(nodeMap).forEach(function(k){
+          var n = nodeMap[k], v = Math.max(n.inV, n.outV);
+          p.push('<rect x="'+n.x.toFixed(1)+'" y="'+n.y.toFixed(1)+'" width="'+nodeW+'" height="'+n.h.toFixed(1)+'" rx="1" fill="#141413"/>');
+          var isLeft = (n.col === 0), isRight = (n.col === nCols - 1);
+          var lx = isLeft ? n.x - 8 : (isRight ? n.x + nodeW + 8 : n.x + nodeW/2);
+          var ly = (isLeft || isRight) ? (n.y + n.h/2 + 3.5) : (n.y - 6);
+          var ta = isLeft ? 'end' : (isRight ? 'start' : 'middle');
+          p.push('<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+ta+'" font-size="10.5" font-weight="600" fill="#141413">'+fxEsc(n.name)+' <tspan fill="#8c877e" font-weight="400" font-family="SF Mono,Consolas,monospace" font-size="9.5">('+fxFmt(v,0)+')</tspan></text>');
+        });
+        p.push('</svg>');
+        box.innerHTML = p.join('');
+      }
+
+      fxBindTabs('.pw-mode', 'data-mode', function(m){ pwMode = m; renderPathway(); });
+      document.getElementById('pw-xch').addEventListener('change', renderPathway);
+      document.getElementById('pw-ids').addEventListener('change', renderPathway);
+      if (document.getElementById('pw-vals')) document.getElementById('pw-vals').addEventListener('change', renderPathway);
+      if (document.getElementById('pw-sk-delta')) document.getElementById('pw-sk-delta').addEventListener('change', renderPathway);
+      if (document.getElementById('pw-zoom-in')) document.getElementById('pw-zoom-in').addEventListener('click', function(){ pwZoom.scale = Math.min(3.5, pwZoom.scale * 1.25); attachSvgPanZoom('pw-svg'); });
+      if (document.getElementById('pw-zoom-out')) document.getElementById('pw-zoom-out').addEventListener('click', function(){ pwZoom.scale = Math.max(0.45, pwZoom.scale / 1.25); attachSvgPanZoom('pw-svg'); });
+      if (document.getElementById('pw-zoom-rst')) document.getElementById('pw-zoom-rst').addEventListener('click', function(){ pwZoom = {scale:1, tx:0, ty:0}; attachSvgPanZoom('pw-svg'); });
+      document.getElementById('pw-clear-hl').addEventListener('click', function(){ highlighted.clear(); this.style.display='none'; renderPathway(); });
+
+      function renderEdgeTable(q) {
+        var ql = (q||'').toLowerCase();
+        var rows = (D.graph.edges || []).filter(function(e){ return !ql || e.id.toLowerCase().indexOf(ql)>=0 || e.name.toLowerCase().indexOf(ql)>=0 || e.pathway.toLowerCase().indexOf(ql)>=0; });
+        var trs = rows.map(function(e){
+          var cp = e.contraction_pct != null ? e.contraction_pct.toFixed(0)+'%' : '—';
+          var dTxt = e.diff ? ((e.diff.delta_median>=0?'+':'')+fxFmt(e.diff.delta_median,2)+' ('+(e.diff.prob_direction*100).toFixed(0)+'%)') : '—';
+          return '<tr><td><b>'+fxEsc(e.name)+'</b></td><td class="fx-mono">'+fxEsc(e.id)+'</td><td>'+fxEsc(e.pathway)+'</td><td>'+fxFmt(e.net,3)+'</td><td class="fx-mono">['+fxFmt(e.ci_low,2)+', '+fxFmt(e.ci_high,2)+']</td><td>'+cp+'</td><td>'+dTxt+'</td></tr>';
+        }).join('');
+        document.getElementById('pw-table-wrap').innerHTML = '<table class="fx-table"><thead><tr><th>Name</th><th>ID</th><th>Pathway</th><th>Net Flux</th><th>95% CI</th><th>Contraction</th><th>&Delta; vs. Base</th></tr></thead><tbody>'+trs+'</tbody></table>';
+      }
+      document.getElementById('pw-search').addEventListener('input', function(e){ renderEdgeTable(e.target.value); });
+      renderEdgeTable('');
+
+      // ---- Kinetics View ----
+      if (document.getElementById('rep-quad')) {
+        var tItems = D.turnover || [];
+        if (tItems.length) {
+          var pts = tItems.filter(function(d){ return d.pool_size > 0 && d.turnover_rate > 0; });
+          if (pts.length) {
+            var w=800,h=360,pl=60,pr=28,pt=24,pb=42;
+            var lx=pts.map(function(d){return Math.log10(d.pool_size);}), ly=pts.map(function(d){return Math.log10(d.turnover_rate);});
+            var xmin=Math.min.apply(null,lx)-0.35,xmax=Math.max.apply(null,lx)+0.35,ymin=Math.min.apply(null,ly)-0.35,ymax=Math.max.apply(null,ly)+0.35;
+            var sx=function(v){return pl+(Math.log10(v)-xmin)/(xmax-xmin)*(w-pl-pr);};
+            var sy=function(v){return h-pb-(Math.log10(v)-ymin)/(ymax-ymin)*(h-pt-pb);};
+            var xc=sx(D.turnover_cuts.pool), yc=sy(D.turnover_cuts.rate);
+            var qc={'Overdrive':'#2E6F68','Bottleneck':'#B9382C','Rapid Depletion':'#9A6B2F','Quiescent':'#78716C'};
+            var qp=['<svg id="rep-quad-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+            qp.push('<rect x="'+pl+'" y="'+pt+'" width="'+(w-pl-pr)+'" height="'+(h-pt-pb)+'" fill="#fafaf7" stroke="#e4e2dc"/>');
+            qp.push('<line x1="'+xc+'" y1="'+pt+'" x2="'+xc+'" y2="'+(h-pb)+'" stroke="#c8c4bc" stroke-dasharray="4,4"/><line x1="'+pl+'" y1="'+yc+'" x2="'+(w-pr)+'" y2="'+yc+'" stroke="#c8c4bc" stroke-dasharray="4,4"/>');
+            qp.push('<text x="'+(pl+10)+'" y="'+(pt+16)+'" font-size="9.5" letter-spacing="0.08em" font-weight="600" fill="#9A6B2F">RAPID DEPLETION</text><text x="'+(w-pr-10)+'" y="'+(pt+16)+'" text-anchor="end" font-size="9.5" letter-spacing="0.08em" font-weight="600" fill="#2E6F68">OVERDRIVE</text><text x="'+(w-pr-10)+'" y="'+(h-pb-10)+'" text-anchor="end" font-size="9.5" letter-spacing="0.08em" font-weight="600" fill="#B9382C">BOTTLENECK</text>');
+            pts.forEach(function(d){
+              var cx=sx(d.pool_size), cy=sy(d.turnover_rate);
+              var tip='<b>'+fxEsc(d.label)+'</b> ('+fxEsc(d.quadrant)+')<br>Pool: '+fxFmt(d.pool_size,2)+'<br>Half-life: '+fxFmt(d.half_life,2);
+              qp.push('<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="5.5" fill="'+(qc[d.quadrant]||'#1B435D')+'" stroke="#fff" stroke-width="1.3" onmousemove="fxTip(event,\''+tip.replace(/'/g,"\\'")+'\')" onmouseout="fxHideTip()"/>');
+              qp.push('<text x="'+(cx+8).toFixed(1)+'" y="'+(cy+3.5).toFixed(1)+'" font-size="10" fill="#141413">'+fxEsc(d.label)+'</text>');
+            });
+            qp.push('<text x="'+((pl+w-pr)/2)+'" y="'+(h-10)+'" text-anchor="middle" font-size="11" fill="#57534e">Pool Size (log scale)</text><text x="15" y="'+((pt+h-pb)/2)+'" text-anchor="middle" font-size="11" fill="#57534e" transform="rotate(-90 15 '+((pt+h-pb)/2)+')">Turnover Rate 1/&tau; (log scale)</text></svg>');
+            document.getElementById('rep-quad').innerHTML = qp.join('');
+          }
+          var dilItems = tItems.filter(function(d){ return d.dilution_frac > 0.005; });
+          if (dilItems.length) {
+            document.getElementById('rep-dil-card').style.display = '';
+            document.getElementById('rep-dil-bars').innerHTML = dilItems.map(function(d){
+              var a = Math.max(0, (1 - d.dilution_frac)*100);
+              return '<div class="fx-bullet-row"><div style="display:flex;justify-content:space-between"><b>'+fxEsc(d.label)+'</b><span style="font-size:12px;color:#57534e">'+a.toFixed(0)+'% active / '+(d.dilution_frac*100).toFixed(0)+'% unlabeled</span></div><div class="fx-dil-bar"><div style="width:'+a+'%;background:#2E6F68"></div></div></div>';
+            }).join('');
+          }
+        }
+        var ips = D.inst_panels || [];
+        if (ips.length) {
+          document.getElementById('rep-inst-card').style.display = '';
+          function renderMiniInst(q) {
+            var ql = (q||'').toLowerCase();
+            var filtered = ips.filter(function(p){ return !ql || p.fragment.toLowerCase().indexOf(ql)>=0; });
+            document.getElementById('rep-inst-grid').innerHTML = filtered.slice(0,18).map(function(p){
+              var w=300,h=170,pl=32,pr=10,pt=14,pb=24, ts=[];
+              Object.keys(p.shifts).forEach(function(k){ p.shifts[k].forEach(function(pt2){ ts.push(pt2.t); }); });
+              var t0=Math.min.apply(null,ts), t1=Math.max.apply(null,ts); if (t1<=t0) t1=t0+1;
+              var sx=function(t){return pl+(t-t0)/(t1-t0)*(w-pl-pr);}, sy=function(y){return h-pb-Math.max(0,Math.min(1,y))*(h-pt-pb);};
+              var pal=['#1B435D','#2E6F68','#9A6B2F','#B9382C','#78716C'];
+              var sp=['<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'"><rect x="'+pl+'" y="'+pt+'" width="'+(w-pl-pr)+'" height="'+(h-pt-pb)+'" fill="#fafaf7" stroke="#e4e2dc"/>'];
+              Object.keys(p.shifts).forEach(function(k,si){
+                var col=pal[si%pal.length], pts=p.shifts[k];
+                var line=pts.filter(function(z){return z.pred!=null;}).map(function(z){return sx(z.t).toFixed(1)+','+sy(z.pred).toFixed(1);}).join(' ');
+                if (line) sp.push('<polyline fill="none" stroke="'+col+'" stroke-width="1.8" points="'+line+'"/>');
+                pts.forEach(function(z){ if(z.obs!=null) sp.push('<circle cx="'+sx(z.t).toFixed(1)+'" cy="'+sy(z.obs).toFixed(1)+'" r="2.8" fill="'+col+'"/>'); });
+              });
+              sp.push('</svg>');
+              return '<div class="fx-card" style="padding:12px"><div style="font-size:12px;margin-bottom:4px"><b>'+fxEsc(p.fragment)+'</b> <span style="color:#94a3b8">'+fxEsc(p.tracer)+'</span></div><div class="fx-svg-box">'+sp.join('')+'</div></div>';
+            }).join('');
+          }
+          document.getElementById('rep-inst-q').addEventListener('input', function(e){ renderMiniInst(e.target.value); });
+          renderMiniInst('');
+        }
+      }
+
+      // ---- Expert Sub-Tabs ----
+      // Contraction
+      var cRows = D.contraction || [];
+      document.getElementById('ex-contraction').innerHTML = cRows.length ? (
+        '<div class="fx-card"><div class="fx-card-head"><h3 class="fx-card-title">Prior-to-Posterior Uncertainty Contraction</h3><p class="fx-card-desc">Higher contraction = stronger resolution by ¹³C tracer data (&lt;30% shown foggy on map).</p></div>'
+        + cRows.map(function(r){
+          var col = r.contraction_pct >= 60 ? '#2E6F68' : (r.contraction_pct >= 30 ? '#1B435D' : '#9A6B2F');
+          return '<div class="fx-bullet-row" style="padding:8px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><span><b>'+fxEsc(r.id)+'</b> <span style="color:#57534e">'+fxEsc(r.name)+'</span></span><span class="fx-mono">'+r.contraction_pct.toFixed(0)+'% (σ '+fxFmt(r.prior_std,2)+' &rarr; '+fxFmt(r.posterior_std,2)+')</span></div><div style="height:4px;background:#efede8;margin-top:5px"><div style="width:'+Math.max(1,r.contraction_pct)+'%;height:100%;background:'+col+'"></div></div></div>';
+        }).join('') + '</div>'
+      ) : '<div class="fx-card" style="color:#6b7280">Attach <code>prior_samples</code> to FluxResult to compute contraction rankings.</div>';
+
+      // Correlation matrix + clickable 2D scatter
+      var cd = D.corr || {};
+      if (cd.cols && cd.cols.length >= 2) {
+        var hdr = '<th></th>' + cd.cols.map(function(c){ return '<th style="text-align:center;font-size:10px">'+fxEsc(c)+'</th>'; }).join('');
+        var mtrs = cd.matrix.map(function(row, i){
+          var tds = row.map(function(v, j){
+            var a = Math.abs(v), bg = v >= 0 ? 'rgba(27,67,93,'+(a*0.72).toFixed(2)+')' : 'rgba(185,56,44,'+(a*0.72).toFixed(2)+')';
+            var tc = a > 0.55 ? '#fff' : '#141413';
+            return '<td class="corr-cell" data-i="'+i+'" data-j="'+j+'" style="background:'+bg+';color:'+tc+';text-align:center;cursor:pointer;font-size:10.5px">'+v.toFixed(2)+'</td>';
+          }).join('');
+          return '<tr><th style="font-size:10.5px">'+fxEsc(cd.cols[i])+'</th>'+tds+'</tr>';
+        }).join('');
+        document.getElementById('ex-corr').innerHTML =
+          '<div class="fx-grid fx-grid-2"><div class="fx-card"><div class="fx-card-head"><h3 class="fx-card-title">Posterior Correlation Matrix</h3><p class="fx-card-desc">Click any cell to inspect trade-off ridges.</p></div><div class="fx-table-wrap"><table class="fx-table"><thead><tr>'+hdr+'</tr></thead><tbody>'+mtrs+'</tbody></table></div></div>'
+          + '<div class="fx-card"><div class="fx-card-head"><h3 class="fx-card-title" id="corr-sc-title">Joint Posterior Scatter</h3></div><div id="corr-sc" class="fx-svg-box"></div></div></div>';
+        function showScatter(i, j) {
+          var cx = cd.cols[i], cy = cd.cols[j], pts = cd.samples || [];
+          document.getElementById('corr-sc-title').textContent = cx + ' vs. ' + cy + ' (r = ' + cd.matrix[i][j].toFixed(2) + ')';
+          var xs = pts.map(function(r){return r[i];}), ys = pts.map(function(r){return r[j];});
+          var x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs); if(x1<=x0)x1=x0+1;
+          var y0=Math.min.apply(null,ys), y1=Math.max.apply(null,ys); if(y1<=y0)y1=y0+1;
+          var w=380,h=280,pl=46,pr=18,pt=18,pb=36;
+          var sx=function(v){return pl+(v-x0)/(x1-x0)*(w-pl-pr);}, sy=function(v){return h-pb-(v-y0)/(y1-y0)*(h-pt-pb);};
+          var sp=['<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'"><rect x="'+pl+'" y="'+pt+'" width="'+(w-pl-pr)+'" height="'+(h-pt-pb)+'" fill="#fafaf7" stroke="#e4e2dc"/>'];
+          pts.forEach(function(r){ sp.push('<circle cx="'+sx(r[i]).toFixed(1)+'" cy="'+sy(r[j]).toFixed(1)+'" r="3.2" fill="#1B435D" fill-opacity="0.58"/>'); });
+          sp.push('<text x="'+((pl+w-pr)/2)+'" y="'+(h-10)+'" text-anchor="middle" font-size="11" fill="#6b7280">'+fxEsc(cx)+'</text><text x="14" y="'+((pt+h-pb)/2)+'" text-anchor="middle" font-size="11" fill="#6b7280" transform="rotate(-90 14 '+((pt+h-pb)/2)+')">'+fxEsc(cy)+'</text></svg>');
+          document.getElementById('corr-sc').innerHTML = sp.join('');
+        }
+        document.querySelectorAll('.corr-cell').forEach(function(td){
+          td.addEventListener('click', function(){ showScatter(parseInt(td.dataset.i,10), parseInt(td.dataset.j,10)); });
+        });
+        showScatter(0, 1);
+      } else {
+        document.getElementById('ex-corr').innerHTML = '<div class="fx-card" style="color:#6b7280">Insufficient posterior draws for correlation analysis.</div>';
+      }
+
+      // Profile Likelihood
+      var prof = D.profile && D.profile.profiles ? D.profile.profiles : [];
+      document.getElementById('ex-profile').innerHTML = prof.length ? '<div class="fx-grid fx-grid-auto">' + prof.map(function(pr){
+        return '<div class="fx-card" style="padding:14px"><b class="fx-mono">'+fxEsc(pr.param_id)+'</b> <span class="fx-badge fx-badge-muted">'+fxEsc(pr.low_status)+'/'+fxEsc(pr.high_status)+'</span><div style="font-size:12px;color:#6b7280;margin-top:4px">MAP '+fxFmt(pr.map_value,3)+' &middot; PL ['+fxFmt(pr.ci_low,3)+', '+fxFmt(pr.ci_high,3)+']</div></div>';
+      }).join('') + '</div>' : '<div class="fx-card" style="color:#6b7280">Pass <code>profile_report=problem.profile_likelihood(...)</code> to display profile-likelihood Δχ² curves.</div>';
+
+      // PPC & SBC
+      var ppcHtml = D.ppc ? '<div class="fx-card"><h3 class="fx-card-title">Posterior Predictive Check</h3><div style="font-size:13px;margin-top:6px">90% Coverage: <b>'+(D.ppc.coverage_90*100).toFixed(1)+'%</b> &middot; PPC &chi;&sup2;: <b>'+fxFmt(D.ppc.ppc_chi2,2)+'</b> &middot; Outliers: <b>'+((D.ppc.flagged_features||[]).length)+'</b></div></div>' : '<div class="fx-card" style="color:#6b7280">No PPC report attached.</div>';
+      var sbcHtml = D.sbc ? '<div class="fx-card"><h3 class="fx-card-title">Simulation-Based Calibration</h3><div style="font-size:13px;margin-top:6px">Cov 50/90/95: <b>'+(D.sbc.coverage_50*100).toFixed(0)+'/'+(D.sbc.coverage_90*100).toFixed(0)+'/'+(D.sbc.coverage_95*100).toFixed(0)+'%</b> &middot; Max Rank Dev: <b>'+fxFmt(D.sbc.max_rank_deviation,3)+'</b></div></div>' : '<div class="fx-card" style="color:#6b7280">No SBC calibration report attached.</div>';
+      document.getElementById('ex-ppc').innerHTML = '<div class="fx-grid fx-grid-2">' + ppcHtml + sbcHtml + '</div>';
+
+      // Models & OED
+      var mHtml = D.model_cmp ? '<div class="fx-card"><h3 class="fx-card-title">Model Comparison</h3><div class="fx-table-wrap"><table class="fx-table"><thead><tr><th>Model</th><th>Prob.</th><th>log Z</th><th>MAP SSR</th></tr></thead><tbody>'+D.model_cmp.map(function(m){return '<tr><td class="fx-mono">'+fxEsc(m.model)+'</td><td>'+((m.posterior_prob||0)*100).toFixed(1)+'%</td><td>'+fxFmt(m.log_evidence,2)+'</td><td>'+fxFmt(m.map_ssr,2)+'</td></tr>';}).join('')+'</tbody></table></div></div>' : '<div class="fx-card" style="color:#6b7280">No Bayesian model comparison attached.</div>';
+      var oHtml = D.oed ? '<div class="fx-card"><h3 class="fx-card-title">Experimental Design (OED)</h3><pre class="fx-mono" style="margin:8px 0 0;white-space:pre-wrap;color:#374151">'+fxEsc(JSON.stringify(D.oed, null, 2))+'</pre></div>' : '<div class="fx-card" style="color:#6b7280">No OED recommendation attached.</div>';
+      document.getElementById('ex-models').innerHTML = '<div class="fx-grid fx-grid-2">' + mHtml + oHtml + '</div>';
+
+      // Boot default view
+      renderPathway();
+      showView(D.default_view || 'clinical');
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview — FLUXXY</title>
+<link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">FLUXXY</a>
+    <nav class="nav-links" aria-label="Primary"><a href="index.html" class="active">Overview</a>
+<a href="benchmarks.html" class="">Benchmarks</a>
+<a href="cancer-models.html" class="">Cancer</a>
+<a href="lipid-homeostasis.html" class="">Lipids</a>
+<a href="instationary.html" class="">Instationary</a>
+<a href="spatial.html" class="">Spatial</a>
+<a href="human-infusion.html" class="">Human</a>
+<a href="downloads.html" class="">Archive</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="hero">
+  <img src="assets/fluxxy-lockup.svg" alt="FLUXXY" class="hero-logo">
+  <h1>Quantitative Metabolic Flux Analysis</h1>
+  <p class="lead">Metabolite concentrations alone cannot distinguish faster synthesis from slower clearance. FLUXXY infers stoichiometrically valid reaction fluxes and honest uncertainties from stable-isotope labeling data—across bacteria, cancer cell lines, complex lipidomes, tissue slices, spatial imaging atlases, and live human surgical infusions.</p>
+</section>
+
+<section class="sec" id="origin">
+  <div class="sec-head"><h2>About FLUXXY</h2></div>
+
+  <h3 class="subhead">Origin &amp; development</h3>
+  <p>FLUXXY is developed in the <strong>Zamboni Lab</strong> (Prof. Nicola Zamboni) at the <strong>Institute of Molecular Systems Biology (IMSB), ETH Zurich</strong>. It builds on the lab's long-standing <sup>13</sup>C metabolic flux analysis methodology and its simulation-based metabolic flux inference (<code>sbmfi</code>) research framework, re-engineered into a single compiled pure-Rust and WebGPU numerical core with a lightweight Python interface (requiring only <code>numpy</code> and <code>pandas</code>) and a standalone zero-dependency CLI (<code>fluxxy</code> / <code>fluxxy.exe</code>).</p>
+
+  <h3 class="subhead">Availability &amp; licensing</h3>
+  <p>FLUXXY is released under the <strong>FLUXXY Noncommercial License 1.0</strong>—free for noncommercial academic research, education, and personal study. Model inspection, FluxML parsing, flux variability bounds, and natural-abundance correction run offline without a license; compute workflows automatically enroll a free public evaluation tier on first run, while full academic certificates and commercial, fee-for-service, or clinical licenses are issued through <strong>Zamboni Lab / ETH transfer</strong> at ETH Zurich.</p>
+
+  <h3 class="subhead">Useful links</h3>
+  <div class="tbl-wrap">
+    <table class="data">
+      <thead><tr><th>Resource</th><th>Link</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Distribution &amp; installation</strong></td><td><a href="https://github.com/zamboni-lab/fluxxy-dist" target="_blank" rel="noopener">github.com/zamboni-lab/fluxxy-dist</a></td><td>Prebuilt Python wheels, standalone CLI executable, and setup documentation.</td></tr>
+        <tr><td><strong>Quickstart &amp; examples</strong></td><td><a href="https://github.com/zamboni-lab/fluxxy-dist/tree/main/examples" target="_blank" rel="noopener">fluxxy-dist/examples</a></td><td>Runnable Python/CLI workflows and standard <code>13CFLUX2</code> FluxML (<code>.fml</code>) networks.</td></tr>
+        <tr><td><strong>License terms</strong></td><td><a href="https://github.com/zamboni-lab/fluxxy-dist/blob/main/LICENSE" target="_blank" rel="noopener">FLUXXY Noncommercial License 1.0</a></td><td>Academic use terms and ETH Zurich / ETH transfer commercial licensing details.</td></tr>
+        <tr><td><strong>Issues &amp; support</strong></td><td><a href="https://github.com/zamboni-lab/fluxxy-dist/issues" target="_blank" rel="noopener">GitHub Issues</a></td><td>Bug reports, installation questions, and release feedback.</td></tr>
+        <tr><td><strong>Zamboni Lab</strong></td><td><a href="https://imsb.ethz.ch/research/zamboni.html" target="_blank" rel="noopener">imsb.ethz.ch/research/zamboni.html</a></td><td>Systems Biology of Metabolism group at the Institute of Molecular Systems Biology, ETH Zurich.</td></tr>
+        <tr><td><strong>Lab software</strong></td><td><a href="https://github.com/zamboni-lab" target="_blank" rel="noopener">github.com/zamboni-lab</a></td><td>Public software repositories maintained by the Zamboni Lab.</td></tr>
+        <tr><td><strong>Portfolio benchmarks &amp; archive</strong></td><td><a href="benchmarks.html#tool-benchmarks">Benchmarks</a> &middot; <a href="downloads.html">Open Archive</a></td><td>1:1 comparisons against existing MFA tools, plus all interactive HTML reports, models, CSVs, and scripts.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="about-fluxxy">
+  <div class="sec-head"><h2>How FLUXXY Works</h2></div>
+
+  <h3 class="subhead">What it takes as input</h3>
+  <p>A FLUXXY analysis combines two core ingredients. First, a <strong>metabolic network with carbon (or nitrogen) atom transitions</strong>, supplied directly in standard formats—<code>13CFLUX2</code> FluxML, SBML/COBRA, JSON, or a plain reaction table—along with physiological bounds and tracer compositions. Second, <strong>stable-isotope labeling measurements</strong> (mass isotopomer distributions from LC-MS, GC-MS, or MALDI-MSI, steady-state or time-resolved). Partial datasets with missing ion channels (<code>NaN</code>) are accepted directly without imputation. Optionally, you can attach extracellular uptake/secretion rates, intracellular pool concentrations, or an empirical arterial plasma wash-in curve for <em>in vivo</em> infusions.</p>
+
+  <h3 class="subhead">How it works</h3>
+  <p>FLUXXY first enforces stoichiometric mass balance and bounds so that every candidate solution lies strictly inside the feasible metabolic space. For any candidate flux vector (and pool sizes, when time-resolved), it predicts exact expected isotope labeling using elementary metabolite unit (EMU) algebra—solving linear systems at steady state or a stiff implicit differential-equation solver for dynamic time courses. When biological samples contain unlabeled stroma, slow vacuoles, or poorly mixing sub-pools, optional dilution parameters model those inactive fractions explicitly. Finally, FLUXXY matches predicted labeling against your measurements using your choice of inference engine: fast deterministic optimization for point fits, Bayesian sampling (MCMC or SMC) for full uncertainty distributions and model comparisons, or neural amortized inference (on CPU or GPU) when fitting hundreds of samples or thousands of spatial pixels.</p>
+
+  <h3 class="subhead">What it returns</h3>
+  <p>FLUXXY returns <strong>quantitative fluxes with explicit units and uncertainty intervals</strong>, preserving correlations between coupled reactions (for example, competing branches leaving glucose-6-phosphate). Alongside fluxes, it outputs inferred pool sizes and inactive dilution fractions, residual diagnostics and posterior predictive checks confirming whether the network actually explains the data, formal Bayes-factor scores comparing competing pathway hypotheses, automatic out-of-distribution alerts when an observation violates the assumed chemistry (such as an abnormal tissue lesion), optimal tracer blends for future experiments, and self-contained offline HTML reports that open directly in any browser.</p>
+</section>
+
+<section class="sec" id="comparison">
+  <div class="sec-head"><h2>Comparison with Existing MFA Tools</h2></div>
+  <p><strong>Where FLUXXY is similar.</strong> Established packages—including <a href="https://pubmed.ncbi.nlm.nih.gov/24413674/" target="_blank" rel="noopener"><code>INCA</code></a>, <a href="https://pubmed.ncbi.nlm.nih.gov/23110970/" target="_blank" rel="noopener"><code>13CFLUX2</code></a>, <code>Metran</code>, and <a href="https://pubmed.ncbi.nlm.nih.gov/37561998/" target="_blank" rel="noopener"><code>FreeFlux</code></a>—rest on the exact same EMU decomposition of atom-transition networks. FLUXXY adopts standard FluxML and SBML representations, supports classical steady-state and instationary least-squares optimization, computes exact profile-likelihood confidence intervals, and reproduces reference fluxes from <code>INCA</code> and <code>13CFLUX2</code> to high numerical precision (as demonstrated across all 16 lipidomics models and both genome-scale INST-MFA benchmarks in this portfolio).</p>
+  <p><strong>What FLUXXY offers in addition.</strong> Classical tools focus on repeated single-sample optimization around a local minimum and typically assume complete, undiluted steady-state measurements. FLUXXY adds full joint Bayesian inference guaranteed to conserve mass on every sample, neural amortized inference that scales cleanly to large patient cohorts and pixel-level MALDI-MSI maps, built-in marginal-likelihood model selection to test competing pathway hypotheses directly, native handling of missing channels (<code>NaN</code>), rising arterial infusion curves, and inactive dilution pools, plus zero-license deployment in pure safe Rust and lightweight Python. See the full <a href="benchmarks.html#tool-benchmarks">1:1 head-to-head parity plots against 13CFLUX2, FreeFlux, INCA, and Metran &rarr;</a></p>
+
+  <div class="tbl-wrap">
+    <table class="data">
+      <thead><tr><th>Capability</th><th>Classical Tools (INCA, 13CFLUX2, Metran, FreeFlux)</th><th>FLUXXY</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Mathematical basis</strong></td><td>EMU algebra, steady-state &amp; INST-MFA</td><td>Same EMU basis, plus stiff L-stable ODE integration up to &kappa;(<em>J</em>)&nbsp;=&nbsp;10<sup>10</sup></td></tr>
+        <tr><td><strong>Point fits &amp; profile CIs</strong></td><td>Multi-start nonlinear least squares &amp; profile likelihood</td><td>Same capability, fast compiled Rust implementation</td></tr>
+        <tr><td><strong>Joint Bayesian posteriors</strong></td><td>Absent or requires slow external rejection sampling</td><td>Native MCMC &amp; SMC with 100% stoichiometrically valid draws</td></tr>
+        <tr><td><strong>Model hypothesis testing</strong></td><td>Manual &chi;<sup>2</sup> / AIC comparisons across separate fits</td><td>Exact marginal-likelihood Bayes factors across competing topologies</td></tr>
+        <tr><td><strong>Cohort &amp; spatial scaling</strong></td><td>Repeats optimization one sample/pixel at a time</td><td>Amortized neural inference (GPU/CPU) for cohorts &amp; MALDI-MSI maps</td></tr>
+        <tr><td><strong>Clinical &amp; imaging artifacts</strong></td><td>Limited missing-data, wash-in, or stromal dilution support</td><td>Native <code>NaN</code> masking, arterial wash-in curves &amp; inactive dilution pools</td></tr>
+        <tr><td><strong>Out-of-distribution alerts</strong></td><td>Residual inspection only</td><td>Automated anomaly flagging per pixel or biopsy</td></tr>
+        <tr><td><strong>Installation &amp; licensing</strong></td><td>Often requires MATLAB, C++ compilers, or heavy ML stacks</td><td>Single safe-Rust core, lightweight Python wrapper (<code>numpy</code>/<code>pandas</code>), standalone HTML reports</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="units">
+  <div class="sec-head"><h2>Quantitative Units &amp; Physical Scaling</h2></div>
+  <p>Every flux reported on this site carries an explicit unit determined directly by the measurements available in the underlying study. When extracellular uptake or pool-size slopes were measured, FLUXXY returns <strong>absolute physiological rates</strong>. When <em>in vivo</em> biopsies or imaging slices lack an external boundary flux, rates are anchored to a conserved reference reaction; they retain exact stoichiometry and rescale linearly to absolute clinical units (such as <code>&mu;mol / (100 g &middot; min)</code> or <code>nmol / (mg &middot; min)</code>) once a single external uptake measurement (e.g., FDG-PET or arteriovenous difference) is supplied. Raw mass-spectrometry labeling readouts are always distinguished as dimensionless percentages or ratios.</p>
+  <div class="tbl-wrap">
+    <table class="data">
+      <thead><tr><th>Category</th><th>Units</th><th>Used In</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Absolute molar rates</strong></td><td class="unit">nmol / (10<sup>6</sup> cells &middot; h)<br>mmol / (gDW &middot; h)<br>&mu;mol / (gDW &middot; min)<br>mmol / (gDW &middot; s)<br>pmol / (well &middot; h)</td><td>K-Ras, Huh-7 HK2, YAP-5SA, Brodsky breast cancer; <i>E. coli</i> 14-tracer; <i>E. coli</i> &amp; <i>Synechocystis</i> INST-MFA; Integrated Lipidome (INT)</td></tr>
+        <tr><td><strong>Relative (anchored) molar fluxes</strong></td><td class="unit">mol / 10 mol Glc uptake<br>mol / 12 mol TCA (CS)<br>mol / 100 mol Glc uptake<br>mol / 100 mol SM 42:1<br>mol / mol A uptake</td><td>Human GBM &amp; PDX (<code>EX_glc_in = 10</code>); MALDI-MSI kidney (<code>CS = 12</code>); MCF-7 paclitaxel (<code>r1_SubsGlc = 100</code>); SM42/GPL lipids; <i>Spirallus</i> (<code>v1 = 1</code>)</td></tr>
+        <tr><td><strong>Isotope enrichment</strong></td><td class="unit">% <sup>13</sup>C-labeled, % 3HB (pp), Cit M+2 / Pyr M+3</td><td>Raw labeling panels</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="big-picture">
+  <div class="sec-head"><h2>Examples overview</h2></div>
+  <figure class="fig"><img src="assets/figures/fig00_portfolio_overview_synthesis.png" alt="fig00_portfolio_overview_synthesis.png" loading="lazy"><figcaption><strong>Cross-domain accuracy and dilution-pool error reduction.</strong> Panel A summarizes headline validation metrics across lipidomics, genome-scale microbial INST-MFA, spatial OOD lesion detection, and predictive coverage on noisy intraoperative human GBM biopsies. Panel B highlights a recurring biological insight discovered with FLUXXY: modeling metabolically inactive dilution pools cuts residual fit error by 30.8&times; in photosynthetic <i>Synechocystis</i> and 23.1&times; in enhancing human glioblastoma.</figcaption></figure>
+</section>
+
+<section class="sec" id="toc">
+  <div class="sec-head"><h2>Chapters</h2></div>
+  <div class="ch-list">
+    <a class="ch-row" href="benchmarks.html"><div class="ch-title">Benchmarks &amp; Verification</div><div class="ch-desc">Solver accuracy, live calibration checks on <i>Spirallus</i>, and tracer identifiability across 15 <i>E. coli</i> labeling regimes.</div></a>
+    <a class="ch-row" href="cancer-models.html"><div class="ch-title">Mammalian Cancer Studies</div><div class="ch-desc">Five harmonized cancer <sup>13</sup>C-MFA studies spanning K-Ras, liver HK2 knockdown, YAP-5SA quiescence, high-lactate breast subtypes, and paclitaxel chemotherapy.</div></a>
+    <a class="ch-row" href="lipid-homeostasis.html"><div class="ch-title">Lipid Homeostasis &amp; Salvage</div><div class="ch-desc">Blind replication of 944 complex-lipid fluxes across serum gradients, LKB1 restoration, intact lung slices, and Fumonisin B1 blockade.</div></a>
+    <a class="ch-row" href="instationary.html"><div class="ch-title">Instationary MFA &amp; Dilution Pools</div><div class="ch-desc">Stiff dynamic ODE integration, <i>E. coli</i> chemostat parity, and inactive dilution pools in photosynthetic <i>Synechocystis</i>.</div></a>
+    <a class="ch-row" href="spatial.html"><div class="ch-title">Spatial Tissue Fluxomics</div><div class="ch-desc">Multi-tracer MALDI-MSI kidney zonation, pixel-level flux and uncertainty mapping with OOD alerts, and 10-region brain ketogenic fuel switching.</div></a>
+    <a class="ch-row" href="human-infusion.html"><div class="ch-title">Human <i>In Vivo</i> Patient Infusions</div><div class="ch-desc">Intraoperative human glioblastoma biopsies, orthotopic PDX validation, and 78 renal cell carcinoma patients across six histologies.</div></a>
+    <a class="ch-row" href="downloads.html"><div class="ch-title">Open Archive</div><div class="ch-desc">All offline interactive HTML reports, metabolic models, clean CSV tables, reproduction scripts, and figures.</div></a>
+  </div>
+</section>
+
+<section class="sec" id="study-index">
+  <div class="sec-head"><h2>Study Index</h2></div>
+  <div class="tbl-wrap"><table class="data">
+    <thead><tr><th>Study / Dataset</th><th>Domain</th><th>Units</th><th>Original Source</th><th>Links</th></tr></thead>
+    <tbody><tr><td><strong><i>Spirallus</i> network (<code>spiro.fml</code>)</strong></td><td>Verification</td><td class='unit'>mol / mol A uptake</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/23110970/" target="_blank" rel="noopener">Weitzel, N&ouml;h &amp; Wiechert (13CFLUX2, 2013)</a></td><td><a href='benchmarks.html#spiro'>Chapter</a> &middot; <a href='dossiers/spiro_sbc_and_ppc.html'>Report</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/23110970/" target="_blank" rel="noopener">PubMed</a></td></tr>
+<tr><td><strong><i>E. coli</i> central carbon (14 tracers)</strong></td><td>Microbial</td><td class='unit'>mmol / (gDW &middot; h)</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/25596508/" target="_blank" rel="noopener">Crown, Long &amp; Antoniewicz (2015)</a></td><td><a href='benchmarks.html#ecoli-14t'>Chapter</a> &middot; <a href='dossiers/ecoli_14tracer_cohort.html'>Report</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/25596508/" target="_blank" rel="noopener">PubMed</a></td></tr>
+<tr><td><strong>Oncogenic K-Ras fibroblasts</strong></td><td>Cancer cell line</td><td class='unit'>nmol / (10<sup>6</sup> cells &middot; h)</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/21847114/" target="_blank" rel="noopener">Gaglio, Metallo &amp; Stephanopoulos (2011)</a></td><td><a href='cancer-models.html#kras'>Chapter</a> &middot; <a href='dossiers/kras_metallo_clinical_report.html'>Report</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/21847114/" target="_blank" rel="noopener">PubMed</a></td></tr>
+<tr><td><strong>Huh-7 liver cancer (HK2 knockdown)</strong></td><td>Cancer cell line</td><td class='unit'>nmol / (10<sup>6</sup> cells &middot; h)</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/29386513/" target="_blank" rel="noopener">DeWaal, Antoniewicz &amp; Hay (2018)</a></td><td><a href='cancer-models.html#huh7'>Chapter</a> &middot; <a href='dossiers/huh7_hk2_clinical_report.html'>Report</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/29386513/" target="_blank" rel="noopener">PubMed</a></td></tr>
+<tr><td><strong>YAP-5SA quiescence escape</strong></td><td>Cancer signaling</td><td class='unit'>nmol / (10<sup>6</sup> cells &middot; h)</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/39117624/" target="_blank" rel="noopener">Kang, Antoniewicz &amp; Hay (2024)</a></td><td><a href='cancer-models.html#yap'>Chapter</a> &middot; <a href='dossiers/yap_quiescence_clinical_report.html'>Report</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/39117624/" target="_blank" rel="noopener">PubMed</a></td></tr>
+<tr><td><strong>Breast cancer under high lactate</strong></td><td>Cancer cell lines</td><td class='unit'>nmol / (10<sup>6</sup> cells &middot; h)</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/31181081/" target="_blank" rel="noopener">Brodsky et al. (2019)</a></td><td><a href='cancer-models.html#brodsky'>Chapter</a> &middot; <a href='dossiers/breast_lactate_cohort.html'>Report</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/31181081/" target="_blank" rel="noopener">PubMed</a></td></tr>
+<tr><td><strong>MCF-7 breast cancer &times; paclitaxel</strong></td><td>Drug treatment</td><td class='unit'>mol / 100 mol Glc uptake</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/29922569/" target="_blank" rel="noopener">Araki, Okahashi &amp; Matsuda (2018)</a></td><td><a href='cancer-models.html#mcf7'>Chapter</a> &middot; <a href='dossiers/mcf7_paclitaxel_clinical_report.html'>Report</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/29922569/" target="_blank" rel="noopener">PubMed</a></td></tr>
+<tr><td><strong>Lipid homeostasis (SM42, GPL, INT)</strong></td><td>Lipidomics / slices</td><td class='unit'>mol/100 mol; pmol/(well&middot;h)</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/41722571/" target="_blank" rel="noopener">Wessendorf-Rodriguez et al. (2026)</a></td><td><a href='lipid-homeostasis.html#parity'>Chapter</a> &middot; <a href='dossiers/lipid_16cond_cohort.html'>Report</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/41722571/" target="_blank" rel="noopener">PubMed</a></td></tr>
+<tr><td><strong><i>linea_inst</i> stiff ODE cascade</strong></td><td>Dynamic benchmark</td><td class='unit'>mol/(L&middot;s); mol/L</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/41252427/" target="_blank" rel="noopener">Stratmann, Bey&szlig; &amp; N&ouml;h (2025)</a></td><td><a href='instationary.html#linea'>Chapter</a> &middot; <a href='dossiers/linea_inst_solver_benchmark.html'>Report</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/41252427/" target="_blank" rel="noopener">PubMed</a></td></tr>
+<tr><td><strong><i>E. coli</i> rapid-sampling chemostat</strong></td><td>Dynamic microbial</td><td class='unit'>&mu;mol/(gDW&middot;min); &mu;mol/gDW</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/31178829/" target="_blank" rel="noopener">Cerff, Azzouzi, Bey&szlig; &amp; N&ouml;h (FluxML, 2019)</a></td><td><a href='instationary.html#ecoli-syn'>Chapter</a> &middot; <a href='dossiers/ecoli_inst_unified_report.html'>Report</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/31178829/" target="_blank" rel="noopener">PubMed</a></td></tr>
+<tr><td><strong><i>Synechocystis</i> <sup>13</sup>CO<sub>2</sub> fixation</strong></td><td>Dynamic cyanobacteria</td><td class='unit'>mmol/(gDW&middot;s); mmol/gDW</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/21907300/" target="_blank" rel="noopener">Young et al. (2011)</a></td><td><a href='instationary.html#ecoli-syn'>Chapter</a> &middot; <a href='dossiers/synechocystis_dilution_comparison.html'>Report</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/21907300/" target="_blank" rel="noopener">PubMed</a></td></tr>
+<tr><td><strong>Mouse kidney zonation (8 tracers)</strong></td><td>Spatial MALDI-MSI</td><td class='unit'>mol / 12 mol TCA (CS)</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/35132243/" target="_blank" rel="noopener">Wang &amp; Rabinowitz (<i>IsoScope</i>, 2022)</a></td><td><a href='spatial.html#kidney'>Chapter</a> &middot; <a href='dossiers/spatial_kidney_atlas_interactive.html'>Report</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/35132243/" target="_blank" rel="noopener">PubMed</a></td></tr>
+<tr><td><strong>Mouse brain ketogenic diet (10 regions)</strong></td><td>Spatial MALDI-MSI</td><td class='unit'>% 3HB share (pp shift)</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/35132243/" target="_blank" rel="noopener">Wang &amp; Rabinowitz (<i>IsoScope</i>, 2022)</a></td><td><a href='spatial.html#brain'>Chapter</a> &middot; <a href='dossiers/spatial_brain_10region_atlas.html'>Report</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/35132243/" target="_blank" rel="noopener">PubMed</a></td></tr>
+<tr><td><strong>Human GBM patients (23 biopsies) + PDX</strong></td><td>Clinical oncology</td><td class='unit'>mol / 10 mol Glc uptake</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/40903569/" target="_blank" rel="noopener">Scott, Wahl &amp; Lyssiotis (<i>Nature</i>, 2025)</a></td><td><a href='human-infusion.html#gbm-patients'>Chapter</a> &middot; <a href='dossiers/gbm_cortex_vs_enhancing_clinical.html'>Report</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/40903569/" target="_blank" rel="noopener">PubMed</a></td></tr>
+<tr><td><strong>Human renal cancer (78 patients)</strong></td><td>Clinical oncology</td><td class='unit'>Cit M+2 / Pyr M+3 ratio</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/39143213/" target="_blank" rel="noopener">Bezwada &amp; DeBerardinis (<i>Nature</i>, 2024)</a></td><td><a href='human-infusion.html#rcc'>Chapter</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/39143213/" target="_blank" rel="noopener">PubMed</a></td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="sec" id="references">
+  <div class="sec-head"><h2>Key References</h2></div>
+  <ol class="prose">
+    <li><strong><sup>13</sup>C-Metabolic Flux Analysis Protocol (Zamboni Lab):</strong> Zamboni, N., Fendt, S.-M., R&uuml;hl, M., &amp; Sauer, U. (2009). <sup>13</sup>C-based metabolic flux analysis. <em>Nature Protocols</em>, 4(6), 878&ndash;892. (<a href="https://pubmed.ncbi.nlm.nih.gov/19478804/" target="_blank" rel="noopener">PubMed</a> &middot; <a href="https://doi.org/10.1038/nprot.2009.58" target="_blank" rel="noopener">doi:10.1038/nprot.2009.58</a>)</li>
+    <li><strong>Elementary Metabolite Units (EMU):</strong> Antoniewicz, M. R., Kelleher, J. K., &amp; Stephanopoulos, G. (2007). Elementary metabolite units (EMU): a novel framework for modeling isotopic distributions. <em>Metabolic Engineering</em>, 9(1), 68&ndash;86. (<a href="https://pubmed.ncbi.nlm.nih.gov/17088092/" target="_blank" rel="noopener">PubMed</a> &middot; <a href="https://doi.org/10.1016/j.ymben.2006.09.001" target="_blank" rel="noopener">doi:10.1016/j.ymben.2006.09.001</a>)</li>
+    <li><strong>Exchange Flux Parametrization:</strong> Wiechert, W., &amp; de Graaf, A. A. (1997). Bidirectional reaction steps in metabolic networks: I. Modeling and simulation of carbon isotope labeling experiments. <em>Biotechnology and Bioengineering</em>, 55(1), 101&ndash;117. (<a href="https://pubmed.ncbi.nlm.nih.gov/18636449/" target="_blank" rel="noopener">PubMed</a>)</li>
+    <li><strong><code>13CFLUX2</code> &amp; FluxML Specification:</strong> Weitzel, M., N&ouml;h, K., Dalman, T., Niedenf&uuml;hr, S., Stute, B., &amp; Wiechert, W. (2013). <code>13CFLUX2</code>&mdash;high-performance software suite for <sup>13</sup>C-metabolic flux analysis. <em>Bioinformatics</em>, 29(1), 143&ndash;145 (<a href="https://pubmed.ncbi.nlm.nih.gov/23110970/" target="_blank" rel="noopener">PubMed</a>); Bey&szlig;, M., Azzouzi, S., Weitzel, M., Wiechert, W., &amp; N&ouml;h, K. (2019). The Design of FluxML: A Universal Modeling Language for <sup>13</sup>C Metabolic Flux Analysis. <em>Frontiers in Microbiology</em>, 10, 1022 (<a href="https://pubmed.ncbi.nlm.nih.gov/31178829/" target="_blank" rel="noopener">PubMed</a>).</li>
+    <li><strong><code>INST-MFA</code> Formulations &amp; Benchmarks:</strong> N&ouml;h, K., Gronke, K., Luo, B., &amp; Wiechert, W. (2007). <em>Journal of Biotechnology</em>, 129(2), 249&ndash;267 (<a href="https://pubmed.ncbi.nlm.nih.gov/17207877/" target="_blank" rel="noopener">PubMed</a>); Young, J. D., Shastri, A. A., Stephanopoulos, G., &amp; Morgan, J. A. (2011). Mapping photoautotrophic metabolism with isotopically nonstationary <sup>13</sup>C flux analysis. <em>Metabolic Engineering</em>, 13(6), 656&ndash;665 (<a href="https://pubmed.ncbi.nlm.nih.gov/21907300/" target="_blank" rel="noopener">PubMed</a>); Stratmann, A., Bey&szlig;, M., Theorell, A., Wiechert, W., &amp; N&ouml;h, K. (2025). <code>13CFLUX</code>&mdash;third-generation high-performance engine for isotopically (non)stationary <sup>13</sup>C metabolic flux analysis. <em>Bioinformatics</em> (<a href="https://pubmed.ncbi.nlm.nih.gov/41252427/" target="_blank" rel="noopener">PubMed</a>).</li>
+    <li><strong>Benchmarked MFA Platforms:</strong> Young, J. D. (2014). <code>INCA</code>: a computational platform for isotopically non-stationary metabolic flux analysis. <em>Bioinformatics</em>, 30(9), 1333&ndash;1335 (<a href="https://pubmed.ncbi.nlm.nih.gov/24413674/" target="_blank" rel="noopener">PubMed</a>); Wu, C., et al. (2023). <code>FreeFlux</code>: A Python Package for Time-Efficient Isotopically Nonstationary Metabolic Flux Analysis. <em>ACS Synthetic Biology</em>, 12(9), 2762&ndash;2768 (<a href="https://pubmed.ncbi.nlm.nih.gov/37561998/" target="_blank" rel="noopener">PubMed</a>).</li>
+    <li><strong>Rounded Polytope Sampling &amp; Bayesian MFA:</strong> Theorell, A., Leweke, S., Wiechert, W., &amp; N&ouml;h, K. (2017). To be certain about the uncertainty: Bayesian statistics for <sup>13</sup>C metabolic flux analysis. <em>Biotechnology and Bioengineering</em>, 114(11), 2668&ndash;2684 (<a href="https://pubmed.ncbi.nlm.nih.gov/28695999/" target="_blank" rel="noopener">PubMed</a>); Haraldsd&oacute;ttir, H. S., Cousins, B., Thiele, I., Fleming, R. M. T., &amp; Vempala, S. (2017). CHRR: coordinate hit-and-run with rounding for uniform sampling of constraint-based models. <em>Bioinformatics</em>, 33(11), 1741&ndash;1743 (<a href="https://pubmed.ncbi.nlm.nih.gov/28158334/" target="_blank" rel="noopener">PubMed</a>).</li>
+    <li><strong>Natural Isotope Abundance Correction:</strong> Millard, P., Letisse, F., Sokol, S., &amp; Portais, J.-C. (2012). <em>Bioinformatics</em>, 28(9), 1294&ndash;1296 (<a href="https://pubmed.ncbi.nlm.nih.gov/22419781/" target="_blank" rel="noopener">PubMed</a>); Millard, P., Del&eacute;pine, B., Guionnet, M., Heuillet, M., Bellvert, F., &amp; L&eacute;tisse, F. (2019). IsoCor: isotope correction for high-resolution MS labeling experiments. <em>Bioinformatics</em>, 35(21), 4484&ndash;4487 (<a href="https://pubmed.ncbi.nlm.nih.gov/30903185/" target="_blank" rel="noopener">PubMed</a>); NIST Atomic Weights and Isotopic Compositions.</li>
+    <li><strong>Simulation-Based Inference &amp; Flow Matching:</strong> Papamakarios, G., Nalisnick, E., Rezende, D. J., Mohamed, S., &amp; Lakshminarayanan, B. (2021). Normalizing flows for probabilistic modeling and inference. <em>JMLR</em>, 22(57), 1&ndash;64; Dinh, L., Sohl-Dickstein, J., &amp; Bengio, S. (2017) <em>Real NVP</em>; Durkan, C., Bekasov, A., Murray, I., &amp; Papamakarios, G. (2019) <em>Neural Spline Flows</em>; Lipman, Y., Chen, R. T. Q., Ben-Hamu, H., Nickel, M., &amp; Le, M. (2023) <em>Flow Matching</em>; Wildberger, J., Dax, M., Buchholz, S., Green, S. R., Macke, J. H., &amp; Sch&ouml;lkopf, B. (2023) <em>FMPE</em>.</li>
+  </ol>
+</section>
+
+<footer class="foot">
+  <strong>FLUXXY</strong> &middot; Zamboni Lab, Institute of Molecular Systems Biology, ETH Zurich.
+</footer>
+</main>
+
+<div id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="Expanded figure"></div>
+<script>
+document.querySelectorAll('.fig img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb').classList.add('open');
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lb').classList.remove('open');
+});
+</script>
+
+
+</body>
+</html>

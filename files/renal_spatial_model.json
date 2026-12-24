@@ -1,0 +1,511 @@
+{
+  "id": "renal_spatial_mfa",
+  "description": "Custom network renal_spatial_mfa",
+  "reference": "",
+  "compartments": [
+    {
+      "id": "c"
+    }
+  ],
+  "metabolites": [
+    {
+      "id": "Glc_ext",
+      "sym": 0,
+      "bm": 0.0,
+      "formula": "C6H12O6",
+      "c": 6,
+      "compartment": "c"
+    },
+    {
+      "id": "Lac_ext",
+      "sym": 0,
+      "bm": 0.0,
+      "formula": "C3H6O3",
+      "c": 3,
+      "compartment": "c"
+    },
+    {
+      "id": "Ac_ext",
+      "sym": 0,
+      "bm": 0.0,
+      "formula": "C2H4O2",
+      "c": 2,
+      "compartment": "c"
+    },
+    {
+      "id": "BHB_ext",
+      "sym": 0,
+      "bm": 0.0,
+      "formula": "C4H8O3",
+      "c": 4,
+      "compartment": "c"
+    },
+    {
+      "id": "Ole_ext",
+      "sym": 0,
+      "bm": 0.0,
+      "formula": "C2H4O",
+      "c": 2,
+      "compartment": "c"
+    },
+    {
+      "id": "Gln_ext",
+      "sym": 0,
+      "bm": 0.0,
+      "formula": "C5H10N2O3",
+      "c": 5,
+      "compartment": "c"
+    },
+    {
+      "id": "Pyr_c",
+      "sym": 0,
+      "bm": 0.0,
+      "formula": "C3H4O3",
+      "c": 3,
+      "compartment": "c"
+    },
+    {
+      "id": "AcCoA_m",
+      "sym": 0,
+      "bm": 0.0,
+      "formula": "C2H3O",
+      "c": 2,
+      "compartment": "c"
+    },
+    {
+      "id": "OAC_m",
+      "sym": 0,
+      "bm": 0.0,
+      "formula": "C4H4O5",
+      "c": 4,
+      "compartment": "c"
+    },
+    {
+      "id": "Cit_m",
+      "sym": 0,
+      "bm": 0.0,
+      "formula": "C6H8O7",
+      "c": 6,
+      "compartment": "c"
+    },
+    {
+      "id": "AKG_m",
+      "sym": 0,
+      "bm": 0.0,
+      "formula": "C5H6O5",
+      "c": 5,
+      "compartment": "c"
+    },
+    {
+      "id": "Mal_m",
+      "sym": 1,
+      "bm": 0.0,
+      "formula": "C4H6O5",
+      "c": 4,
+      "compartment": "c"
+    },
+    {
+      "id": "CO2_m",
+      "sym": 0,
+      "bm": 0.0,
+      "formula": "CO2",
+      "c": 1,
+      "compartment": "c"
+    }
+  ],
+  "reactions": [
+    {
+      "id": "EX_glc",
+      "r": "Glc_ext/abcdef --> Pyr_c/cba + Pyr_c/def",
+      "lower_bound": 0.0,
+      "upper_bound": 12.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    },
+    {
+      "id": "EX_lac",
+      "r": "Lac_ext/abc --> Pyr_c/abc",
+      "lower_bound": 0.0,
+      "upper_bound": 18.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    },
+    {
+      "id": "EX_lac_out",
+      "r": "Pyr_c/abc --> \u2205",
+      "lower_bound": 0.0,
+      "upper_bound": 25.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    },
+    {
+      "id": "PDH",
+      "r": "Pyr_c/abc --> AcCoA_m/bc + CO2_m/a",
+      "lower_bound": 0.0,
+      "upper_bound": 18.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    },
+    {
+      "id": "PC",
+      "r": "Pyr_c/abc + CO2_m/d --> OAC_m/abcd",
+      "lower_bound": 0.0,
+      "upper_bound": 8.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    },
+    {
+      "id": "EX_ac",
+      "r": "Ac_ext/ab --> AcCoA_m/ab",
+      "lower_bound": 0.0,
+      "upper_bound": 10.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    },
+    {
+      "id": "EX_bhb",
+      "r": "BHB_ext/abcd --> AcCoA_m/ab + AcCoA_m/cd",
+      "lower_bound": 0.0,
+      "upper_bound": 12.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    },
+    {
+      "id": "EX_ole",
+      "r": "Ole_ext/ab --> AcCoA_m/ab",
+      "lower_bound": 0.0,
+      "upper_bound": 15.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    },
+    {
+      "id": "EX_gln",
+      "r": "Gln_ext/abcde --> AKG_m/abcde",
+      "lower_bound": 0.0,
+      "upper_bound": 10.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    },
+    {
+      "id": "CS",
+      "r": "OAC_m/abcd + AcCoA_m/ef --> Cit_m/dcbaef",
+      "lower_bound": 0.0,
+      "upper_bound": 30.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    },
+    {
+      "id": "IDH",
+      "r": "Cit_m/abcdef --> AKG_m/abcde + CO2_m/f",
+      "lower_bound": 0.0,
+      "upper_bound": 30.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    },
+    {
+      "id": "OGDH",
+      "r": "AKG_m/abcde --> Mal_m/bcde + CO2_m/a",
+      "lower_bound": 0.0,
+      "upper_bound": 35.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    },
+    {
+      "id": "MDH",
+      "r": "Mal_m/abcd --> OAC_m/abcd",
+      "lower_bound": 0.0,
+      "upper_bound": 35.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    },
+    {
+      "id": "PEPCK",
+      "r": "OAC_m/abcd --> Pyr_c/abc + CO2_m/d",
+      "lower_bound": 0.0,
+      "upper_bound": 18.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    },
+    {
+      "id": "EX_co2",
+      "r": "CO2_m/a --> \u2205",
+      "lower_bound": 0.0,
+      "upper_bound": 80.0,
+      "reversible": false,
+      "rho_min": 0.0,
+      "rho_max": 0.999,
+      "pseudo": false
+    }
+  ],
+  "constraints": [],
+  "tracers": [
+    {
+      "id": "Glc",
+      "isotope": "13C",
+      "isot": [
+        {
+          "id": "Ac_ext",
+          "catoms": "00",
+          "fraction": 1.0
+        },
+        {
+          "id": "BHB_ext",
+          "catoms": "0000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Glc_ext",
+          "catoms": "111111",
+          "fraction": 0.45
+        },
+        {
+          "id": "Gln_ext",
+          "catoms": "00000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Lac_ext",
+          "catoms": "000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Ole_ext",
+          "catoms": "00",
+          "fraction": 1.0
+        }
+      ]
+    },
+    {
+      "id": "Lac",
+      "isotope": "13C",
+      "isot": [
+        {
+          "id": "Ac_ext",
+          "catoms": "00",
+          "fraction": 1.0
+        },
+        {
+          "id": "BHB_ext",
+          "catoms": "0000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Glc_ext",
+          "catoms": "000000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Gln_ext",
+          "catoms": "00000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Lac_ext",
+          "catoms": "111",
+          "fraction": 0.45
+        },
+        {
+          "id": "Ole_ext",
+          "catoms": "00",
+          "fraction": 1.0
+        }
+      ]
+    },
+    {
+      "id": "Gln",
+      "isotope": "13C",
+      "isot": [
+        {
+          "id": "Ac_ext",
+          "catoms": "00",
+          "fraction": 1.0
+        },
+        {
+          "id": "BHB_ext",
+          "catoms": "0000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Glc_ext",
+          "catoms": "000000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Gln_ext",
+          "catoms": "11111",
+          "fraction": 0.45
+        },
+        {
+          "id": "Lac_ext",
+          "catoms": "000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Ole_ext",
+          "catoms": "00",
+          "fraction": 1.0
+        }
+      ]
+    },
+    {
+      "id": "Ac",
+      "isotope": "13C",
+      "isot": [
+        {
+          "id": "Ac_ext",
+          "catoms": "11",
+          "fraction": 0.45
+        },
+        {
+          "id": "BHB_ext",
+          "catoms": "0000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Glc_ext",
+          "catoms": "000000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Gln_ext",
+          "catoms": "00000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Lac_ext",
+          "catoms": "000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Ole_ext",
+          "catoms": "00",
+          "fraction": 1.0
+        }
+      ]
+    },
+    {
+      "id": "BHB",
+      "isotope": "13C",
+      "isot": [
+        {
+          "id": "Ac_ext",
+          "catoms": "00",
+          "fraction": 1.0
+        },
+        {
+          "id": "BHB_ext",
+          "catoms": "1111",
+          "fraction": 0.45
+        },
+        {
+          "id": "Glc_ext",
+          "catoms": "000000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Gln_ext",
+          "catoms": "00000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Lac_ext",
+          "catoms": "000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Ole_ext",
+          "catoms": "00",
+          "fraction": 1.0
+        }
+      ]
+    },
+    {
+      "id": "Ole",
+      "isotope": "13C",
+      "isot": [
+        {
+          "id": "Ac_ext",
+          "catoms": "00",
+          "fraction": 1.0
+        },
+        {
+          "id": "BHB_ext",
+          "catoms": "0000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Glc_ext",
+          "catoms": "000000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Gln_ext",
+          "catoms": "00000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Lac_ext",
+          "catoms": "000",
+          "fraction": 1.0
+        },
+        {
+          "id": "Ole_ext",
+          "catoms": "11",
+          "fraction": 0.45
+        }
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "id": "renal_spatial_mfa_meas",
+      "analytes": [
+        {
+          "id": "Mal_m",
+          "measurement_id": "Mal_mdv",
+          "catoms": "[1,2,3,4]",
+          "formula": "C4H6O5",
+          "adduct_name": "M-H"
+        }
+      ]
+    }
+  ],
+  "boundary_measurements": {
+    "CS": [
+      12.0,
+      1.2
+    ]
+  },
+  "pool_measurements": [],
+  "instationary": false,
+  "growth_rate": 0.0,
+  "allow_dilution_pools": false
+}

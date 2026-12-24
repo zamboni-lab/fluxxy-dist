@@ -1,0 +1,11 @@
+region,tissue_class,ND_glc_frac,ND_3hb_frac,KD_glc_frac,KD_3hb_frac,ND_ketone_share_pct,KD_ketone_share_pct,delta_ketone_share_pp,glc_drop_pct,bhb_fold_increase
+ic,White matter,0.7626,0.0848,0.557,0.2722,10.01,32.82,22.81,-27.0,3.21
+hippocampus,Gray matter,0.8386,0.0911,0.5874,0.2718,9.79,31.64,21.84,-30.0,2.99
+septum,Gray matter,0.8091,0.0797,0.5651,0.2414,8.97,29.94,20.97,-30.2,3.03
+cc,White matter,0.8315,0.0798,0.6189,0.2479,8.76,28.6,19.84,-25.6,3.11
+cerebellum,Gray matter,0.8497,0.0753,0.6669,0.2496,8.14,27.23,19.09,-21.5,3.31
+striatum,Gray matter,0.8909,0.0737,0.6462,0.235,7.64,26.67,19.03,-27.5,3.19
+thalamus,Gray matter,0.879,0.0762,0.6569,0.2428,7.98,26.99,19.01,-25.3,3.19
+cortex,Gray matter,0.8541,0.0803,0.6922,0.2479,8.59,26.37,17.78,-19.0,3.09
+svz,Progenitor,0.8391,0.0789,0.6645,0.2262,8.6,25.4,16.8,-20.8,2.87
+midbrain,Gray matter,0.8716,0.0675,0.7197,0.2,7.18,21.75,14.56,-17.4,2.96

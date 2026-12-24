@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Precision-Cut Lung Slices: KL vs. KP Sphingolipid Salvage</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --tint: #f7f6f2;
+  --border: #e4e2dc;
+  --border-subtle: #efede8;
+  --ink: #141413;
+  --muted: #57534e;
+  --subtle: #8c877e;
+  --cobalt: #1b435d;
+  --teal: #2e6f68;
+  --teal-soft: #f7f6f2;
+  --vermilion: #b9382c;
+  --vermilion-soft: #f7f6f2;
+  --amber: #9a6b2f;
+  --amber-soft: #f7f6f2;
+  --blue-soft: #f7f6f2;
+  --radius: 2px;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.fx-wrap { max-width: 1080px; margin: 0 auto; padding: 32px 28px 72px; }
+.fx-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap;
+  border-top: 2px solid var(--ink);
+  padding-top: 18px;
+  margin-bottom: 24px;
+}
+.fx-brand {
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 500; color: var(--muted); margin-bottom: 8px;
+}
+.fx-title {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 400; letter-spacing: -0.015em;
+  line-height: 1.2; margin: 0; color: var(--ink);
+}
+.fx-subtitle { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.fx-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fx-btn {
+  appearance: none; border: 1px solid var(--border); background: transparent;
+  color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 500;
+  letter-spacing: 0.02em; padding: 5px 11px; border-radius: 2px; cursor: pointer;
+  text-decoration: none; transition: border-color 0.12s, background 0.12s;
+}
+.fx-btn:hover { background: var(--tint); border-color: var(--ink); }
+.fx-btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.fx-btn-primary:hover { background: var(--cobalt); border-color: var(--cobalt); }
+.fx-btn-sm { padding: 3px 8px; font-size: 11px; }
+.fx-tabs {
+  display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px; padding: 0;
+}
+.fx-tab {
+  appearance: none; border: none; border-bottom: 2px solid transparent;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12.5px; font-weight: 500;
+  letter-spacing: 0.03em; padding: 8px 0 10px; margin-bottom: -1px;
+  cursor: pointer; transition: color 0.12s, border-color 0.12s;
+}
+.fx-tab:hover { color: var(--ink); }
+.fx-tab.active {
+  color: var(--ink); font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+.fx-subtabs {
+  display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-subtle); padding: 0;
+}
+.fx-subtab {
+  appearance: none; border: none; border-bottom: 1.5px solid transparent;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.02em; padding: 6px 0 8px; margin-bottom: -1px; cursor: pointer;
+}
+.fx-subtab:hover { color: var(--ink); }
+.fx-subtab.active { color: var(--cobalt); border-bottom-color: var(--cobalt); font-weight: 600; }
+.fx-panel-view { display: none; }
+.fx-panel-view.active { display: block; }
+.fx-grid { display: grid; gap: 36px; }
+.fx-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fx-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.fx-grid-auto { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .fx-grid-2, .fx-grid-4 { grid-template-columns: 1fr; gap: 24px; } }
+.fx-card {
+  background: transparent; border: none; border-top: 1px solid var(--border);
+  border-radius: 0; padding: 20px 0 8px;
+}
+.fx-card-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+}
+.fx-card-title {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink); margin: 0;
+}
+.fx-sec-num {
+  font-family: var(--font-mono); font-size: 11px; color: var(--subtle);
+  margin-right: 8px; font-weight: 400; letter-spacing: 0.04em;
+}
+.fx-card-desc { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+.fx-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.fx-strip-cell { padding: 16px 20px 16px 0; }
+.fx-strip-cell + .fx-strip-cell {
+  border-left: 1px solid var(--border-subtle); padding-left: 20px;
+}
+@media (max-width: 780px) {
+  .fx-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fx-strip-cell:nth-child(3) { border-left: none; padding-left: 0; }
+  .fx-strip-cell:nth-child(n+3) { border-top: 1px solid var(--border-subtle); }
+}
+.fx-kpi-label {
+  font-family: var(--font-mono);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--subtle); font-weight: 500; margin-bottom: 5px;
+}
+.fx-kpi-val {
+  font-family: var(--font-serif);
+  font-size: 23px; font-weight: 400; letter-spacing: -0.015em;
+  color: var(--ink); line-height: 1.2;
+}
+.fx-kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.fx-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0; border-radius: 0;
+  background: transparent; color: var(--muted); white-space: nowrap;
+}
+.fx-badge::before {
+  content: ""; display: inline-block; width: 5px; height: 5px;
+  background: currentColor; flex-shrink: 0;
+}
+.fx-badge-good { color: var(--teal); }
+.fx-badge-high { color: var(--vermilion); }
+.fx-badge-low { color: var(--cobalt); }
+.fx-badge-warn { color: var(--amber); }
+.fx-badge-muted { color: var(--subtle); }
+.fx-badge-muted::before { display: none; }
+.fx-mono { font-family: var(--font-mono); font-size: 11.5px; }
+.fx-bullets { display: grid; gap: 12px; }
+.fx-bullet {
+  border-left: 2px solid var(--border);
+  padding: 2px 0 2px 14px;
+  background: transparent; border-radius: 0;
+}
+.fx-bullet-headline {
+  font-family: var(--font-serif);
+  font-weight: 400; font-size: 15.5px; color: var(--ink); line-height: 1.35;
+}
+.fx-bullet-detail { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.fx-fold {
+  border-top: 1px solid var(--border);
+  margin-top: 28px; padding-top: 14px;
+}
+.fx-fold > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); padding: 4px 0;
+  user-select: none;
+}
+.fx-fold > summary::-webkit-details-marker { display: none; }
+.fx-fold > summary:hover { color: var(--ink); }
+.fx-fold > summary::after {
+  content: "+"; font-family: var(--font-mono); font-size: 15px;
+  font-weight: 400; color: var(--subtle);
+}
+.fx-fold[open] > summary::after { content: "−"; color: var(--ink); }
+.fx-fold[open] > summary { color: var(--ink); margin-bottom: 14px; }
+.fx-toolbar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.fx-pill-group {
+  display: inline-flex; border: 1px solid var(--border); border-radius: 2px;
+  overflow: hidden; background: transparent;
+}
+.fx-pill {
+  appearance: none; border: none; border-right: 1px solid var(--border);
+  background: transparent; color: var(--muted); font-family: inherit;
+  font-size: 11.5px; font-weight: 500; padding: 5px 11px; cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.fx-pill:last-child { border-right: none; }
+.fx-pill:hover { color: var(--ink); background: var(--tint); }
+.fx-pill.active { background: var(--ink); color: #fff; }
+.fx-input {
+  border: 1px solid var(--border); border-radius: 2px; padding: 5px 9px;
+  font-family: inherit; font-size: 12px; color: var(--ink); background: var(--surface);
+}
+.fx-input:focus { outline: none; border-color: var(--ink); }
+.fx-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
+.fx-bullet-row { padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }
+.fx-bullet-row:last-child { border-bottom: none; }
+.fx-budget-bar {
+  display: flex; height: 8px; border-radius: 1px; overflow: hidden;
+  background: var(--border-subtle); margin: 8px 0 8px;
+}
+.fx-budget-seg { height: 100%; transition: opacity 0.12s; cursor: pointer; }
+.fx-budget-seg:hover { opacity: 0.78; }
+.fx-budget-leg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+.fx-budget-swatch {
+  display: inline-block; width: 7px; height: 7px; border-radius: 0; margin-right: 5px; vertical-align: middle;
+}
+.fx-table-wrap { overflow-x: auto; max-height: 440px; overflow-y: auto; }
+table.fx-table {
+  width: 100%; border-collapse: collapse; font-size: 12.5px;
+}
+table.fx-table th {
+  position: sticky; top: 0; background: var(--bg); text-align: left;
+  padding: 8px 10px 8px 0; border-bottom: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); font-weight: 600; cursor: pointer; user-select: none;
+}
+table.fx-table td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--border-subtle); }
+table.fx-table tr:hover td { background: var(--tint); }
+.fx-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; }
+@media (max-width: 920px) { .fx-map-layout { grid-template-columns: 1fr; } }
+.fx-drawer {
+  background: transparent; border-left: 1px solid var(--border);
+  border-radius: 0; padding: 0 0 0 20px; font-size: 12.5px;
+}
+@media (max-width: 920px) {
+  .fx-drawer { border-left: none; border-top: 1px solid var(--border); padding: 14px 0 0; }
+}
+.fx-tooltip {
+  position: fixed; z-index: 9999; pointer-events: none; display: none;
+  background: var(--ink); color: #fff; padding: 7px 10px;
+  border-radius: 2px; font-size: 11.5px; line-height: 1.45; max-width: 280px;
+}
+.fx-slider-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; flex-wrap: wrap; }
+.fx-slider-row input[type=range] { flex: 1; min-width: 180px; accent-color: var(--ink); }
+.fx-dil-bar {
+  display: flex; height: 6px; border-radius: 1px; overflow: hidden;
+  background: var(--border-subtle); margin-top: 6px;
+}
+.fx-foot {
+  margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em;
+  color: var(--subtle); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.fx-svg-box svg { width: 100%; height: auto; display: block; }
+@media print {
+  body { background: #fff; }
+  .fx-tabs, .fx-subtabs, .fx-actions, .fx-toolbar, .no-print { display: none !important; }
+  .fx-card { break-inside: avoid; }
+  .fx-wrap { padding: 0; max-width: none; }
+  .fx-panel-view.print-include { display: block !important; }
+}
+</style>
+</head>
+<body>
+<!-- FLUXXY_UNIFIED_PORT_NAV_START -->
+<style>.fxp-bar{position:sticky;top:0;z-index:9999;background:rgba(255,255,255,0.98);border-bottom:1px solid #dcdad4;font-family:'Helvetica Neue',Arial,sans-serif;}.fxp-in{max-width:1180px;margin:0 auto;padding:0 24px;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}.fxp-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}.fxp-mark{font-family:'SF Mono',Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:0.15em;color:#161615;text-decoration:none;}.fxp-sep{color:#b5b2aa;font-size:12px;}.fxp-back{font-size:12.5px;color:#1b435d;text-decoration:none;font-weight:500;}.fxp-back:hover{text-decoration:underline;}.fxp-unit{font-family:'SF Mono',Consolas,monospace;font-size:11px;color:#615e57;white-space:nowrap;}.fxp-nav{display:flex;gap:14px;flex-wrap:wrap;}.fxp-a{font-size:12.5px;color:#615e57;text-decoration:none;padding:12px 0;border-bottom:2px solid transparent;white-space:nowrap;}.fxp-a:hover{color:#161615;}.fxp-act{color:#161615;font-weight:600;border-bottom-color:#161615;}@media print{.fxp-bar{display:none!important;}}</style><nav class="fxp-bar" aria-label="FLUXXY"><div class="fxp-in"><div class="fxp-left"><a class="fxp-mark" href="../index.html">FLUXXY</a><span class="fxp-sep">&middot;</span><a class="fxp-back" href="../lipid-homeostasis.html">&larr; Lipids</a><span class="fxp-sep">&middot;</span><span class="fxp-unit">Units: mol / 100 mol SM 42:1</span></div><div class="fxp-nav"><a href="../index.html" class="fxp-a">Overview</a><a href="../benchmarks.html" class="fxp-a">Benchmarks</a><a href="../cancer-models.html" class="fxp-a">Cancer</a><a href="../lipid-homeostasis.html" class="fxp-a fxp-act">Lipids</a><a href="../instationary.html" class="fxp-a">Instationary</a><a href="../spatial.html" class="fxp-a">Spatial</a><a href="../human-infusion.html" class="fxp-a">Human</a><a href="../downloads.html" class="fxp-a">Archive</a></div></div></nav>
+<!-- FLUXXY_UNIFIED_PORT_NAV_END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="fx-wrap">
+  <header class="fx-header">
+    <div>
+      <div class="fx-brand">FLUXXY &middot; METABOLIC DOSSIER</div>
+      <h1 class="fx-title">Precision-Cut Lung Slices: KL vs. KP Sphingolipid Salvage</h1>
+      <p class="fx-subtitle">Posterior comparison across 37 parameters</p>
+    </div>
+    <div class="fx-actions no-print">
+      
+      <button class="fx-btn" onclick="window.print()">Print / PDF</button>
+    </div>
+  </header>
+  
+    <div class="fx-card">
+      <div class="fx-card-head">
+        <div>
+          <h3 class="fx-card-title">KP PCLS (p53-loss) vs. KL PCLS (LKB1-loss) &mdash; 30 / 37 shifted (&ge;95% credible)</h3>
+          <p class="fx-card-desc">Hollow circle = KL PCLS (LKB1-loss) &middot; Filled circle = KP PCLS (p53-loss) (Sage = increased, Vermilion = decreased, Stone = inconclusive)</p>
+        </div>
+        <div class="fx-actions">
+          <div class="fx-pill-group">
+            <button class="fx-pill diff-mode active" data-mode="dumbbell">Pathway Dumbbell</button>
+            <button class="fx-pill diff-mode " data-mode="forest">Forest</button>
+            <button class="fx-pill diff-mode" data-mode="volcano">Effect vs. Certainty</button>
+          </div>
+          <label class="fx-toggle"><input type="checkbox" id="diff-sig-only"> Significant only</label>
+          <select id="diff-kind" class="fx-input">
+            <option value="all">Fluxes &amp; Pools</option>
+            <option value="flux">Fluxes only</option>
+            <option value="pool">Pools only</option>
+          </select>
+          <button class="fx-btn fx-btn-sm" onclick="fxDownloadSvg('diff-svg','condition_diff.svg')">&darr; SVG</button>
+        </div>
+      </div>
+      <div id="diff-chart" class="fx-svg-box"></div>
+    </div>
+    
+  <footer class="fx-foot">
+    <span>Offline monograph &middot; zero external dependencies</span>
+    <span>Zamboni Lab &middot; ETH Zurich</span>
+  </footer>
+</div>
+<div id="fx-tooltip" class="fx-tooltip"></div>
+<script id="fx-data" type="application/json">[{"id":"R1","label":"R1","pathway":"Other","kind":"flux","median_a":59.49764316294463,"median_b":44.40924611138935,"ci_low_a":57.072587900110754,"ci_high_a":61.67925549602559,"ci_low_b":42.80574087019556,"ci_high_b":46.348892249883285,"reversed":false,"delta_median":-15.130997611740248,"ci_low":-18.182431790407886,"ci_high":-11.856390522076971,"log2_fc":-0.42179579757569907,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R2","label":"R2","pathway":"Other","kind":"flux","median_a":14.561953821217688,"median_b":16.063513094681245,"ci_low_a":13.57704229564942,"ci_high_a":15.327498363895817,"ci_low_b":14.715201124741316,"ci_high_b":17.38709848188724,"reversed":false,"delta_median":1.502876269970752,"ci_low":0.017286174618779893,"ci_high":3.217202825339689,"log2_fc":0.14543707077065182,"p_gt":0.9766666666666667,"p_dir":0.9766666666666667,"sig":true},{"id":"R3","label":"R3","pathway":"Other","kind":"flux","median_a":74.2993042520576,"median_b":60.456783637557834,"ci_low_a":71.74404706901822,"ci_high_a":76.90438485335932,"ci_low_b":58.6661456513316,"ci_high_b":62.24060550281586,"reversed":false,"delta_median":-13.943182047838615,"ci_low":-16.77060935465589,"ci_high":-10.698734912494096,"log2_fc":-0.297995869702412,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R4","label":"R4","pathway":"Other","kind":"flux","median_a":26.674352696234344,"median_b":27.22434469885149,"ci_low_a":25.87916194632748,"ci_high_a":27.451283851226428,"ci_low_b":26.416157693505898,"ci_high_b":28.034521503004818,"reversed":false,"delta_median":0.5687930820044897,"ci_low":-0.6710602420417917,"ci_high":1.6745917763901685,"log2_fc":0.029710311652432857,"p_gt":0.8133333333333334,"p_dir":0.8133333333333334,"sig":false},{"id":"R5","label":"R5","pathway":"Other","kind":"flux","median_a":26.72035011473796,"median_b":27.277522718047948,"ci_low_a":25.85152262493308,"ci_high_a":27.39739970121851,"ci_low_b":26.394051138642148,"ci_high_b":28.149084616983526,"reversed":false,"delta_median":0.5464015426105675,"ci_low":-0.5032657388059689,"ci_high":1.8135705685899446,"log2_fc":0.031153212951392378,"p_gt":0.81,"p_dir":0.81,"sig":false},{"id":"R6","label":"R6","pathway":"Other","kind":"flux","median_a":14.040709573176645,"median_b":29.796142172156156,"ci_low_a":13.598680073496379,"ci_high_a":14.489898230399492,"ci_low_b":28.93174843769161,"ci_high_b":30.84237199893305,"reversed":false,"delta_median":15.793989779318151,"ci_low":14.662930251791861,"ci_high":16.907326995694046,"log2_fc":1.0856370471772316,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R7","label":"R7","pathway":"Other","kind":"flux","median_a":40.77441241628031,"median_b":57.09505991286872,"ci_low_a":39.81614985196684,"ci_high_a":41.86986733077185,"ci_low_b":55.815136951710336,"ci_high_b":58.24980443251779,"reversed":false,"delta_median":16.304334091582493,"ci_low":14.452527723021387,"ci_high":17.767121393141146,"log2_fc":0.4838853976859085,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R8","label":"R8","pathway":"Other","kind":"flux","median_a":5.935714378761526,"median_b":4.157795520766252,"ci_low_a":5.6644491159151675,"ci_high_a":6.2236836464044325,"ci_low_b":3.962310000813037,"ci_high_b":4.3772769773535805,"reversed":false,"delta_median":-1.7865569395276455,"ci_low":-2.1307459152557686,"ci_high":-1.3712748946094522,"log2_fc":-0.5125390338521097,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R9","label":"R9","pathway":"Other","kind":"flux","median_a":5.92386911856751,"median_b":4.153037273193934,"ci_low_a":5.606502392837104,"ci_high_a":6.239386328240546,"ci_low_b":3.969657333864864,"ci_high_b":4.366949579986777,"reversed":false,"delta_median":-1.7682685252153667,"ci_low":-2.1328354778340053,"ci_high":-1.4251402494441583,"log2_fc":-0.5097684899787785,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R10","label":"R10","pathway":"Other","kind":"flux","median_a":17.688155468435355,"median_b":22.796436871908114,"ci_low_a":17.25067414737218,"ci_high_a":18.094295455029616,"ci_low_b":22.35244242851875,"ci_high_b":23.27752178942004,"reversed":false,"delta_median":5.101346202894041,"ci_low":4.44219803995715,"ci_high":5.732433252935866,"log2_fc":0.36562166576110183,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R11","label":"R11","pathway":"Other","kind":"flux","median_a":10.17828584099222,"median_b":14.271208968048215,"ci_low_a":9.931812551370875,"ci_high_a":10.425129421354953,"ci_low_b":13.824663831916647,"ci_high_b":14.60314856915665,"reversed":false,"delta_median":4.083755471375608,"ci_low":3.6256880668882765,"ci_high":4.526751457411729,"log2_fc":0.48664398968321376,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R12","label":"R12","pathway":"Other","kind":"flux","median_a":10.169146742817933,"median_b":14.247760457458252,"ci_low_a":9.945616936797386,"ci_high_a":10.40580490689971,"ci_low_b":13.92234067922662,"ci_high_b":14.585872545392858,"reversed":false,"delta_median":4.066481292740962,"ci_low":3.7096976039416623,"ci_high":4.488859582923979,"log2_fc":0.486599445815926,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R13","label":"R13","pathway":"Other","kind":"flux","median_a":3.4837378457218984,"median_b":8.781925180889916,"ci_low_a":2.8789401426772456,"ci_high_a":4.173282804746165,"ci_low_b":4.061116446023106,"ci_high_b":13.573619608746373,"reversed":false,"delta_median":5.21798398286776,"ci_low":0.42992537091764155,"ci_high":10.186329562802575,"log2_fc":1.2979547708541608,"p_gt":0.9866666666666667,"p_dir":0.9866666666666667,"sig":true},{"id":"R14","label":"R14","pathway":"Other","kind":"flux","median_a":4.394530930559789,"median_b":15.581001328218143,"ci_low_a":3.763567790124726,"ci_high_a":5.048005662484486,"ci_low_b":11.209439316479127,"ci_high_b":19.59284132967714,"reversed":false,"delta_median":11.170718772245444,"ci_low":6.9222808364099855,"ci_high":15.431873025967844,"log2_fc":1.819948624422145,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R15","label":"R15","pathway":"Other","kind":"flux","median_a":18.200826742139874,"median_b":26.807565534574472,"ci_low_a":17.831291510555896,"ci_high_a":18.575644054533104,"ci_low_b":26.25755171572742,"ci_high_b":27.407931613190975,"reversed":false,"delta_median":8.615061612165732,"ci_low":7.956116147021192,"ci_high":9.284344905537301,"log2_fc":0.5591422794335886,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R16","label":"R16","pathway":"Other","kind":"flux","median_a":4.252413356046553,"median_b":6.457594360874603,"ci_low_a":3.6065802583977753,"ci_high_a":4.885254469288796,"ci_low_b":5.809602173926713,"ci_high_b":7.257106612559591,"reversed":false,"delta_median":2.207907161874421,"ci_low":1.3434262342875203,"ci_high":3.2560429487680733,"log2_fc":0.6069993392939157,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R17","label":"R17","pathway":"Other","kind":"flux","median_a":46.559685948881324,"median_b":40.705108378706896,"ci_low_a":45.9555364673424,"ci_high_a":47.10415064564141,"ci_low_b":39.95503813925193,"ci_high_b":41.35787833179001,"reversed":false,"delta_median":-5.855854623331826,"ci_low":-6.810393006457437,"ci_high":-4.932441758779934,"log2_fc":-0.19352401967724525,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R18","label":"R18","pathway":"Other","kind":"flux","median_a":30.958927974946022,"median_b":26.013882898540125,"ci_low_a":30.44835486339121,"ci_high_a":31.472167319817167,"ci_low_b":25.378827418302595,"ci_high_b":26.673369761658353,"reversed":false,"delta_median":-4.969468960492888,"ci_low":-5.693006507323614,"ci_high":-4.154156582505684,"log2_fc":-0.2522586379576019,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R19","label":"R19","pathway":"Other","kind":"flux","median_a":100.00000000000067,"median_b":100.00000000000067,"ci_low_a":100.00000000000064,"ci_high_a":100.0000000000007,"ci_low_b":100.00000000000064,"ci_high_b":100.0000000000007,"reversed":false,"delta_median":0.0,"ci_low":-4.263256414560601e-14,"ci_high":4.263256414560601e-14,"log2_fc":-1.44154192671672e-14,"p_gt":0.33666666666666667,"p_dir":0.6633333333333333,"sig":false},{"id":"R20","label":"R20","pathway":"Other","kind":"flux","median_a":86.53987862386208,"median_b":87.30191857806028,"ci_low_a":86.05429323516769,"ci_high_a":87.0300734042743,"ci_low_b":86.83804765921771,"ci_high_b":87.76488304581088,"reversed":false,"delta_median":0.734585111110647,"ci_low":0.05959335812964944,"ci_high":1.424016548036427,"log2_fc":0.01243623531689626,"p_gt":0.99,"p_dir":0.99,"sig":true},{"id":"R21","label":"R21","pathway":"Other","kind":"flux","median_a":13.442207472173202,"median_b":12.668916600934963,"ci_low_a":12.944219110904397,"ci_high_a":13.848783126664042,"ci_low_b":12.193352397133328,"ci_high_b":13.145237141454796,"reversed":false,"delta_median":-0.7570813570615291,"ci_low":-1.3853846761786124,"ci_high":-0.0754295394636369,"log2_fc":-0.08187851529661791,"p_gt":0.016666666666666666,"p_dir":0.9833333333333333,"sig":true},{"id":"R22","label":"R22","pathway":"Other","kind":"flux","median_a":13.463569917694379,"median_b":12.725546664671487,"ci_low_a":13.02375562869031,"ci_high_a":13.962430061342824,"ci_low_b":12.273699351693644,"ci_high_b":13.164422331432451,"reversed":false,"delta_median":-0.7481493045183685,"ci_low":-1.3424699980474322,"ci_high":-0.10626858015088211,"log2_fc":-0.08314709374942036,"p_gt":0.006666666666666667,"p_dir":0.9933333333333333,"sig":true},{"id":"R23","label":"R23","pathway":"Other","kind":"flux","median_a":0.18439189452788413,"median_b":0.8258352089757504,"ci_low_a":-0.1350433805183243,"ci_high_a":0.46187093628424075,"ci_low_b":-1.1145040065778935,"ci_high_b":2.916405358555243,"reversed":false,"delta_median":0.6404450708030953,"ci_low":-1.327077981479914,"ci_high":2.723084102619972,"log2_fc":2.195826318603677,"p_gt":0.7266666666666667,"p_dir":0.7266666666666667,"sig":false},{"id":"R24","label":"R24","pathway":"Other","kind":"flux","median_a":13.614578774409972,"median_b":13.513759446446176,"ci_low_a":13.030595726375937,"ci_high_a":14.282053305895523,"ci_low_b":10.872155588169113,"ci_high_b":15.532293786485342,"reversed":false,"delta_median":-0.12519051015029614,"ci_low":-2.7778966627155723,"ci_high":1.9533282820601217,"log2_fc":-0.01696732193511981,"p_gt":0.45666666666666667,"p_dir":0.5433333333333333,"sig":false},{"id":"R25","label":"R25","pathway":"Other","kind":"flux","median_a":13.632683008767753,"median_b":13.390795235212808,"ci_low_a":13.050755137647938,"ci_high_a":14.236399318255016,"ci_low_b":11.140385332400195,"ci_high_b":15.568614516080943,"reversed":false,"delta_median":-0.26793626114882585,"ci_low":-2.6386009911096724,"ci_high":1.943229009487583,"log2_fc":-0.023594188667160294,"p_gt":0.43333333333333335,"p_dir":0.5666666666666667,"sig":false},{"id":"R26","label":"R26","pathway":"Other","kind":"flux","median_a":1.1315385421672017,"median_b":5.564760294589071,"ci_low_a":0.6543665189403545,"ci_high_a":1.536878196985074,"ci_low_b":3.592000080203081,"ci_high_b":7.507221939778399,"reversed":false,"delta_median":4.4490399943746475,"ci_low":2.6147798406277003,"ci_high":6.587044010781434,"log2_fc":2.293091959146414,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R27","label":"R27","pathway":"Other","kind":"flux","median_a":14.78451070830097,"median_b":18.934422599911098,"ci_low_a":14.277383706864596,"ci_high_a":15.221814994444603,"ci_low_b":18.283734343990485,"ci_high_b":19.54076393223018,"reversed":false,"delta_median":4.163564874658996,"ci_low":3.3984865208978516,"ci_high":4.824108546208289,"log2_fc":0.3571049235293267,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R28","label":"R28","pathway":"Other","kind":"flux","median_a":4.447292573176471,"median_b":24.980646739815363,"ci_low_a":3.880063254695304,"ci_high_a":4.999365390778633,"ci_low_b":19.688643045414864,"ci_high_b":30.46723784529004,"reversed":false,"delta_median":20.4408530765576,"ci_low":15.35217549766303,"ci_high":26.05041026919989,"log2_fc":2.4847266810168933,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R29","label":"R29","pathway":"Other","kind":"flux","median_a":19.21369216032003,"median_b":43.93307128773631,"ci_low_a":18.609147050212687,"ci_high_a":19.730009072158236,"ci_low_b":38.40841378320536,"ci_high_b":50.28025866087835,"reversed":false,"delta_median":24.626391814288667,"ci_low":19.297471185536637,"ci_high":31.036306200377695,"log2_fc":1.1932298104479764,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R30","label":"R30","pathway":"Other","kind":"flux","median_a":37.77754544064944,"median_b":44.935269291826295,"ci_low_a":36.90520484851245,"ci_high_a":38.673133731846676,"ci_low_b":41.806419351129676,"ci_high_b":48.50181066041439,"reversed":false,"delta_median":7.115762128615838,"ci_low":4.030756103040528,"ci_high":10.573588918999603,"log2_fc":0.24833217685033407,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R31","label":"R31","pathway":"Other","kind":"flux","median_a":4.418124651095306,"median_b":15.626820171574273,"ci_low_a":3.946555166569089,"ci_high_a":4.966883366143877,"ci_low_b":11.525603004379139,"ci_high_b":19.871328867956812,"reversed":false,"delta_median":11.300781515605234,"ci_low":7.11784093381922,"ci_high":15.417039115678612,"log2_fc":1.8221212820971622,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R32","label":"R32","pathway":"Other","kind":"flux","median_a":0.06341905334775508,"median_b":9.47665245980859,"ci_low_a":-0.04665471726662499,"ci_high_a":0.17283352990450682,"ci_low_b":6.77486651806109,"ci_high_b":11.947015068718075,"reversed":false,"delta_median":9.4016480422533,"ci_low":6.732988777154818,"ci_high":11.85421609372712,"log2_fc":7.196435478193689,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R33","label":"R33","pathway":"Other","kind":"flux","median_a":57.04074294724261,"median_b":88.65401033778815,"ci_low_a":55.775931925662064,"ci_high_a":58.31893110435638,"ci_low_b":85.6993605872613,"ci_high_b":92.40195298845808,"reversed":false,"delta_median":31.64678710682436,"ci_low":28.37917527805199,"ci_high":35.53079596361685,"log2_fc":0.6375339353933948,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R34","label":"R34","pathway":"Other","kind":"flux","median_a":57.10488260650771,"median_b":88.74229544109176,"ci_low_a":55.711300517181634,"ci_high_a":58.36202576080449,"ci_low_b":85.0501974733588,"ci_high_b":92.44347317481288,"reversed":false,"delta_median":31.593845805610915,"ci_low":27.719903060534246,"ci_high":35.39479306816138,"log2_fc":0.6363328027826443,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R35","label":"R35","pathway":"Other","kind":"flux","median_a":47.36701995177344,"median_b":26.907608617784113,"ci_low_a":46.02337573639853,"ci_high_a":48.46591636484078,"ci_low_b":24.507712005503983,"ci_high_b":29.260222649185845,"reversed":false,"delta_median":-20.365872764560827,"ci_low":-23.009071764584746,"ci_high":-18.031818286305835,"log2_fc":-0.8134981517060451,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R36","label":"R36","pathway":"Other","kind":"flux","median_a":4.39837260889251,"median_b":15.720755848927663,"ci_low_a":3.8361519680425493,"ci_high_a":5.037371628855409,"ci_low_b":11.649855342967959,"ci_high_b":20.233970937158368,"reversed":false,"delta_median":11.367627224437168,"ci_low":7.325164057831135,"ci_high":15.994119452840575,"log2_fc":1.8332784521314018,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R37","label":"R37","pathway":"Other","kind":"flux","median_a":99.82387217246907,"median_b":99.78499252036363,"ci_low_a":93.94120243682934,"ci_high_a":105.46886430327513,"ci_low_b":94.00944157835416,"ci_high_b":107.26800234907353,"reversed":false,"delta_median":0.01201283738072334,"ci_low":-7.345539362483027,"ci_high":9.285083868424495,"log2_fc":0.004423069692664281,"p_gt":0.5033333333333333,"p_dir":0.5033333333333333,"sig":false}]</script>
+<script>
+(function() {
+  window.fxTip = function(evt, htmlText) {
+    var el = document.getElementById('fx-tooltip');
+    if (!el) return;
+    el.innerHTML = htmlText;
+    el.style.display = 'block';
+    var pad = 14;
+    var x = evt.clientX + pad;
+    var y = evt.clientY + pad;
+    if (x + el.offsetWidth > window.innerWidth - 10) x = evt.clientX - el.offsetWidth - pad;
+    if (y + el.offsetHeight > window.innerHeight - 10) y = evt.clientY - el.offsetHeight - pad;
+    el.style.left = Math.max(8, x) + 'px';
+    el.style.top = Math.max(8, y) + 'px';
+  };
+  window.fxHideTip = function() {
+    var el = document.getElementById('fx-tooltip');
+    if (el) el.style.display = 'none';
+  };
+  window.fxEsc = function(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  };
+  window.fxFmt = function(v, digits) {
+    if (v == null || !isFinite(v)) return '—';
+    var d = digits == null ? 2 : digits;
+    var av = Math.abs(v);
+    if (av > 0 && av < 0.01) return v.toExponential(2);
+    return Number(v).toFixed(d);
+  };
+  window.fxDownloadSvg = function(svgId, filename) {
+    var svg = document.getElementById(svgId);
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    var src = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+    var blob = new Blob([src], {type: 'image/svg+xml;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename || (svgId + '.svg');
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+  };
+  window.fxDownloadJson = function(obj, filename) {
+    var blob = new Blob([JSON.stringify(obj, null, 2)], {type: 'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename || 'fluxxy_data.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+  };
+  window.fxBindTabs = function(selector, targetAttr, onSwitch) {
+    var btns = document.querySelectorAll(selector);
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var tgt = btn.getAttribute(targetAttr);
+        btns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+        if (onSwitch) onSwitch(tgt);
+      });
+    });
+  };
+})();
+
+
+    (function(){
+      var allRows = JSON.parse(document.getElementById('fx-data').textContent);
+      var maxR = 40;
+      var mode = 'dumbbell';
+      var pwOrder = ['Nutrient Uptake','Uptake','Glycolysis','Pentose Phosphate','PPP','Fermentation','Mito. Transport','TCA Fuel Entry','Anaplerosis','TCA Cycle','Lipogenesis','Redox','Biosynthesis','Overflow','Respiration','Central','Pools','Other'];
+      function pwRank(pw) {
+        var idx = pwOrder.indexOf(pw || 'Other');
+        return idx >= 0 ? idx : 99;
+      }
+      function filtered() {
+        var sigOnly = document.getElementById('diff-sig-only').checked;
+        var kind = document.getElementById('diff-kind').value;
+        return allRows.filter(function(r){
+          if (sigOnly && !r.sig) return false;
+          if (kind !== 'all' && r.kind !== kind) return false;
+          return true;
+        });
+      }
+      function render() {
+        var rows = filtered();
+        var el = document.getElementById('diff-chart');
+        if (!rows.length) { el.innerHTML = '<div style="padding:24px;color:#57534e">No entries match the current filter.</div>'; return; }
+        if (mode === 'dumbbell') {
+          var dRows = rows.filter(function(r){ return r.median_a != null && r.median_b != null; });
+          if (!dRows.length) { el.innerHTML = '<div style="padding:24px;color:#57534e">Per-condition medians unavailable; switch to Forest or Effect vs. Certainty.</div>'; return; }
+          dRows.sort(function(a,b){
+            var ra = pwRank(a.pathway), rb = pwRank(b.pathway);
+            if (ra !== rb) return ra - rb;
+            return Math.abs(b.delta_median) - Math.abs(a.delta_median);
+          });
+          dRows = dRows.slice(0, maxR);
+          var lo = 0, hi = 0;
+          dRows.forEach(function(r){
+            lo = Math.min(lo, r.median_a, r.median_b, r.ci_low_a != null ? r.ci_low_a : r.median_a, r.ci_low_b != null ? r.ci_low_b : r.median_b);
+            hi = Math.max(hi, r.median_a, r.median_b, r.ci_high_a != null ? r.ci_high_a : r.median_a, r.ci_high_b != null ? r.ci_high_b : r.median_b);
+          });
+          var span = (hi - lo) || 1; lo -= span * 0.06; hi += span * 0.06;
+          var w = 840, pl = 205, pr = 135, pt = 22, pb = 38, rh = 25, gh = 22;
+          var items = [], lastPw = null, yCur = pt;
+          dRows.forEach(function(r){
+            var pw = r.pathway || 'Central';
+            if (pw !== lastPw) { items.push({kind:'grp', label:pw, y:yCur}); yCur += gh; lastPw = pw; }
+            items.push({kind:'row', r:r, y:yCur}); yCur += rh;
+          });
+          var h = yCur + pb;
+          var sx = function(v){ return pl + (v - lo) / (hi - lo) * (w - pl - pr); };
+          var p = ['<svg id="diff-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+          if (lo < 0) {
+            var xZero = sx(0);
+            p.push('<rect x="'+pl+'" y="'+pt+'" width="'+Math.max(0, xZero-pl).toFixed(1)+'" height="'+(h-pt-pb)+'" fill="#f3f1eb"/>');
+          }
+          p.push('<line x1="'+sx(0).toFixed(1)+'" y1="'+pt+'" x2="'+sx(0).toFixed(1)+'" y2="'+(h-pb)+'" stroke="#8c877e" stroke-dasharray="4,3"/>');
+          items.forEach(function(it){
+            if (it.kind === 'grp') {
+              if (it.y > pt) p.push('<line x1="10" y1="'+(it.y+2)+'" x2="'+(w-10)+'" y2="'+(it.y+2)+'" stroke="#efede8"/>');
+              p.push('<text x="10" y="'+(it.y+16)+'" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#8c877e">'+fxEsc(it.label.toUpperCase())+'</text>');
+            } else {
+              var r = it.r, cy = it.y + rh * 0.5;
+              var col = !r.sig ? '#8C877E' : (r.delta_median >= 0 ? '#2E6F68' : '#B9382C');
+              var xa = sx(r.median_a), xb = sx(r.median_b);
+              var tip = '<b>'+fxEsc(r.label)+'</b> ('+fxEsc(r.id)+')<br>KL PCLS (LKB1-loss): '+fxFmt(r.median_a,2)+'<br>KP PCLS (p53-loss): '+fxFmt(r.median_b,2)+'<br>&Delta; = '+(r.delta_median>=0?'+':'')+fxFmt(r.delta_median,2)+' (P='+(r.p_gt*100).toFixed(0)+'%)';
+              p.push('<text x="'+(pl-10)+'" y="'+(cy+3.5).toFixed(1)+'" text-anchor="end" font-size="11.2" fill="#141413">'+fxEsc(r.label)+'</text>');
+              if (r.ci_low_b != null && r.ci_high_b != null) {
+                p.push('<line x1="'+sx(r.ci_low_b).toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+sx(r.ci_high_b).toFixed(1)+'" y2="'+cy.toFixed(1)+'" stroke="'+col+'" stroke-width="1.5" stroke-opacity="0.32"/>');
+              }
+              p.push('<line x1="'+xa.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+xb.toFixed(1)+'" y2="'+cy.toFixed(1)+'" stroke="'+col+'" stroke-width="2.4" stroke-opacity="0.72"/>');
+              p.push('<circle cx="'+xa.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="4" fill="#fff" stroke="#57534e" stroke-width="1.5" style="cursor:pointer" onmousemove="fxTip(event,\''+tip.replace(/'/g,"\\'")+'\')" onmouseout="fxHideTip()"/>');
+              p.push('<circle cx="'+xb.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="4.5" fill="'+col+'" stroke="#fff" stroke-width="1" style="cursor:pointer" onmousemove="fxTip(event,\''+tip.replace(/'/g,"\\'")+'\')" onmouseout="fxHideTip()"/>');
+              var revTag = r.reversed ? ' ⇄' : '';
+              p.push('<text x="'+(w-pr+10)+'" y="'+(cy+3.5).toFixed(1)+'" font-size="10" font-family="SF Mono,Consolas,monospace" fill="'+col+'">'+fxFmt(r.median_a,1)+'→'+fxFmt(r.median_b,1)+revTag+'</text>');
+            }
+          });
+          p.push('<text x="'+((pl+w-pr)/2)+'" y="'+(h-12)+'" text-anchor="middle" font-size="11" fill="#57534e">Net Flux (○ KL PCLS (LKB1-loss) &rarr; ● KP PCLS (p53-loss) &middot; shaded &lt; 0 = reversed direction)</text></svg>');
+          el.innerHTML = p.join('');
+        } else if (mode === 'forest') {
+          rows.sort(function(a,b){ return Math.abs(b.delta_median) - Math.abs(a.delta_median); });
+          rows = rows.slice(0, maxR);
+          var w = 800, rh = 26, pl = 185, pr = 105, pt = 20, pb = 34, h = pt + pb + rows.length * rh;
+          var lo = 0, hi = 0;
+          rows.forEach(function(r){ lo = Math.min(lo, r.ci_low); hi = Math.max(hi, r.ci_high); });
+          if (hi <= lo) hi = lo + 1;
+          var sx = function(v){ return pl + (v - lo)/(hi - lo)*(w - pl - pr); };
+          var p = ['<svg id="diff-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+          p.push('<line x1="'+sx(0).toFixed(1)+'" y1="'+pt+'" x2="'+sx(0).toFixed(1)+'" y2="'+(h-pb)+'" stroke="#c8c4bc" stroke-dasharray="4,4"/>');
+          rows.forEach(function(r, i){
+            var cy = pt + (i + 0.5) * rh;
+            var col = !r.sig ? '#8C877E' : (r.delta_median >= 0 ? '#2E6F68' : '#B9382C');
+            var tip = fxEsc(r.label) + ' ('+fxEsc(r.id)+')<br>&Delta; = '+fxFmt(r.delta_median,3)+' ['+fxFmt(r.ci_low,3)+', '+fxFmt(r.ci_high,3)+']<br>P(B&gt;A) = '+(r.p_gt*100).toFixed(1)+'%';
+            p.push('<text x="'+(pl-10)+'" y="'+(cy+4).toFixed(1)+'" text-anchor="end" font-size="11.5" fill="#141413">'+fxEsc(r.label)+'</text>');
+            p.push('<line x1="'+sx(r.ci_low).toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+sx(r.ci_high).toFixed(1)+'" y2="'+cy.toFixed(1)+'" stroke="'+col+'" stroke-width="2.5" stroke-opacity="0.48"/>');
+            p.push('<circle cx="'+sx(r.delta_median).toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="4.5" fill="'+col+'" style="cursor:pointer" onmousemove="fxTip(event,\''+tip.replace(/'/g,"\\'")+'\')" onmouseout="fxHideTip()"/>');
+            p.push('<text x="'+(w-pr+10)+'" y="'+(cy+4).toFixed(1)+'" font-size="10.5" fill="'+col+'">P='+(r.p_gt*100).toFixed(0)+'%</text>');
+          });
+          p.push('<text x="'+((pl+w-pr)/2)+'" y="'+(h-10)+'" text-anchor="middle" font-size="11" fill="#57534e">Signed Difference &Delta; = B &minus; A (Median &amp; 95% CI)</text></svg>');
+          el.innerHTML = p.join('');
+        } else {
+          var w = 780, h = 380, pl = 56, pr = 30, pt = 24, pb = 42;
+          var xvals = rows.map(function(r){ return r.delta_median; });
+          var xmax = Math.max(1.0, Math.max.apply(null, xvals.map(Math.abs)) * 1.15);
+          var sx = function(v){ return pl + (v + xmax)/(2*xmax)*(w - pl - pr); };
+          var sy = function(p){ return h - pb - ((Math.max(0.5, Math.min(1.0, p)) - 0.5)/0.5)*(h - pt - pb); };
+          var p = ['<svg id="diff-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+          p.push('<rect x="'+pl+'" y="'+pt+'" width="'+(w-pl-pr)+'" height="'+(h-pt-pb)+'" fill="#fafaf7" stroke="#e4e2dc"/>');
+          p.push('<line x1="'+sx(0).toFixed(1)+'" y1="'+pt+'" x2="'+sx(0).toFixed(1)+'" y2="'+(h-pb)+'" stroke="#c8c4bc" stroke-dasharray="4,4"/>');
+          p.push('<line x1="'+pl+'" y1="'+sy(0.95).toFixed(1)+'" x2="'+(w-pr)+'" y2="'+sy(0.95).toFixed(1)+'" stroke="#9a6b2f" stroke-dasharray="4,4"/>');
+          p.push('<text x="'+(w-pr-6)+'" y="'+(sy(0.95)-5).toFixed(1)+'" text-anchor="end" font-size="10" fill="#9a6b2f">95% directional certainty</text>');
+          rows.forEach(function(r){
+            var col = !r.sig ? '#8C877E' : (r.delta_median >= 0 ? '#2E6F68' : '#B9382C');
+            var cx = sx(r.delta_median), cy = sy(r.p_dir);
+            var tip = fxEsc(r.label)+'<br>&Delta; = '+fxFmt(r.delta_median,3)+'<br>Certainty = '+(r.p_dir*100).toFixed(1)+'%';
+            p.push('<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(r.sig?5.5:4)+'" fill="'+col+'" fill-opacity="0.82" style="cursor:pointer" onmousemove="fxTip(event,\''+tip.replace(/'/g,"\\'")+'\')" onmouseout="fxHideTip()"/>');
+            if (r.sig) p.push('<text x="'+(cx+7).toFixed(1)+'" y="'+(cy+3).toFixed(1)+'" font-size="10" fill="#141413">'+fxEsc(r.id)+'</text>');
+          });
+          p.push('<text x="'+((pl+w-pr)/2)+'" y="'+(h-10)+'" text-anchor="middle" font-size="11" fill="#57534e">Signed Shift &Delta; = B &minus; A</text>');
+          p.push('<text x="16" y="'+((pt+h-pb)/2)+'" text-anchor="middle" font-size="11" fill="#57534e" transform="rotate(-90 16 '+((pt+h-pb)/2)+')">Posterior Certainty max(P, 1&minus;P)</text></svg>');
+          el.innerHTML = p.join('');
+        }
+      }
+      fxBindTabs('.diff-mode', 'data-mode', function(m){ mode = m; render(); });
+      document.getElementById('diff-sig-only').addEventListener('change', render);
+      document.getElementById('diff-kind').addEventListener('change', render);
+      render();
+    })();
+    </script>
+</body>
+</html>

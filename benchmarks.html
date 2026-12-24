@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmarks — FLUXXY</title>
+<link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">FLUXXY</a>
+    <nav class="nav-links" aria-label="Primary"><a href="index.html" class="">Overview</a>
+<a href="benchmarks.html" class="active">Benchmarks</a>
+<a href="cancer-models.html" class="">Cancer</a>
+<a href="lipid-homeostasis.html" class="">Lipids</a>
+<a href="instationary.html" class="">Instationary</a>
+<a href="spatial.html" class="">Spatial</a>
+<a href="human-infusion.html" class="">Human</a>
+<a href="downloads.html" class="">Archive</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="hero hero-sm">
+  <h1>Benchmarks &amp; Verification</h1>
+  <p class="lead">Ordered from simple to complex—starting on a 7-reaction synthetic network, moving through microbial steady-state and compartmentalized mammalian cancer models, and finishing on dynamic instationary networks and 188-reaction whole-lipidome systems compared 1:1 against 13CFLUX2, FreeFlux, INCA, and Metran.</p>
+</section>
+
+<section class="sec" id="tool-benchmarks">
+  <div class="sec-head"><h2>Summary (Simple to Hard)</h2></div>
+  <div class="tbl-wrap">
+    <table class="data">
+      <thead><tr><th>Scale</th><th>Dataset &amp; Reference Tool</th><th>Units</th><th>Agreement</th><th>Key Finding</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Synthetic toy</strong></td><td><a href="#spiro"><i>Spirallus</i></a> (7 rxns, 5 engines)</td><td class="unit">mol / mol A uptake</td><td class="num">97.9% cov90</td><td>100% feasible draws; calibrated intervals</td></tr>
+        <tr><td><strong>Microbial steady-state</strong></td><td><a href="#ecoli-14t"><i>E. coli</i></a> <code>[4-<sup>13</sup>C]Glc</code> vs. <strong>Metran</strong></td><td class="unit">mmol/(gDW&middot;h); mol/100 mol Glc</td><td class="num">MAE 7.2 vs. 69.4</td><td>9.6&times; lower error; no reversed <code>PGI</code>/<code>THD2</code></td></tr>
+        <tr><td><strong>Mammalian cells</strong></td><td><a href="#metran-cancer">21 cancer conditions</a> vs. <strong>Metran</strong></td><td class="unit">nmol / (10<sup>6</sup> cells &middot; h)</td><td class="num">R&sup2; = 0.9970&ndash;0.99997</td><td>100% CI overlap; 0% vs. 55.6&ndash;90.3% unbounded exchanges</td></tr>
+        <tr><td><strong>Dynamic (60D)</strong></td><td><a href="#inst-tools"><i>Synechocystis</i></a> <sup>13</sup>CO<sub>2</sub> vs. <strong>FreeFlux</strong></td><td class="unit">mmol/(gDW&middot;s); mmol/gDW</td><td class="num">r = 0.9890 (flux)<br>r = 0.9894 (pool)</td><td>Tighter pool RMSE (0.163 vs. 1.070 mmol/gDW)</td></tr>
+        <tr><td><strong>Dynamic (79D)</strong></td><td><a href="#inst-tools"><i>E. coli</i> chemostat</a> vs. <strong>13CFLUX2</strong></td><td class="unit">&mu;mol/(gDW&middot;min); &mu;mol/gDW</td><td class="num">r = 0.9992 (flux)<br>r = 1.0000 (pool)</td><td>Pool RMSE 3.1 &times; 10<sup>&minus;5</sup> &mu;mol/gDW; SSR 0.19 vs. 6.46</td></tr>
+        <tr><td><strong>Whole lipidome</strong></td><td><a href="#inca-lipids">16 models (944 fluxes)</a> vs. <strong>INCA</strong></td><td class="unit">mol/100 mol; pmol/(well&middot;h)</td><td class="num">Median R&sup2; = 0.9993</td><td>Blind <i>de novo</i> fit in ~1.35 s/model with 95% CIs</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="spiro">
+  <div class="sec-head"><h2>Synthetic Verification: <i>Spirallus</i></h2></div>
+  <p>We begin with the simplest test case: the 7-reaction branching network <i>Spirallus</i> (<code>spiro.fml</code>, from the <a href="https://pubmed.ncbi.nlm.nih.gov/23110970/" target="_blank" rel="noopener"><code>13CFLUX2</code> suite</a>), which includes reversible exchange, symmetric scrambling, and noisy measurements anchored to <code>v1 = 1.0 mol / mol A uptake</code>. All five FLUXXY inference engines—deterministic <code>MAP (LM)</code>, tempered <code>SMC</code>, adaptive <code>MCMC</code>, and neural amortized <code>FMPE</code> and <code>Flow</code>—recover the exact ground truth while maintaining 100% stoichiometric mass balance. Simulation-based calibration across 24 blind prior-predictive trials confirms conservative 90% credible-interval coverage (97.9%).</p>
+  <figure class="fig"><img src="assets/figures/fig01_spiro_polytope_and_sbc.png" alt="fig01_spiro_polytope_and_sbc.png" loading="lazy"><figcaption><strong>Five-engine bias and calibration on <code>spiro.fml</code>.</strong> Panel A shows posterior mean minus true flux (<code>mol / mol A uptake</code>) across six reactions; every engine clusters tightly around zero. Panel B reports empirical 90% and 50% credible-interval coverage from 24 live <code>FMPE</code> calibration trials relative to nominal targets.</figcaption></figure>
+  <div class="dos-group-lbl">Interactive Report</div>
+  <a class="dos-row" href="dossiers/spiro_sbc_and_ppc.html"><div><div class="dos-title">Spirallus Live FMPE Calibration Report</div><div class="dos-desc">Rank-uniformity diagnostics and per-flux coverage across 24 blind trials.</div></div><div class="dos-stat">97.9% cov90<span>mol / mol A</span></div><div class="dos-open">Open &rarr;</div></a>
+</section>
+
+<section class="sec" id="ecoli-14t">
+  <div class="sec-head"><h2>Microbial Steady-State: <i>E. coli</i> &amp; 1:1 vs. Metran</h2></div>
+  <p>Moving to a real microbial network, <a href="https://pubmed.ncbi.nlm.nih.gov/25596508/" target="_blank" rel="noopener">Crown, Long &amp; Antoniewicz (2015)</a> compared 14 single-tracer glucose experiments against a combined 14-tracer consensus (<code>COMPLETE-MFA</code>) across 116 reactions in <i>E. coli</i> (<code>mmol / (gDW &middot; h)</code>, glucose uptake <code>GLCpts = 10.0 mmol / (gDW &middot; h)</code>). Comparing all 15 regimes shows directly where single tracers lose identifiability.</p>
+  <figure class="fig"><img src="assets/figures/fig02_ecoli_14tracer_consensus.png" alt="fig02_ecoli_14tracer_consensus.png" loading="lazy"><figcaption><strong>Identifiability across 15 real <i>E. coli</i> tracer protocols.</strong> Panel A compares central-carbon fluxes in <code>mmol / (gDW &middot; h)</code> across representative protocols; note the divergence of <code>[4-13C]Glc</code> (red) at the oxidative pentose phosphate branch (<code>G6PDH2r</code>, <code>GND</code>). Panel B ranks every protocol by RMSE relative to the cross-tracer median (<code>mmol / (gDW &middot; h)</code>), showing <code>COMPLETE-MFA</code> at lowest error and <code>[4]Glc</code> alone at highest error.</figcaption></figure>
+  <div class="dos-group-lbl">Interactive Report</div>
+  <a class="dos-row" href="dossiers/ecoli_14tracer_cohort.html"><div><div class="dos-title">E. coli Tracer Cohort Explorer</div><div class="dos-desc">Interactive PCA and reaction profiles across all 15 glucose labeling protocols.</div></div><div class="dos-stat">15 protocols<span>mmol/(gDW·h)</span></div><div class="dos-open">Open &rarr;</div></a>
+
+  <h3 class="subhead">1:1 vs. Metran on Weak Single Tracer (<code>[4-<sup>13</sup>C]Glc</code>)</h3>
+  <p>On the weakly informative single tracer <code>[4-<sup>13</sup>C]glucose</code> (<a href="https://pubmed.ncbi.nlm.nih.gov/25596508/" target="_blank" rel="noopener">Crown, Long &amp; Antoniewicz (2015)</a>, Table S1), local least-squares optimization in Metran slides along flat likelihood ridges into reversed <code>PGI</code> (<code>&minus;9.38</code>), reversed <code>THD2</code> (<code>&minus;150.80</code>), and oxidative PPP flux exceeding 100% of glucose uptake (<code>G6PDH2r = 108.31</code>). Integrating across the full feasible flux polytope keeps every FLUXXY estimate physically valid—cutting mean absolute error 9.6-fold (<code>7.2</code> vs. <code>69.4 mol / 100 mol Glc</code>) while widening uncertainty bars transparently where data are sparse.</p>
+  <figure class="fig"><img src="assets/figures/fig_bench_metran_ecoli_weak.png" alt="fig_bench_metran_ecoli_weak.png" loading="lazy"><figcaption><strong>1:1 comparison against Metran on <code>[4-<sup>13</sup>C]glucose</code> relative to the 14-tracer consensus.</strong> Panel A compares <code>Metran</code> best-fit estimates (red squares) and <code>FLUXXY</code> posterior means (blue circles) against the 14-tracer consensus (<code>mol / 100 mol Glc uptake</code>). Panel B compares 95% profile-likelihood intervals in Metran against bounded 95% credible intervals in FLUXXY; black vertical ticks mark the 14-tracer consensus.</figcaption></figure>
+</section>
+
+<section class="sec" id="metran-cancer">
+  <div class="sec-head"><h2>Compartmentalized Mammalian Cells: 21 Cancer Conditions vs. Metran</h2></div>
+  <p>Eukaryotic networks add cytosolic–mitochondrial compartmentation and bidirectional shuttle reactions. Across four published cancer <sup>13</sup>C-MFA studies totaling 21 experimental conditions (<a href="https://pubmed.ncbi.nlm.nih.gov/29386513/" target="_blank" rel="noopener">Huh-7 <i>HK2</i> knockdown</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/39117624/" target="_blank" rel="noopener">YAP-5SA quiescence</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/31181081/" target="_blank" rel="noopener">Brodsky breast high-lactate</a>, and <a href="https://pubmed.ncbi.nlm.nih.gov/21847114/" target="_blank" rel="noopener">K-Ras fibroblasts</a>), FLUXXY reproduces published Metran net fluxes tightly (<code>R&sup2; = 0.9970&ndash;0.99997</code>, 100% 95% CI overlap) while eliminating the 55.6–90.3% rate of unbounded reversible exchange intervals reported in Metran.</p>
+  <figure class="fig"><img src="assets/figures/fig_bench_metran_cancer_21conds.png" alt="fig_bench_metran_cancer_21conds.png" loading="lazy"><figcaption><strong>1:1 summary against Metran across 21 compartmentalized mammalian cancer conditions.</strong> Panel A reports net-flux <i>R</i><sup>2</sup> against published Metran estimates across all four studies. Panel B contrasts the fraction of unbounded reversible exchange confidence intervals in Metran (red, 55.6–90.3%) against FLUXXY (blue, 0.0% across all 21 conditions).</figcaption></figure>
+</section>
+
+<section class="sec" id="inst-tools">
+  <div class="sec-head"><h2>Dynamic Instationary Networks: FreeFlux &amp; 13CFLUX2</h2></div>
+
+  <h3 class="subhead">60-Parameter <i>Synechocystis</i> <sup>13</sup>CO<sub>2</sub> Fixation vs. FreeFlux</h3>
+  <p>Instationary MFA couples fluxes with intracellular pool sizes inside stiff differential equations. On the 60-parameter photoautotrophic <i>Synechocystis</i> benchmark (<a href="https://pubmed.ncbi.nlm.nih.gov/21907300/" target="_blank" rel="noopener">Young et al., 2011</a>; <code>Syn.fml</code> units <code>mmol / (gDW &middot; s)</code> and <code>mmol / gDW</code>), FLUXXY reproduces the <a href="https://pubmed.ncbi.nlm.nih.gov/37561998/" target="_blank" rel="noopener">FreeFlux</a> reference across Calvin–Benson–Bassham fluxes and measured intracellular pools, with minor trade-offs confined to unidentifiable internal <code>fba</code>/<code>sba</code>/<code>tal1</code> loops.</p>
+  <figure class="fig"><img src="assets/figures/fig_bench_freeflux_synechocystis.png" alt="fig_bench_freeflux_synechocystis.png" loading="lazy"><figcaption><strong>1:1 comparison between FLUXXY and FreeFlux on <code>synechocystis_bayes_inst</code>.</strong> Panel A compares 20 core fluxes in <code>mmol / (gDW &middot; s)</code> (<i>r</i>&nbsp;=&nbsp;0.9890). Panel B compares 31 measured intracellular pool sizes in <code>mmol / gDW</code> (<i>r</i>&nbsp;=&nbsp;0.9894).</figcaption></figure>
+
+  <h3 class="subhead">79-Parameter <i>E. coli</i> Rapid-Sampling Chemostat vs. 13CFLUX2</h3>
+  <p>Scaling further to the 79-parameter <i>E. coli</i> chemostat benchmark (<a href="https://pubmed.ncbi.nlm.nih.gov/31178829/" target="_blank" rel="noopener">Cerff, Azzouzi, Bey&szlig; &amp; N&ouml;h</a>), FLUXXY reproduces the <a href="https://pubmed.ncbi.nlm.nih.gov/23110970/" target="_blank" rel="noopener"><code>13CFLUX2</code></a> reference across all 17 core fluxes (<code>&mu;mol / (gDW &middot; min)</code>) and all 20 measured intracellular pools (<code>&mu;mol / gDW</code>) directly along the 1:1 identity line, with lower isotopologue SSR than the published reference (0.19 vs. 6.46).</p>
+  <figure class="fig"><img src="assets/figures/fig_bench_13cflux2_ecoli.png" alt="fig_bench_13cflux2_ecoli.png" loading="lazy"><figcaption><strong>1:1 comparison between FLUXXY and 13CFLUX2 on <code>ecoli_inst</code>.</strong> Panel A compares 17 core central-carbon net fluxes in <code>&mu;mol / (gDW &middot; min)</code> (<i>r</i>&nbsp;=&nbsp;0.9992). Panel B compares 20 measured intracellular metabolite pools on log–log axes in <code>&mu;mol / gDW</code> (<i>r</i>&nbsp;=&nbsp;1.0000, RMSE&nbsp;=&nbsp;3.1&nbsp;&times;&nbsp;10<sup>&minus;5</sup>&nbsp;&mu;mol/gDW).</figcaption></figure>
+</section>
+
+<section class="sec" id="inca-lipids">
+  <div class="sec-head"><h2>Whole-Lipidome Multi-Substrate Networks: 16 Models vs. INCA</h2></div>
+  <p>At the largest network scale in this benchmark suite, multi-substrate condensation produces intact complex lipids up to 73 carbons across up to 188 reactions. Without reference initialization or solver tuning, blind FLUXXY inference reproduces all 944 published <a href="https://pubmed.ncbi.nlm.nih.gov/24413674/" target="_blank" rel="noopener"><code>INCA</code></a> fluxes from <a href="https://pubmed.ncbi.nlm.nih.gov/41722571/" target="_blank" rel="noopener">Wessendorf-Rodriguez et al. (2026)</a> across sphingolipid (<code>SM42</code>), glycerophospholipid (<code>GPL</code>), and integrated lipidome (<code>INT</code>) networks in ~1.35 seconds per model, returning complete Bayesian 95% credible intervals around every reaction.</p>
+  <figure class="fig"><img src="assets/figures/fig_bench_inca_lipidome.png" alt="fig_bench_inca_lipidome.png" loading="lazy"><figcaption><strong>1:1 comparison between blind FLUXXY inference and published INCA solutions across 16 lipidomics models.</strong> Panel A plots all 568 <code>SM42</code> and <code>GPL</code> fluxes in <code>mol / 100 mol turnover</code> with vertical 95% credible intervals. Panel B plots all 376 absolute molar fluxes in the 188-reaction <code>INT</code> network (<code>pmol / (well &middot; h)</code>) under Vehicle and <code>2 &mu;M</code> Fumonisin B1, labeling key sphingolipid enzymes.</figcaption></figure>
+</section>
+
+<section class="sec" id="corr-speed">
+  <div class="sec-head"><h2>Stoichiometric Correlations &amp; Engine Throughput</h2></div>
+  <p>Finally, two structural properties explain how FLUXXY scales across all of the benchmarks above: joint sampling preserves mass-balance correlations across competing branchpoints (which marginal confidence intervals discard), and compiled pure-Rust simulation provides the raw speed required for Bayesian inference across compact and genome-scale ODE networks alike.</p>
+  <figure class="fig"><img src="assets/figures/fig03_ecoli_correlation_and_speed.png" alt="fig03_ecoli_correlation_and_speed.png" loading="lazy"><figcaption><strong>Cross-tracer flux correlations and INST-MFA simulation speed.</strong> Panel A displays Pearson correlations (<i>r</i>) across major central-carbon reactions: blue indicates positively coupled serial steps and red indicates competing branchpoints. Panel B shows measured Rayon CPU batch throughput (log scale) across six benchmark ODE networks, exceeding 10<sup>5</sup> simulations/s on compact models and &gt;140 simulations/s on 79-parameter genome-scale networks.</figcaption></figure>
+  <div class="next-ch"><a href="index.html">&larr; Overview</a><a href="cancer-models.html">Cancer &rarr;</a></div>
+</section>
+
+<footer class="foot">
+  <strong>FLUXXY</strong> &middot; Zamboni Lab, Institute of Molecular Systems Biology, ETH Zurich.
+</footer>
+</main>
+
+<div id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="Expanded figure"></div>
+<script>
+document.querySelectorAll('.fig img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb').classList.add('open');
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lb').classList.remove('open');
+});
+</script>
+
+
+</body>
+</html>

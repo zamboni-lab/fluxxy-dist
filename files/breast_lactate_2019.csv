@@ -1,0 +1,343 @@
+condition,reaction,flux,lb95,ub95
+MCF10A_Control,G6P.c <=> F6P.c (net),150.514,118.53,188.56
+MCF10A_Control,G6P.c <=> F6P.c (exch),10000.0,10000.0,10000.0
+MCF10A_Control,F6P.c -> FBP.c,198.197,156.94,242.61
+MCF10A_Control,FBP.c <=> DHAP.c + GAP.c (net),198.197,156.94,242.61
+MCF10A_Control,FBP.c <=> DHAP.c + GAP.c (exch),5000.0,0.0,10000.0
+MCF10A_Control,DHAP.c <=> GAP.c (net),197.247,155.99,241.66
+MCF10A_Control,DHAP.c <=> GAP.c (exch),333.237,249.63,436.75
+MCF10A_Control,GAP.c <=> 3PG.c (net),419.285,331.51,513.41
+MCF10A_Control,GAP.c <=> 3PG.c (exch),5000.0,0.0,10000.0
+MCF10A_Control,3PG.c -> Pyr.c,419.285,331.51,513.41
+MCF10A_Control,G6P.c -> CO2 + Ru5P.c,73.426,49.97,95.25
+MCF10A_Control,Ru5P.c <=> R5P.c (net),25.743,17.93,33.02
+MCF10A_Control,Ru5P.c <=> R5P.c (exch),10000.0,0.0,10000.0
+MCF10A_Control,Ru5P.c <=> X5P.c (net),47.683,32.12,62.23
+MCF10A_Control,Ru5P.c <=> X5P.c (exch),5000.0,0.0,10000.0
+MCF10A_Control,X5P.c + R5P.c <=> GAP.c + S7P.c (net),23.841,16.06,31.11
+MCF10A_Control,X5P.c + R5P.c <=> GAP.c + S7P.c (exch),1.685,0.0,18.81
+MCF10A_Control,S7P.c + GAP.c <=> E4P.c + F6P.c (net),23.841,16.06,31.11
+MCF10A_Control,S7P.c + GAP.c <=> E4P.c + F6P.c (exch),10000.0,0.0,10000.0
+MCF10A_Control,X5P.c + E4P.c <=> GAP.c + F6P (net),23.841,16.06,31.11
+MCF10A_Control,X5P.c + E4P.c <=> GAP.c + F6P (exch),0.0,0.0,19.75
+MCF10A_Control,Pyr.c <=> Lact.c (net),373.984,288.09,467.14
+MCF10A_Control,Pyr.c <=> Lact.c (exch),5500.0,351.11,10000.0
+MCF10A_Control,Pyr.c -> CO2 + AcCoA.m,64.337,54.81,76.6
+MCF10A_Control,AcCoA.m + OAC.m -> Cit.m,64.337,54.81,76.6
+MCF10A_Control,Cit.m <=> AKG.m + CO2 (net),46.289,37.58,58.03
+MCF10A_Control,Cit.m <=> AKG.m + CO2 (exch),1.786,0.0,3.9
+MCF10A_Control,AKG.m -> CO2 + Suc.m,73.402,59.19,94.47
+MCF10A_Control,Suc.m <=> Fum.m (net),73.402,59.19,94.47
+MCF10A_Control,Suc.m <=> Fum.m (exch),268.25,160.72,538.33
+MCF10A_Control,Fum.m <=> Mal.m (net),73.402,59.19,94.47
+MCF10A_Control,Fum.m <=> Mal.m (exch),768.8499999999999,297.52,10000.0
+MCF10A_Control,Mal.m <=> OAA.m (net),18.644,14.73,22.67
+MCF10A_Control,Mal.m <=> OAA.m (exch),776.2,333.54,10000.0
+MCF10A_Control,Gln.c -> Glu.c,42.29,34.77,52.21
+MCF10A_Control,Ser.c <=> Pyr.c (net),15.633,9.94,21.33
+MCF10A_Control,Ser.c <=> Pyr.c (exch),5500.0,0.0,10000.0
+MCF10A_Control,Gln.ext -> Gln.c,44.825,37.15,54.8
+MCF10A_Control,Asp.c -> Asp.ext,4.897,3.34,6.46
+MCF10A_Control,Ser.ext -> Ser.c,19.013,13.36,24.68
+MCF10A_Control,Ala.c -> Ala.ext,10.996,8.07,13.92
+MCF10A_Control,Glu.c -> Glu.ext,12.007,8.32,15.7
+MCF10A_Control,Lact.c -> Lact.ext,373.984,288.09,467.14
+MCF10A_Control,Glu.c <=> AKG.m (net),3.403,0.0,13.46
+MCF10A_Control,Glu.c <=> AKG.m (exch),212.4,0.0,660.43
+MCF10A_Control,Mal.m -> Pyr.c + CO2,54.759,41.87,75.66
+MCF10A_Control,Cit.m -> OAA.m + AcCoA.c,18.048,14.53,21.56
+MCF10A_Control,Pyr.c + CO2 -> OAA.m,35.5,27.82,47.12
+MCF10A_Control,0.95 AcCoA.c + 0.05 DHAP.c -> Lipid,18.998,15.29,22.69
+MCF10A_Control,Pyr.c + Glu.c <=> Ala.c + AKG.m (net),15.856,12.77,18.93
+MCF10A_Control,Pyr.c + Glu.c <=> Ala.c + AKG.m (exch),375.738,0.0,660.43
+MCF10A_Control,OAA.m + Glu.c <=> Asp.c + AKG.m (net),7.855,6.19,9.51
+MCF10A_Control,OAA.m + Glu.c <=> Asp.c + AKG.m (exch),212.4,0.0,660.43
+MCF10A_Control,R5P.c -> Biomass,21.129,17.04,25.21
+MCF10A_Control,Lact.c + Lact.tr -> Lact.c + Lact.snk,43.123,20.25,74.95
+MCF10A_Control,Glu.c <=> AKG.m (total),27.114,,
+MCF10A_Control,Net CO2 production,276.713,226.45,342.45
+MCF10A_HighLac,G6P.c <=> F6P.c (net),156.651,123.84,196.17
+MCF10A_HighLac,G6P.c <=> F6P.c (exch),10000.0,0.0,10000.0
+MCF10A_HighLac,F6P.c -> FBP.c,183.631,146.0,221.22
+MCF10A_HighLac,FBP.c <=> DHAP.c + GAP.c (net),183.631,146.0,221.22
+MCF10A_HighLac,FBP.c <=> DHAP.c + GAP.c (exch),5000.0,0.0,10000.0
+MCF10A_HighLac,DHAP.c <=> GAP.c (net),182.861,145.3,220.68
+MCF10A_HighLac,DHAP.c <=> GAP.c (exch),1000.0,1000.0,10000.0
+MCF10A_HighLac,GAP.c <=> 3PG.c (net),379.981,302.12,459.52
+MCF10A_HighLac,GAP.c <=> 3PG.c (exch),5000.0,0.0,10000.0
+MCF10A_HighLac,3PG.c -> Pyr.c,379.981,302.12,459.52
+MCF10A_HighLac,G6P.c -> CO2 + Ru5P.c,42.398,22.42,56.24
+MCF10A_HighLac,Ru5P.c <=> R5P.c (net),15.418,8.76,20.05
+MCF10A_HighLac,Ru5P.c <=> R5P.c (exch),10000.0,0.0,10000.0
+MCF10A_HighLac,Ru5P.c <=> X5P.c (net),26.98,13.65,36.2
+MCF10A_HighLac,Ru5P.c <=> X5P.c (exch),5000.0,0.0,10000.0
+MCF10A_HighLac,X5P.c + R5P.c <=> GAP.c + S7P.c (net),13.49,6.83,18.1
+MCF10A_HighLac,X5P.c + R5P.c <=> GAP.c + S7P.c (exch),10000.0,0.0,10000.0
+MCF10A_HighLac,S7P.c + GAP.c <=> E4P.c + F6P.c (net),13.49,6.83,18.1
+MCF10A_HighLac,S7P.c + GAP.c <=> E4P.c + F6P.c (exch),3.214,0.0,16.9
+MCF10A_HighLac,X5P.c + E4P.c <=> GAP.c + F6P (net),13.49,6.83,18.1
+MCF10A_HighLac,X5P.c + E4P.c <=> GAP.c + F6P (exch),0.0,0.0,22.54
+MCF10A_HighLac,Pyr.c <=> Lact.c (net),343.45,266.56,421.74
+MCF10A_HighLac,Pyr.c <=> Lact.c (exch),10000.0,10000.0,10000.0
+MCF10A_HighLac,Pyr.c -> CO2 + AcCoA.m,61.356,51.64,72.08
+MCF10A_HighLac,AcCoA.m + OAC.m -> Cit.m,61.356,51.64,72.08
+MCF10A_HighLac,Cit.m <=> AKG.m + CO2 (net),46.729,38.24,56.5
+MCF10A_HighLac,Cit.m <=> AKG.m + CO2 (exch),17.296,13.73,21.52
+MCF10A_HighLac,AKG.m -> CO2 + Suc.m,78.318,62.97,96.02
+MCF10A_HighLac,Suc.m <=> Fum.m (net),78.318,62.97,96.02
+MCF10A_HighLac,Suc.m <=> Fum.m (exch),277.593,177.68,476.69
+MCF10A_HighLac,Fum.m <=> Mal.m (net),78.318,62.97,96.02
+MCF10A_HighLac,Fum.m <=> Mal.m (exch),10000.0,10000.0,10000.0
+MCF10A_HighLac,Mal.m <=> OAA.m (net),21.112,17.56,25.0
+MCF10A_HighLac,Mal.m <=> OAA.m (exch),632.85,362.99,1000.0
+MCF10A_HighLac,Gln.c -> Glu.c,45.321,37.65,53.99
+MCF10A_HighLac,Ser.c <=> Pyr.c (net),16.099,8.29,23.91
+MCF10A_HighLac,Ser.c <=> Pyr.c (exch),10000.0,0.0,10000.0
+MCF10A_HighLac,Gln.ext -> Gln.c,47.892,40.16,56.58
+MCF10A_HighLac,Asp.c -> Asp.ext,3.83,2.47,5.19
+MCF10A_HighLac,Ser.ext -> Ser.c,19.527,11.74,27.31
+MCF10A_HighLac,Ala.c -> Ala.ext,11.107,7.4,14.81
+MCF10A_HighLac,Glu.c -> Glu.ext,10.518,7.03,14.01
+MCF10A_HighLac,Lact.c -> Lact.ext,343.45,266.56,421.74
+MCF10A_HighLac,Glu.c <=> AKG.m (net),8.725,0.35,17.97
+MCF10A_HighLac,Glu.c <=> AKG.m (exch),500.0,0.0,1000.0
+MCF10A_HighLac,Mal.m -> Pyr.c + CO2,57.207,43.44,73.15
+MCF10A_HighLac,Cit.m -> OAA.m + AcCoA.c,14.627,11.33,18.0
+MCF10A_HighLac,Pyr.c + CO2 -> OAA.m,32.447,25.88,40.24
+MCF10A_HighLac,0.95 AcCoA.c + 0.05 DHAP.c -> Lipid,15.397,11.92,18.95
+MCF10A_HighLac,Pyr.c + Glu.c <=> Ala.c + AKG.m (net),16.034,12.22,19.85
+MCF10A_HighLac,Pyr.c + Glu.c <=> Ala.c + AKG.m (exch),500.0,0.0,1000.0
+MCF10A_HighLac,OAA.m + Glu.c <=> Asp.c + AKG.m (net),6.83,5.35,8.31
+MCF10A_HighLac,OAA.m + Glu.c <=> Asp.c + AKG.m (exch),500.0,0.0,1000.0
+MCF10A_HighLac,R5P.c -> Biomass,21.425,17.34,25.51
+MCF10A_HighLac,Lact.c + Lact.tr -> Lact.c + Lact.snk,82.742,56.54,112.82
+MCF10A_HighLac,Glu.c <=> AKG.m (total),31.589,,
+MCF10A_HighLac,Net CO2 production,253.56,202.62,306.3
+MCF7_Control,G6P.c <=> F6P.c (net),149.733,112.58,190.06
+MCF7_Control,G6P.c <=> F6P.c (exch),5500.0,0.0,10000.0
+MCF7_Control,F6P.c -> FBP.c,178.799,135.8,221.9
+MCF7_Control,FBP.c <=> DHAP.c + GAP.c (net),178.799,135.8,221.9
+MCF7_Control,FBP.c <=> DHAP.c + GAP.c (exch),5000.0,0.0,10000.0
+MCF7_Control,DHAP.c <=> GAP.c (net),177.784,134.79,220.88
+MCF7_Control,DHAP.c <=> GAP.c (exch),5500.0,1000.0,10000.0
+MCF7_Control,GAP.c <=> 3PG.c (net),371.116,281.09,460.47
+MCF7_Control,GAP.c <=> 3PG.c (exch),5000.0,0.0,10000.0
+MCF7_Control,3PG.c -> Pyr.c,371.116,281.09,460.47
+MCF7_Control,G6P.c -> CO2 + Ru5P.c,45.615,24.29,67.51
+MCF7_Control,Ru5P.c <=> R5P.c (net),16.55,9.4,23.86
+MCF7_Control,Ru5P.c <=> R5P.c (exch),10000.0,0.0,10000.0
+MCF7_Control,Ru5P.c <=> X5P.c (net),29.066,14.82,43.66
+MCF7_Control,Ru5P.c <=> X5P.c (exch),10000.0,0.0,10000.0
+MCF7_Control,X5P.c + R5P.c <=> GAP.c + S7P.c (net),14.533,7.41,21.83
+MCF7_Control,X5P.c + R5P.c <=> GAP.c + S7P.c (exch),10000.0,0.0,10000.0
+MCF7_Control,S7P.c + GAP.c <=> E4P.c + F6P.c (net),14.533,7.41,21.83
+MCF7_Control,S7P.c + GAP.c <=> E4P.c + F6P.c (exch),5.97,0.0,24.83
+MCF7_Control,X5P.c + E4P.c <=> GAP.c + F6P (net),14.533,7.41,21.83
+MCF7_Control,X5P.c + E4P.c <=> GAP.c + F6P (exch),0.0,0.0,23.39
+MCF7_Control,Pyr.c <=> Lact.c (net),319.933,231.31,407.98
+MCF7_Control,Pyr.c <=> Lact.c (exch),5500.0,233.28,10000.0
+MCF7_Control,Pyr.c -> CO2 + AcCoA.m,65.162,51.32,81.11
+MCF7_Control,AcCoA.m + OAC.m -> Cit.m,65.162,51.32,81.11
+MCF7_Control,Cit.m <=> AKG.m + CO2 (net),45.885,32.23,61.56
+MCF7_Control,Cit.m <=> AKG.m + CO2 (exch),4.757,1.55,8.22
+MCF7_Control,AKG.m -> CO2 + Suc.m,72.238,48.32,99.57
+MCF7_Control,Suc.m <=> Fum.m (net),72.238,48.32,99.57
+MCF7_Control,Suc.m <=> Fum.m (exch),10000.0,10000.0,10000.0
+MCF7_Control,Fum.m <=> Mal.m (net),72.238,48.32,99.57
+MCF7_Control,Fum.m <=> Mal.m (exch),227.9,101.87,10000.0
+MCF7_Control,Mal.m <=> OAA.m (net),14.824,7.06,21.41
+MCF7_Control,Mal.m <=> OAA.m (exch),386.058,171.19,1000.0
+MCF7_Control,Gln.c -> Glu.c,40.749,29.66,53.29
+MCF7_Control,Ser.c <=> Pyr.c (net),16.406,8.58,24.27
+MCF7_Control,Ser.c <=> Pyr.c (exch),5500.0,0.0,10000.0
+MCF7_Control,Gln.ext -> Gln.c,43.438,32.29,55.94
+MCF7_Control,Asp.c -> Asp.ext,6.485,3.95,9.02
+MCF7_Control,Ser.ext -> Ser.c,19.991,12.2,27.8
+MCF7_Control,Ala.c -> Ala.ext,14.004,9.52,18.49
+MCF7_Control,Glu.c -> Glu.ext,11.035,7.15,14.92
+MCF7_Control,Lact.c -> Lact.ext,319.933,231.31,407.98
+MCF7_Control,Glu.c <=> AKG.m (net),-2.426,-14.09,10.59
+MCF7_Control,Glu.c <=> AKG.m (exch),432.85,0.0,1000.0
+MCF7_Control,Mal.m -> Pyr.c + CO2,57.414,32.1,87.68
+MCF7_Control,Cit.m -> OAA.m + AcCoA.c,19.277,15.59,22.97
+MCF7_Control,Pyr.c + CO2 -> OAA.m,40.683,25.73,59.39
+MCF7_Control,0.95 AcCoA.c + 0.05 DHAP.c -> Lipid,20.291,16.41,24.18
+MCF7_Control,Pyr.c + Glu.c <=> Ala.c + AKG.m (net),19.157,14.56,23.76
+MCF7_Control,Pyr.c + Glu.c <=> Ala.c + AKG.m (exch),432.85,0.0,10000.0
+MCF7_Control,OAA.m + Glu.c <=> Asp.c + AKG.m (net),9.622,7.01,12.23
+MCF7_Control,OAA.m + Glu.c <=> Asp.c + AKG.m (exch),432.85,0.0,10000.0
+MCF7_Control,R5P.c -> Biomass,22.408,17.93,26.89
+MCF7_Control,Lact.c + Lact.tr -> Lact.c + Lact.snk,32.816,7.77,63.01
+MCF7_Control,Glu.c <=> AKG.m (total),26.353,,
+MCF7_Control,Net CO2 production,245.632,179.25,321.85
+MCF7_HighLac,G6P.c <=> F6P.c (net),118.7,70.41,132.1
+MCF7_HighLac,G6P.c <=> F6P.c (exch),10000.0,0.0,10000.0
+MCF7_HighLac,F6P.c -> FBP.c,141.752,84.68,153.61
+MCF7_HighLac,FBP.c <=> DHAP.c + GAP.c (net),141.752,84.68,153.61
+MCF7_HighLac,FBP.c <=> DHAP.c + GAP.c (exch),5000.0,0.0,10000.0
+MCF7_HighLac,DHAP.c <=> GAP.c (net),141.081,84.19,152.92
+MCF7_HighLac,DHAP.c <=> GAP.c (exch),517.276,291.86,613.93
+MCF7_HighLac,GAP.c <=> 3PG.c (net),294.359,175.81,318.7
+MCF7_HighLac,GAP.c <=> 3PG.c (exch),5000.0,0.0,10000.0
+MCF7_HighLac,3PG.c -> Pyr.c,294.359,175.81,318.7
+MCF7_HighLac,G6P.c -> CO2 + Ru5P.c,36.684,13.11,43.82
+MCF7_HighLac,Ru5P.c <=> R5P.c (net),13.632,5.75,16.03
+MCF7_HighLac,Ru5P.c <=> R5P.c (exch),5000.0,0.0,10000.0
+MCF7_HighLac,Ru5P.c <=> X5P.c (net),23.052,7.34,27.81
+MCF7_HighLac,Ru5P.c <=> X5P.c (exch),22.7,0.0,10000.0
+MCF7_HighLac,X5P.c + R5P.c <=> GAP.c + S7P.c (net),11.526,3.67,13.9
+MCF7_HighLac,X5P.c + R5P.c <=> GAP.c + S7P.c (exch),415.8,0.0,10000.0
+MCF7_HighLac,S7P.c + GAP.c <=> E4P.c + F6P.c (net),11.526,3.67,13.9
+MCF7_HighLac,S7P.c + GAP.c <=> E4P.c + F6P.c (exch),0.2,0.0,10000.0
+MCF7_HighLac,X5P.c + E4P.c <=> GAP.c + F6P (net),11.526,3.67,13.9
+MCF7_HighLac,X5P.c + E4P.c <=> GAP.c + F6P (exch),0.0,0.0,13.76
+MCF7_HighLac,Pyr.c <=> Lact.c (net),253.443,139.96,277.5
+MCF7_HighLac,Pyr.c <=> Lact.c (exch),405.053,61.34,907.77
+MCF7_HighLac,Pyr.c -> CO2 + AcCoA.m,48.238,36.79,53.83
+MCF7_HighLac,AcCoA.m + OAC.m -> Cit.m,48.238,36.79,53.83
+MCF7_HighLac,Cit.m <=> AKG.m + CO2 (net),35.486,26.93,40.46
+MCF7_HighLac,Cit.m <=> AKG.m + CO2 (exch),19.249,14.16,21.84
+MCF7_HighLac,AKG.m -> CO2 + Suc.m,54.276,39.6,62.37
+MCF7_HighLac,Suc.m <=> Fum.m (net),54.276,39.6,62.37
+MCF7_HighLac,Suc.m <=> Fum.m (exch),188.7,97.48,10000.0
+MCF7_HighLac,Fum.m <=> Mal.m (net),54.276,39.6,62.37
+MCF7_HighLac,Fum.m <=> Mal.m (exch),10000.0,10000.0,10000.0
+MCF7_HighLac,Mal.m <=> OAA.m (net),23.197,18.3,26.37
+MCF7_HighLac,Mal.m <=> OAA.m (exch),10000.0,438.92,10000.0
+MCF7_HighLac,Gln.c -> Glu.c,36.246,28.23,40.55
+MCF7_HighLac,Ser.c <=> Pyr.c (net),16.022,7.21,27.67
+MCF7_HighLac,Ser.c <=> Pyr.c (exch),5098.7,0.0,10000.0
+MCF7_HighLac,Gln.ext -> Gln.c,39.055,30.93,43.37
+MCF7_HighLac,Asp.c -> Asp.ext,6.199,4.06,8.3
+MCF7_HighLac,Ser.ext -> Ser.c,19.766,10.95,31.38
+MCF7_HighLac,Ala.c -> Ala.ext,12.632,7.88,16.85
+MCF7_HighLac,Glu.c -> Glu.ext,13.946,9.41,18.26
+MCF7_HighLac,Lact.c -> Lact.ext,253.443,139.96,277.5
+MCF7_HighLac,Glu.c <=> AKG.m (net),-8.701,-17.65,-3.55
+MCF7_HighLac,Glu.c <=> AKG.m (exch),52.65,0.0,126.99
+MCF7_HighLac,Mal.m -> Pyr.c + CO2,31.078,18.26,38.47
+MCF7_HighLac,Cit.m -> OAA.m + AcCoA.c,12.751,8.67,15.64
+MCF7_HighLac,Pyr.c + CO2 -> OAA.m,21.764,15.58,25.74
+MCF7_HighLac,0.95 AcCoA.c + 0.05 DHAP.c -> Lipid,13.423,9.13,16.46
+MCF7_HighLac,Pyr.c + Glu.c <=> Ala.c + AKG.m (net),18.015,13.1,22.29
+MCF7_HighLac,Pyr.c + Glu.c <=> Ala.c + AKG.m (exch),92.939,0.0,126.99
+MCF7_HighLac,OAA.m + Glu.c <=> Asp.c + AKG.m (net),9.475,7.22,11.62
+MCF7_HighLac,OAA.m + Glu.c <=> Asp.c + AKG.m (exch),52.65,0.0,126.99
+MCF7_HighLac,R5P.c -> Biomass,23.404,18.9,27.46
+MCF7_HighLac,Lact.c + Lact.tr -> Lact.c + Lact.snk,65.652,20.76,83.1
+MCF7_HighLac,Glu.c <=> AKG.m (total),18.789,,
+MCF7_HighLac,Net CO2 production,183.998,130.52,205.72
+MDAMB231_Control,G6P.c <=> F6P.c (net),238.695,177.95,313.69
+MDAMB231_Control,G6P.c <=> F6P.c (exch),10000.0,0.0,10000.0
+MDAMB231_Control,F6P.c -> FBP.c,291.889,217.43,368.7
+MDAMB231_Control,FBP.c <=> DHAP.c + GAP.c (net),291.889,217.43,368.7
+MDAMB231_Control,FBP.c <=> DHAP.c + GAP.c (exch),5000.0,0.0,10000.0
+MDAMB231_Control,DHAP.c <=> GAP.c (net),290.671,216.23,367.46
+MDAMB231_Control,DHAP.c <=> GAP.c (exch),1005.797,691.44,1000.0
+MDAMB231_Control,GAP.c <=> 3PG.c (net),609.157,452.44,768.83
+MDAMB231_Control,GAP.c <=> 3PG.c (exch),5000.0,0.0,10000.0
+MDAMB231_Control,3PG.c -> Pyr.c,609.157,452.44,768.83
+MDAMB231_Control,G6P.c -> CO2 + Ru5P.c,82.12,42.77,114.93
+MDAMB231_Control,Ru5P.c <=> R5P.c (net),28.926,15.8,39.87
+MDAMB231_Control,Ru5P.c <=> R5P.c (exch),5000.0,0.0,10000.0
+MDAMB231_Control,Ru5P.c <=> X5P.c (net),53.193,26.96,75.06
+MDAMB231_Control,Ru5P.c <=> X5P.c (exch),5000.0,0.0,10000.0
+MDAMB231_Control,X5P.c + R5P.c <=> GAP.c + S7P.c (net),26.597,13.48,37.53
+MDAMB231_Control,X5P.c + R5P.c <=> GAP.c + S7P.c (exch),10000.0,0.0,10000.0
+MDAMB231_Control,S7P.c + GAP.c <=> E4P.c + F6P.c (net),26.597,13.48,37.53
+MDAMB231_Control,S7P.c + GAP.c <=> E4P.c + F6P.c (exch),2.36,0.0,31.22
+MDAMB231_Control,X5P.c + E4P.c <=> GAP.c + F6P (net),26.597,13.48,37.53
+MDAMB231_Control,X5P.c + E4P.c <=> GAP.c + F6P (exch),0.0,0.0,39.96
+MDAMB231_Control,Pyr.c <=> Lact.c (net),563.768,407.51,723.24
+MDAMB231_Control,Pyr.c <=> Lact.c (exch),5000.0,0.0,10000.0
+MDAMB231_Control,Pyr.c -> CO2 + AcCoA.m,51.947,40.32,66.36
+MDAMB231_Control,AcCoA.m + OAC.m -> Cit.m,51.947,40.32,66.36
+MDAMB231_Control,Cit.m <=> AKG.m + CO2 (net),28.816,18.37,43.1
+MDAMB231_Control,Cit.m <=> AKG.m + CO2 (exch),6.307,4.27,8.98
+MDAMB231_Control,AKG.m -> CO2 + Suc.m,46.494,26.68,73.21
+MDAMB231_Control,Suc.m <=> Fum.m (net),46.494,26.68,73.21
+MDAMB231_Control,Suc.m <=> Fum.m (exch),92.427,43.99,212.9
+MDAMB231_Control,Fum.m <=> Mal.m (net),46.494,26.68,73.21
+MDAMB231_Control,Fum.m <=> Mal.m (exch),5500.0,266.76,10000.0
+MDAMB231_Control,Mal.m <=> OAA.m (net),12.57,9.22,16.0
+MDAMB231_Control,Mal.m <=> OAA.m (exch),353.445,161.88,1000.0
+MDAMB231_Control,Gln.c -> Glu.c,30.163,20.23,43.0
+MDAMB231_Control,Ser.c <=> Pyr.c (net),11.898,5.22,18.51
+MDAMB231_Control,Ser.c <=> Pyr.c (exch),10000.0,0.0,10000.0
+MDAMB231_Control,Gln.ext -> Gln.c,33.269,23.28,46.2
+MDAMB231_Control,Asp.c -> Asp.ext,3.451,2.09,4.81
+MDAMB231_Control,Ser.ext -> Ser.c,16.039,9.41,22.62
+MDAMB231_Control,Ala.c -> Ala.ext,9.989,6.48,13.5
+MDAMB231_Control,Glu.c -> Glu.ext,8.603,5.49,11.72
+MDAMB231_Control,Lact.c -> Lact.ext,563.768,407.51,723.24
+MDAMB231_Control,Glu.c <=> AKG.m (net),-5.34,-15.81,7.66
+MDAMB231_Control,Glu.c <=> AKG.m (exch),314.2,0.0,1000.0
+MDAMB231_Control,Mal.m -> Pyr.c + CO2,33.924,14.38,60.72
+MDAMB231_Control,Cit.m -> OAA.m + AcCoA.c,23.131,19.07,27.23
+MDAMB231_Control,Pyr.c + CO2 -> OAA.m,23.321,13.27,37.66
+MDAMB231_Control,0.95 AcCoA.c + 0.05 DHAP.c -> Lipid,24.348,20.08,28.67
+MDAMB231_Control,Pyr.c + Glu.c <=> Ala.c + AKG.m (net),15.943,12.25,19.64
+MDAMB231_Control,Pyr.c + Glu.c <=> Ala.c + AKG.m (exch),314.2,0.0,1000.0
+MDAMB231_Control,OAA.m + Glu.c <=> Asp.c + AKG.m (net),7.075,5.54,8.61
+MDAMB231_Control,OAA.m + Glu.c <=> Asp.c + AKG.m (exch),314.2,0.0,1000.0
+MDAMB231_Control,R5P.c -> Biomass,25.884,20.82,30.95
+MDAMB231_Control,Lact.c + Lact.tr -> Lact.c + Lact.snk,2.1,0.0,31.21
+MDAMB231_Control,Glu.c <=> AKG.m (total),17.678,,
+MDAMB231_Control,Net CO2 production,219.979,152.69,294.91
+MDAMB231_HighLac,G6P.c <=> F6P.c (net),213.317,164.04,266.24
+MDAMB231_HighLac,G6P.c <=> F6P.c (exch),10000.0,0.0,10000.0
+MDAMB231_HighLac,F6P.c -> FBP.c,247.391,191.86,306.37
+MDAMB231_HighLac,FBP.c <=> DHAP.c + GAP.c (net),247.391,191.86,306.37
+MDAMB231_HighLac,FBP.c <=> DHAP.c + GAP.c (exch),5000.0,0.0,10000.0
+MDAMB231_HighLac,DHAP.c <=> GAP.c (net),246.347,190.85,305.29
+MDAMB231_HighLac,DHAP.c <=> GAP.c (exch),10000.0,1000.0,10000.0
+MDAMB231_HighLac,GAP.c <=> 3PG.c (net),510.774,395.1,632.72
+MDAMB231_HighLac,GAP.c <=> 3PG.c (exch),5000.0,0.0,10000.0
+MDAMB231_HighLac,3PG.c -> Pyr.c,510.774,395.1,632.72
+MDAMB231_HighLac,G6P.c -> CO2 + Ru5P.c,53.47,31.02,74.99
+MDAMB231_HighLac,Ru5P.c <=> R5P.c (net),19.397,11.96,26.58
+MDAMB231_HighLac,Ru5P.c <=> R5P.c (exch),5000.0,0.0,10000.0
+MDAMB231_HighLac,Ru5P.c <=> X5P.c (net),34.074,19.09,48.42
+MDAMB231_HighLac,Ru5P.c <=> X5P.c (exch),5000.0,0.0,10000.0
+MDAMB231_HighLac,X5P.c + R5P.c <=> GAP.c + S7P.c (net),17.037,9.54,24.21
+MDAMB231_HighLac,X5P.c + R5P.c <=> GAP.c + S7P.c (exch),2.15,0.0,10000.0
+MDAMB231_HighLac,S7P.c + GAP.c <=> E4P.c + F6P.c (net),17.037,9.54,24.21
+MDAMB231_HighLac,S7P.c + GAP.c <=> E4P.c + F6P.c (exch),5500.0,0.0,10000.0
+MDAMB231_HighLac,X5P.c + E4P.c <=> GAP.c + F6P (net),17.037,9.54,24.21
+MDAMB231_HighLac,X5P.c + E4P.c <=> GAP.c + F6P (exch),0.791,0.0,24.62
+MDAMB231_HighLac,Pyr.c <=> Lact.c (net),459.32,346.09,578.84
+MDAMB231_HighLac,Pyr.c <=> Lact.c (exch),1000.0,1000.0,10000.0
+MDAMB231_HighLac,Pyr.c -> CO2 + AcCoA.m,84.266,68.37,102.99
+MDAMB231_HighLac,AcCoA.m + OAC.m -> Cit.m,84.266,68.37,102.99
+MDAMB231_HighLac,Cit.m <=> AKG.m + CO2 (net),64.437,49.71,82.34
+MDAMB231_HighLac,Cit.m <=> AKG.m + CO2 (exch),31.16,24.15,39.76
+MDAMB231_HighLac,AKG.m -> CO2 + Suc.m,104.519,79.32,135.31
+MDAMB231_HighLac,Suc.m <=> Fum.m (net),104.519,79.32,135.31
+MDAMB231_HighLac,Suc.m <=> Fum.m (exch),826.4,263.79,10000.0
+MDAMB231_HighLac,Fum.m <=> Mal.m (net),104.519,79.32,135.31
+MDAMB231_HighLac,Fum.m <=> Mal.m (exch),5500.0,668.42,10000.0
+MDAMB231_HighLac,Mal.m <=> OAA.m (net),25.781,19.91,32.28
+MDAMB231_HighLac,Mal.m <=> OAA.m (exch),10000.0,1000.0,10000.0
+MDAMB231_HighLac,Gln.c -> Glu.c,54.444,43.11,68.02
+MDAMB231_HighLac,Ser.c <=> Pyr.c (net),15.336,4.6,26.08
+MDAMB231_HighLac,Ser.c <=> Pyr.c (exch),5084.85,0.0,10000.0
+MDAMB231_HighLac,Gln.ext -> Gln.c,57.59,46.16,71.17
+MDAMB231_HighLac,Asp.c -> Asp.ext,4.643,2.5,6.78
+MDAMB231_HighLac,Ser.ext -> Ser.c,19.531,8.82,30.24
+MDAMB231_HighLac,Ala.c -> Ala.ext,8.262,4.36,12.16
+MDAMB231_HighLac,Glu.c -> Glu.ext,10.428,5.58,15.27
+MDAMB231_HighLac,Lact.c -> Lact.ext,459.32,346.09,578.84
+MDAMB231_HighLac,Glu.c <=> AKG.m (net),17.476,5.55,31.48
+MDAMB231_HighLac,Glu.c <=> AKG.m (exch),366.926,0.0,1000.0
+MDAMB231_HighLac,Mal.m -> Pyr.c + CO2,78.738,55.59,107.5
+MDAMB231_HighLac,Cit.m -> OAA.m + AcCoA.c,19.83,15.75,23.95
+MDAMB231_HighLac,Pyr.c + CO2 -> OAA.m,46.969,34.67,62.74
+MDAMB231_HighLac,0.95 AcCoA.c + 0.05 DHAP.c -> Lipid,20.873,16.58,25.21
+MDAMB231_HighLac,Pyr.c + Glu.c <=> Ala.c + AKG.m (net),14.293,10.22,18.36
+MDAMB231_HighLac,Pyr.c + Glu.c <=> Ala.c + AKG.m (exch),357.26,0.0,1000.0
+MDAMB231_HighLac,OAA.m + Glu.c <=> Asp.c + AKG.m (net),8.314,6.06,10.57
+MDAMB231_HighLac,OAA.m + Glu.c <=> Asp.c + AKG.m (exch),482.0,0.0,1000.0
+MDAMB231_HighLac,R5P.c -> Biomass,26.22,21.15,31.31
+MDAMB231_HighLac,Lact.c + Lact.tr -> Lact.c + Lact.snk,147.176,96.59,216.76
+MDAMB231_HighLac,Glu.c <=> AKG.m (total),40.083,,
+MDAMB231_HighLac,Net CO2 production,338.461,261.22,428.14

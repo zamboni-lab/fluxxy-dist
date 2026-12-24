@@ -1,0 +1,900 @@
+flux_no,reaction,condition,flux,se
+1,Gluc.ext -> G6P.c,P-Mef,226.208,5.856000000000002
+1,Gluc.ext -> G6P.c,P-WT,231.053,5.8472500000000025
+1,Gluc.ext -> G6P.c,P-5SA,255.624,5.851625000000002
+1,Gluc.ext -> G6P.c,Q-Mef,139.482,7.659500000000001
+1,Gluc.ext -> G6P.c,Q-WT,179.042,6.592500000000001
+1,Gluc.ext -> G6P.c,Q-5SA,426.325,7.266000000000005
+2,G6P.c <=> F6P.c,P-Mef,210.57,5.716000000000001
+2,G6P.c <=> F6P.c,P-WT,221.459,5.6406250000000036
+2,G6P.c <=> F6P.c,P-5SA,243.015,5.678312500000002
+2,G6P.c <=> F6P.c,Q-Mef,127.92,9.103750000000002
+2,G6P.c <=> F6P.c,Q-WT,168.398,9.012250000000002
+2,G6P.c <=> F6P.c,Q-5SA,426.325,7.265749999999997
+3,F6P.c <=> FBP.c,P-Mef,216.464,5.734499999999997
+3,F6P.c <=> FBP.c,P-WT,224.227,5.723749999999999
+3,F6P.c <=> FBP.c,P-5SA,246.931,5.729124999999998
+3,F6P.c <=> FBP.c,Q-Mef,135.628,7.551749999999998
+3,F6P.c <=> FBP.c,Q-WT,175.488,6.542999999999999
+3,F6P.c <=> FBP.c,Q-5SA,426.325,7.265749999999997
+4,FBP.c <=> DHAP.c + GAP.c,P-Mef,216.464,5.734499999999997
+4,FBP.c <=> DHAP.c + GAP.c,P-WT,224.227,5.723749999999999
+4,FBP.c <=> DHAP.c + GAP.c,P-5SA,246.931,5.729124999999998
+4,FBP.c <=> DHAP.c + GAP.c,Q-Mef,135.628,7.551749999999998
+4,FBP.c <=> DHAP.c + GAP.c,Q-WT,175.488,6.542999999999999
+4,FBP.c <=> DHAP.c + GAP.c,Q-5SA,426.325,7.265749999999997
+5,DHAP.c <=> GAP.c,P-Mef,215.02,5.735749999999996
+5,DHAP.c <=> GAP.c,P-WT,223.071,5.724999999999998
+5,DHAP.c <=> GAP.c,P-5SA,245.5,5.730374999999997
+5,DHAP.c <=> GAP.c,Q-Mef,135.628,7.5554999999999986
+5,DHAP.c <=> GAP.c,Q-WT,175.486,6.559750000000001
+5,DHAP.c <=> GAP.c,Q-5SA,426.325,7.265749999999997
+6,GAP.c <=> 3PG.c,P-Mef,434.43,11.56025000000001
+6,GAP.c <=> 3PG.c,P-WT,448.682,11.540125000000003
+6,GAP.c <=> 3PG.c,P-5SA,494.389,11.550187500000007
+6,GAP.c <=> 3PG.c,Q-Mef,275.111,14.995249999999992
+6,GAP.c <=> 3PG.c,Q-WT,354.52,12.829750000000004
+6,GAP.c <=> 3PG.c,Q-5SA,852.65,14.531499999999994
+7,3PG.c <=> PEP.c,P-Mef,434.43,11.56025000000001
+7,3PG.c <=> PEP.c,P-WT,448.682,11.540125000000003
+7,3PG.c <=> PEP.c,P-5SA,494.389,11.550187500000007
+7,3PG.c <=> PEP.c,Q-Mef,275.111,14.995249999999992
+7,3PG.c <=> PEP.c,Q-WT,354.52,12.829750000000004
+7,3PG.c <=> PEP.c,Q-5SA,852.65,14.531499999999994
+8,PEP.c -> Pyr.c,P-Mef,441.864,11.899999999999991
+8,PEP.c -> Pyr.c,P-WT,453.892,11.843499999999999
+8,PEP.c -> Pyr.c,P-5SA,498.046,11.871749999999995
+8,PEP.c -> Pyr.c,Q-Mef,379.112,21.48925
+8,PEP.c -> Pyr.c,Q-WT,441.469,17.24000000000001
+8,PEP.c -> Pyr.c,Q-5SA,900.033,18.762
+9,G6P.c -> Ru5P.c + CO2,P-Mef,11.9325,1.8115500000000002
+9,G6P.c -> Ru5P.c + CO2,P-WT,6.62767,1.5728737500000003
+9,G6P.c -> Ru5P.c + CO2,P-5SA,8.93745,1.6922118750000004
+9,G6P.c -> Ru5P.c + CO2,Q-Mef,11.5628,4.5490499975
+9,G6P.c -> Ru5P.c + CO2,Q-WT,10.6394,5.2027249975
+9,G6P.c -> Ru5P.c + CO2,Q-5SA,1e-08,2.6365499975
+10,Ru5P.c <=> X5P.c,P-Mef,5.89372,1.2034375
+10,Ru5P.c <=> X5P.c,P-WT,2.76794,1.0454275
+10,Ru5P.c <=> X5P.c,P-5SA,3.91579,1.1244325
+10,Ru5P.c <=> X5P.c,Q-Mef,7.70851,2.0278425
+10,Ru5P.c <=> X5P.c,Q-WT,7.09037,3.3835764999999998
+10,Ru5P.c <=> X5P.c,Q-5SA,3.69973e-08,1.796595
+11,Ru5P.c <=> R5P.c,P-Mef,2.94686,0.6017175
+11,Ru5P.c <=> R5P.c,P-WT,1.38397,0.52271375
+11,Ru5P.c <=> R5P.c,P-5SA,1.95789,0.562215625
+11,Ru5P.c <=> R5P.c,Q-Mef,3.85426,1.0139225
+11,Ru5P.c <=> R5P.c,Q-WT,3.54519,1.6917933
+11,Ru5P.c <=> R5P.c,Q-5SA,1.84987e-08,0.89829625
+12,X5P.c <=> E-C2.c + GAP.c,P-Mef,5.89372,1.2034375
+12,X5P.c <=> E-C2.c + GAP.c,P-WT,2.76794,1.0454275
+12,X5P.c <=> E-C2.c + GAP.c,P-5SA,3.91579,1.1244325
+12,X5P.c <=> E-C2.c + GAP.c,Q-Mef,7.70851,2.0278425
+12,X5P.c <=> E-C2.c + GAP.c,Q-WT,7.09037,3.3835764999999998
+12,X5P.c <=> E-C2.c + GAP.c,Q-5SA,3.69973e-08,1.796595
+13,F6P.c <=> E-C2.c + E4P.c,P-Mef,-2.94686,0.6017175
+13,F6P.c <=> E-C2.c + E4P.c,P-WT,-1.38397,0.52271375
+13,F6P.c <=> E-C2.c + E4P.c,P-5SA,-1.95789,0.562215625
+13,F6P.c <=> E-C2.c + E4P.c,Q-Mef,-3.85426,1.0139225
+13,F6P.c <=> E-C2.c + E4P.c,Q-WT,-3.54519,1.6917933
+13,F6P.c <=> E-C2.c + E4P.c,Q-5SA,-1.84987e-08,0.89829625
+14,S7P.c <=> E-C2.c + R5P.c,P-Mef,-2.94686,0.6017175
+14,S7P.c <=> E-C2.c + R5P.c,P-WT,-1.38397,0.52271375
+14,S7P.c <=> E-C2.c + R5P.c,P-5SA,-1.95789,0.562215625
+14,S7P.c <=> E-C2.c + R5P.c,Q-Mef,-3.85426,1.0139225
+14,S7P.c <=> E-C2.c + R5P.c,Q-WT,-3.54519,1.6917933
+14,S7P.c <=> E-C2.c + R5P.c,Q-5SA,-1.84987e-08,0.89829625
+15,F6P.c <=> E-C3.c + GAP.c,P-Mef,-2.94686,0.6017175
+15,F6P.c <=> E-C3.c + GAP.c,P-WT,-1.38397,0.52271375
+15,F6P.c <=> E-C3.c + GAP.c,P-5SA,-1.95789,0.562215625
+15,F6P.c <=> E-C3.c + GAP.c,Q-Mef,-3.85426,1.0139225
+15,F6P.c <=> E-C3.c + GAP.c,Q-WT,-3.54519,1.6917933
+15,F6P.c <=> E-C3.c + GAP.c,Q-5SA,-1.84987e-08,0.89829625
+16,S7P.c <=> E-C3.c + E4P.c,P-Mef,2.94686,0.6017175
+16,S7P.c <=> E-C3.c + E4P.c,P-WT,1.38397,0.52271375
+16,S7P.c <=> E-C3.c + E4P.c,P-5SA,1.95789,0.562215625
+16,S7P.c <=> E-C3.c + E4P.c,Q-Mef,3.85426,1.0139225
+16,S7P.c <=> E-C3.c + E4P.c,Q-WT,3.54519,1.6917933
+16,S7P.c <=> E-C3.c + E4P.c,Q-5SA,1.84987e-08,0.89829625
+17,Pyr.c <=> Lact.c,P-Mef,352.375,11.918500000000009
+17,Pyr.c <=> Lact.c,P-WT,393.794,11.866875000000007
+17,Pyr.c <=> Lact.c,P-5SA,439.681,11.892687500000008
+17,Pyr.c <=> Lact.c,Q-Mef,71.1895,12.476600000000001
+17,Pyr.c <=> Lact.c,Q-WT,124.219,11.863500000000002
+17,Pyr.c <=> Lact.c,Q-5SA,477.937,12.742499999999993
+18,Pyr.c -> Pyr.m,P-Mef,59.8283,4.058699999999998
+18,Pyr.c -> Pyr.m,P-WT,44.0651,3.8625999999999996
+18,Pyr.c -> Pyr.m,P-5SA,41.36,3.960649999999999
+18,Pyr.c -> Pyr.m,Q-Mef,256.846,19.18875
+18,Pyr.c -> Pyr.m,Q-WT,256.473,14.713249999999995
+18,Pyr.c -> Pyr.m,Q-5SA,419.543,17.5355
+19,Pyr.m -> AcCoA.m + CO2,P-Mef,54.3728,3.3831749999999996
+19,Pyr.m -> AcCoA.m + CO2,P-WT,39.8931,3.293237499999999
+19,Pyr.m -> AcCoA.m + CO2,P-5SA,37.173,3.3382062499999994
+19,Pyr.m -> AcCoA.m + CO2,Q-Mef,185.283,15.055750000000003
+19,Pyr.m -> AcCoA.m + CO2,Q-WT,209.684,12.540500000000002
+19,Pyr.m -> AcCoA.m + CO2,Q-5SA,368.437,16.268249999999995
+20,AcCoA.m + OAC.m -> Cit.m,P-Mef,60.5076,3.697750000000001
+20,AcCoA.m + OAC.m -> Cit.m,P-WT,45.5599,3.453575
+20,AcCoA.m + OAC.m -> Cit.m,P-5SA,42.8124,3.5756625000000004
+20,AcCoA.m + OAC.m -> Cit.m,Q-Mef,260.044,11.676750000000006
+20,AcCoA.m + OAC.m -> Cit.m,Q-WT,282.71,13.5445
+20,AcCoA.m + OAC.m -> Cit.m,Q-5SA,427.406,15.930250000000001
+21,Cit.m <=> AKG.m + CO2,P-Mef,37.4732,3.0939749999999995
+21,Cit.m <=> AKG.m + CO2,P-WT,27.1062,3.3236249999999994
+21,Cit.m <=> AKG.m + CO2,P-5SA,17.5767,3.208799999999999
+21,Cit.m <=> AKG.m + CO2,Q-Mef,260.044,11.676750000000006
+21,Cit.m <=> AKG.m + CO2,Q-WT,282.71,13.524749999999997
+21,Cit.m <=> AKG.m + CO2,Q-5SA,427.406,15.930250000000001
+22,AKG.m -> Suc.m + CO2,P-Mef,62.2343,6.251575000000001
+22,AKG.m -> Suc.m + CO2,P-WT,60.7983,5.876850000000001
+22,AKG.m -> Suc.m + CO2,P-5SA,52.7373,6.064212500000001
+22,AKG.m -> Suc.m + CO2,Q-Mef,275.112,14.780749999999998
+22,AKG.m -> Suc.m + CO2,Q-WT,299.054,16.846000000000004
+22,AKG.m -> Suc.m + CO2,Q-5SA,486.419,19.16574999999999
+23,Suc.m <=> Fum.m,P-Mef,62.2343,6.251575000000001
+23,Suc.m <=> Fum.m,P-WT,60.7983,5.876850000000001
+23,Suc.m <=> Fum.m,P-5SA,52.7373,6.064212500000001
+23,Suc.m <=> Fum.m,Q-Mef,275.112,14.780749999999998
+23,Suc.m <=> Fum.m,Q-WT,299.054,16.846000000000004
+23,Suc.m <=> Fum.m,Q-5SA,486.419,19.16574999999999
+24,Fum.m <=> Mal.m,P-Mef,62.2343,6.251575000000001
+24,Fum.m <=> Mal.m,P-WT,60.7983,5.876850000000001
+24,Fum.m <=> Mal.m,P-5SA,52.7373,6.064212500000001
+24,Fum.m <=> Mal.m,Q-Mef,275.112,14.780749999999998
+24,Fum.m <=> Mal.m,Q-WT,299.054,16.846000000000004
+24,Fum.m <=> Mal.m,Q-5SA,486.419,19.16574999999999
+25,Mal.m <=> OAC.m,P-Mef,54.4141,3.4086499999999997
+25,Mal.m <=> OAC.m,P-WT,41.3879,3.181024999999999
+25,Mal.m <=> OAC.m,P-5SA,38.6254,3.2948374999999994
+25,Mal.m <=> OAC.m,Q-Mef,158.459,7.85125
+25,Mal.m <=> OAC.m,Q-WT,218.245,10.728499999999997
+25,Mal.m <=> OAC.m,Q-5SA,333.402,12.347999999999999
+26,Mal.m > Pyr.m + CO2,P-Mef,0.638128,0.4896049975
+26,Mal.m > Pyr.m + CO2,P-WT,6.09531e-07,0.5141824975
+26,Mal.m > Pyr.m + CO2,P-5SA,3.92549e-05,0.5018937475
+26,Mal.m > Pyr.m + CO2,Q-Mef,30.0206,4.701174999999999
+26,Mal.m > Pyr.m + CO2,Q-WT,17.6748,5.0792625000000005
+26,Mal.m > Pyr.m + CO2,Q-5SA,42.8984,7.211150000000001
+27,Mal.c -> Pyr.c + CO2,P-Mef,31.5742,5.294899999999999
+27,Mal.c -> Pyr.c + CO2,P-WT,34.2621,5.2313125
+27,Mal.c -> Pyr.c + CO2,P-5SA,35.2815,5.26310625
+27,Mal.c -> Pyr.c + CO2,Q-Mef,1e-08,0.8094224975000001
+27,Mal.c -> Pyr.c + CO2,Q-WT,1e-08,2.2000499975
+27,Mal.c -> Pyr.c + CO2,Q-5SA,95.184,12.166975
+28,OAC.c -> PEP.c + CO2,P-Mef,7.43343,1.8799674999999998
+28,OAC.c -> PEP.c + CO2,P-WT,5.21022,1.7081674999999998
+28,OAC.c -> PEP.c + CO2,P-5SA,3.6571,1.7940674999999997
+28,OAC.c -> PEP.c + CO2,Q-Mef,104.001,8.595725000000002
+28,OAC.c -> PEP.c + CO2,Q-WT,86.9499,8.125725
+28,OAC.c -> PEP.c + CO2,Q-5SA,47.3831,9.506
+29,Pyr.m + CO2 -> OAC.m,P-Mef,6.09357,0.6547925000000001
+29,Pyr.m + CO2 -> OAC.m,P-WT,4.17192,0.5673525000000001
+29,Pyr.m + CO2 -> OAC.m,P-5SA,4.18699,0.6110725000000001
+29,Pyr.m + CO2 -> OAC.m,Q-Mef,101.584,6.535499999999999
+29,Pyr.m + CO2 -> OAC.m,Q-WT,64.4645,5.1875
+29,Pyr.m + CO2 -> OAC.m,Q-5SA,94.0044,6.359850000000002
+30,Mal.c <=> Mal.m,P-Mef,-7.18206,5.1436525
+30,Mal.c <=> Mal.m,P-WT,-19.4104,4.89000625
+30,Mal.c <=> Mal.m,P-5SA,-14.1119,5.016829375
+30,Mal.c <=> Mal.m,Q-Mef,-86.6319,8.763824999999997
+30,Mal.c <=> Mal.m,Q-WT,-63.134,8.269599999999999
+30,Mal.c <=> Mal.m,Q-5SA,-110.119,8.388074999999997
+31,Mal.c <=> OAC.c,P-Mef,-24.3921,2.4099000000000004
+31,Mal.c <=> OAC.c,P-WT,-14.8517,2.2551125
+31,Mal.c <=> OAC.c,P-5SA,-21.1696,2.3325062500000002
+31,Mal.c <=> OAC.c,Q-Mef,86.6319,8.765225000000001
+31,Mal.c <=> OAC.c,Q-WT,63.134,8.269599999999999
+31,Mal.c <=> OAC.c,Q-5SA,14.9352,9.7623675
+32,Mal.c <=> Fum.c,P-Mef,0.0,0.0
+32,Mal.c <=> Fum.c,P-WT,0.0,0.0
+32,Mal.c <=> Fum.c,P-5SA,0.0,0.0
+32,Mal.c <=> Fum.c,Q-Mef,0.0,0.0
+32,Mal.c <=> Fum.c,Q-WT,0.0,0.0
+32,Mal.c <=> Fum.c,Q-5SA,0.0,0.0
+33,Cit.m -> Cit.c,P-Mef,23.0344,3.80475
+33,Cit.m -> Cit.c,P-WT,18.4537,3.69977625
+33,Cit.m -> Cit.c,P-5SA,25.2357,3.752263125
+33,Cit.m -> Cit.c,Q-Mef,9.99955e-09,0.3151899975001125
+33,Cit.m -> Cit.c,Q-WT,9.99943e-09,0.462067497500155
+33,Cit.m -> Cit.c,Q-5SA,2.31388e-06,0.322999997499975
+34,AKG.c + CO2 -> Cit.c,P-Mef,13.5696,3.4528575
+34,AKG.c + CO2 -> Cit.c,P-WT,5.43436,3.25727
+34,AKG.c + CO2 -> Cit.c,P-5SA,4.32588,3.3550637500000002
+34,AKG.c + CO2 -> Cit.c,Q-Mef,17.3691,1.3231749999999995
+34,AKG.c + CO2 -> Cit.c,Q-WT,23.8219,1.3069749999999996
+34,AKG.c + CO2 -> Cit.c,Q-5SA,32.4479,0.9097749999999998
+35,Cit.c -> AcCoA.c + OAC.c,P-Mef,36.604,1.4599250000000001
+35,Cit.c -> AcCoA.c + OAC.c,P-WT,23.8881,1.459625
+35,Cit.c -> AcCoA.c + OAC.c,P-5SA,29.5616,1.459775
+35,Cit.c -> AcCoA.c + OAC.c,Q-Mef,17.3691,1.3231749999999995
+35,Cit.c -> AcCoA.c + OAC.c,Q-WT,23.8219,1.2995999999999999
+35,Cit.c -> AcCoA.c + OAC.c,Q-5SA,32.4479,1.3676499999999994
+36,AcCoA.c -> FA.c,P-Mef,36.604,1.4599250000000001
+36,AcCoA.c -> FA.c,P-WT,23.8881,1.459625
+36,AcCoA.c -> FA.c,P-5SA,29.5616,1.459775
+36,AcCoA.c -> FA.c,Q-Mef,17.3691,1.3231749999999995
+36,AcCoA.c -> FA.c,Q-WT,23.8219,1.2995999999999999
+36,AcCoA.c -> FA.c,Q-5SA,32.4479,1.3676499999999994
+37,DHAP.c <=> Glyc3P.c,P-Mef,1.44376,0.054820000000000035
+37,DHAP.c <=> Glyc3P.c,P-WT,1.15604,0.054783750000000006
+37,DHAP.c <=> Glyc3P.c,P-5SA,1.4306,0.05480187500000002
+37,DHAP.c <=> Glyc3P.c,Q-Mef,-2.4295e-08,0.02769000607375
+37,DHAP.c <=> Glyc3P.c,Q-WT,0.00180437,0.02766974997175
+37,DHAP.c <=> Glyc3P.c,Q-5SA,-2.1244e-08,0.027237255311000002
+38,Gln.c <=> Glu.c,P-Mef,57.6181,3.9391250000000007
+38,Gln.c <=> Glu.c,P-WT,55.6589,3.7787875
+38,Gln.c <=> Glu.c,P-5SA,56.6211,3.8589562500000003
+38,Gln.c <=> Glu.c,Q-Mef,76.3546,3.916274999999999
+38,Gln.c <=> Glu.c,Q-WT,94.5738,4.265149999999998
+38,Gln.c <=> Glu.c,Q-5SA,148.568,4.0702500000000015
+39,Glu.c <=> Glu.m,P-Mef,24.761,4.2112
+39,Glu.c <=> Glu.m,P-WT,33.6922,3.6669249999999995
+39,Glu.c <=> Glu.m,P-5SA,35.1607,3.9390624999999995
+39,Glu.c <=> Glu.m,Q-Mef,15.0682,4.297095
+39,Glu.c <=> Glu.m,Q-WT,16.3443,4.782545000000001
+39,Glu.c <=> Glu.m,Q-5SA,59.0131,2.826174999999999
+40,Glu.c <=> Pro.c,P-Mef,15.0073,2.33765
+40,Glu.c <=> Pro.c,P-WT,13.1052,2.3193875000000004
+40,Glu.c <=> Pro.c,P-5SA,12.8934,2.32851875
+40,Glu.c <=> Pro.c,Q-Mef,43.9174,2.36895
+40,Glu.c <=> Pro.c,Q-WT,54.4023,2.3577250000000003
+40,Glu.c <=> Pro.c,Q-5SA,57.1074,2.3674
+41,AKG.c <=> Glu.c,P-Mef,-13.5696,3.4528575
+41,AKG.c <=> Glu.c,P-WT,-5.43436,3.25727
+41,AKG.c <=> Glu.c,P-5SA,-4.32588,3.3550637500000002
+41,AKG.c <=> Glu.c,Q-Mef,-17.3691,1.3231749999999995
+41,AKG.c <=> Glu.c,Q-WT,-23.8219,1.3069749999999996
+41,AKG.c <=> Glu.c,Q-5SA,-32.4479,0.9097749999999998
+42,AKG.m <=> Glu.m,P-Mef,-24.761,4.2112
+42,AKG.m <=> Glu.m,P-WT,-33.6922,3.6669249999999995
+42,AKG.m <=> Glu.m,P-5SA,-35.1607,3.9390624999999995
+42,AKG.m <=> Glu.m,Q-Mef,-15.0682,4.297095
+42,AKG.m <=> Glu.m,Q-WT,-16.3443,4.782545000000001
+42,AKG.m <=> Glu.m,Q-5SA,-59.0131,2.826174999999999
+43,Asp.c <=> OAC.c,P-Mef,-4.77848,0.181435
+43,Asp.c <=> OAC.c,P-WT,-3.82618,0.18131875000000003
+43,Asp.c <=> OAC.c,P-5SA,-4.73491,0.18137687500000002
+43,Asp.c <=> OAC.c,Q-Mef,8.041e-08,0.0916465201025
+43,Asp.c <=> OAC.c,Q-WT,-0.005972,0.0915797499065
+43,Asp.c <=> OAC.c,Q-5SA,7.0312e-08,0.090148267578
+44,Asp.m <=> OAC.m,P-Mef,0.0,0.0
+44,Asp.m <=> OAC.m,P-WT,0.0,0.0
+44,Asp.m <=> OAC.m,P-5SA,0.0,0.0
+44,Asp.m <=> OAC.m,Q-Mef,0.0,0.0
+44,Asp.m <=> OAC.m,Q-WT,0.0,0.0
+44,Asp.m <=> OAC.m,Q-5SA,0.0,0.0
+45,Pyr.c <=> Ala.c,P-Mef,34.6646,1.9652499999999993
+45,Pyr.c <=> Ala.c,P-WT,28.1191,1.9650999999999992
+45,Pyr.c <=> Ala.c,P-5SA,28.7095,1.9651749999999992
+45,Pyr.c <=> Ala.c,Q-Mef,41.7605,1.9674750000000003
+45,Pyr.c <=> Ala.c,Q-WT,48.0119,1.95505
+45,Pyr.c <=> Ala.c,Q-5SA,74.1802,1.9555250000000015
+46,Pyr.m <=> Ala.m,P-Mef,0.0,0.0
+46,Pyr.m <=> Ala.m,P-WT,0.0,0.0
+46,Pyr.m <=> Ala.m,P-5SA,0.0,0.0
+46,Pyr.m <=> Ala.m,Q-Mef,0.0,0.0
+46,Pyr.m <=> Ala.m,Q-WT,0.0,0.0
+46,Pyr.m <=> Ala.m,Q-5SA,0.0,0.0
+47,Gln.ext -> Gln.c,P-Mef,62.7544,3.9320499999999985
+47,Gln.ext -> Gln.c,P-WT,59.7716,3.781624999999999
+47,Gln.ext -> Gln.c,P-5SA,61.7105,3.856837499999999
+47,Gln.ext -> Gln.c,Q-Mef,76.3546,3.9151500000000006
+47,Gln.ext -> Gln.c,Q-WT,94.5802,4.270825000000002
+47,Gln.ext -> Gln.c,Q-5SA,148.568,4.0702500000000015
+48,Lact.c -> Lact.ext,P-Mef,352.375,11.918500000000009
+48,Lact.c -> Lact.ext,P-WT,393.794,11.866875000000007
+48,Lact.c -> Lact.ext,P-5SA,439.681,11.892687500000008
+48,Lact.c -> Lact.ext,Q-Mef,71.1895,12.476600000000001
+48,Lact.c -> Lact.ext,Q-WT,124.219,11.863500000000002
+48,Lact.c -> Lact.ext,Q-5SA,477.937,12.742499999999993
+49,Pro.c -> Pro.ext,P-Mef,10.8421,2.3389049999999996
+49,Pro.c -> Pro.ext,P-WT,9.77008,2.3192724999999994
+49,Pro.c -> Pro.ext,P-5SA,8.76614,2.3290887499999995
+49,Pro.c -> Pro.ext,Q-Mef,43.9174,2.3667499999999997
+49,Pro.c -> Pro.ext,Q-WT,54.3971,2.355075000000001
+49,Pro.c -> Pro.ext,Q-5SA,57.1074,2.3668250000000004
+50,Ala.c -> Ala.ext,P-Mef,26.692,1.9434250000000004
+50,Ala.c -> Ala.ext,P-WT,21.7353,1.9433750000000005
+50,Ala.c -> Ala.ext,P-5SA,20.8095,1.9434000000000005
+50,Ala.c -> Ala.ext,Q-Mef,41.7605,1.955499999999999
+50,Ala.c -> Ala.ext,Q-WT,48.0019,1.9433500000000006
+50,Ala.c -> Ala.ext,Q-5SA,74.1802,1.9454750000000018
+51,Pyr.c -> Pyr.ext,P-Mef,26.5703,1.9434499999999995
+51,Pyr.c -> Pyr.ext,P-WT,22.1759,1.9433875
+51,Pyr.c -> Pyr.ext,P-5SA,23.5773,1.9434187499999998
+51,Pyr.c -> Pyr.ext,Q-Mef,9.31548,1.9554925
+51,Pyr.c -> Pyr.ext,Q-WT,12.7653,1.9433500000000001
+51,Pyr.c -> Pyr.ext,Q-5SA,23.557,1.945475
+52,FA.c -> FA.other,P-Mef,6.77047,1.8497700000000001
+52,FA.c -> FA.other,P-WT,9.99947e-11,1.8499885000000003
+52,FA.c -> FA.other,P-5SA,1.47e-07,1.8498792500000003
+52,FA.c -> FA.other,Q-Mef,17.3691,1.3231249999999997
+52,FA.c -> FA.other,Q-WT,23.7846,1.516
+52,FA.c -> FA.other,Q-5SA,32.4479,1.3676499999999994
+53,CO2 -> CO2.ext,P-Mef,185.995,14.606250000000003
+53,CO2 -> CO2.ext,P-WT,164.291,13.677499999999998
+53,CO2 -> CO2.ext,P-5SA,146.85,14.141875
+53,CO2 -> CO2.ext,Q-Mef,747.069,42.77175
+53,CO2 -> CO2.ext,Q-WT,818.425,42.29524999999998
+53,CO2 -> CO2.ext,Q-5SA,1341.28,54.06999999999999
+54,AcCoA.M0 -> AcCoA.m,P-Mef,6.13481,0.9174975000000001
+54,AcCoA.M0 -> AcCoA.m,P-WT,5.66672,0.56965074875
+54,AcCoA.M0 -> AcCoA.m,P-5SA,5.63933,0.743574124375
+54,AcCoA.M0 -> AcCoA.m,Q-Mef,74.761,10.352699999999999
+54,AcCoA.M0 -> AcCoA.m,Q-WT,73.0261,8.10555
+54,AcCoA.M0 -> AcCoA.m,Q-5SA,58.9693,6.833675000000001
+55,Glu.M0 + Glu.c -> Glu.c + Glu.snk,P-Mef,1e-08,0.5717749975
+55,Glu.M0 + Glu.c -> Glu.c + Glu.snk,P-WT,4.31764e-12,0.3309848725
+55,Glu.M0 + Glu.c -> Glu.c + Glu.snk,P-5SA,1.49729e-08,0.45137993500000007
+55,Glu.M0 + Glu.c -> Glu.c + Glu.snk,Q-Mef,1e-08,2.0945799975
+55,Glu.M0 + Glu.c -> Glu.c + Glu.snk,Q-WT,1e-08,1.4449199975
+55,Glu.M0 + Glu.c -> Glu.c + Glu.snk,Q-5SA,23.6493,9.6584999975
+56,Asp.M0 + Asp.c -> Asp.c + Asp.snk,P-Mef,6.80864,2.133525
+56,Asp.M0 + Asp.c -> Asp.c + Asp.snk,P-WT,2.15113,1.68961625
+56,Asp.M0 + Asp.c -> Asp.c + Asp.snk,P-5SA,1.42098,1.911570625
+56,Asp.M0 + Asp.c -> Asp.c + Asp.snk,Q-Mef,1e-08,2.5517499975
+56,Asp.M0 + Asp.c -> Asp.c + Asp.snk,Q-WT,46.2093,11.921425000000003
+56,Asp.M0 + Asp.c -> Asp.c + Asp.snk,Q-5SA,27.2157,11.062349999999999
+57,Pyr.M0 + Pyr.c -> Pyr.c + Pyr.snk,P-Mef,2.86195e-07,3.7367749975
+57,Pyr.M0 + Pyr.c -> Pyr.c + Pyr.snk,P-WT,2.75421e-06,2.7579324975
+57,Pyr.M0 + Pyr.c -> Pyr.c + Pyr.snk,P-5SA,7.55587,3.2473537475
+57,Pyr.M0 + Pyr.c -> Pyr.c + Pyr.snk,Q-Mef,49.3994,14.9543999975
+57,Pyr.M0 + Pyr.c -> Pyr.c + Pyr.snk,Q-WT,4.73829e-08,10.6420499975
+57,Pyr.M0 + Pyr.c -> Pyr.c + Pyr.snk,Q-5SA,9.99999e-09,13.641399997500004
+59,Glu.c -> Glu.data,P-Mef,52.2312,23.228499997500002
+59,Glu.c -> Glu.data,P-WT,86.09509022213324,17.367649997500003
+59,Glu.c -> Glu.data,P-5SA,100.0,20.298074997500002
+59,Glu.c -> Glu.data,Q-Mef,1e-08,0.5892874975
+59,Glu.c -> Glu.data,Q-WT,1e-08,1.7307124975000001
+59,Glu.c -> Glu.data,Q-5SA,1e-08,0.6629349975000001
+60,Glu.m -> Glu.data,P-Mef,47.7688,23.24796
+60,Glu.m -> Glu.data,P-WT,13.904909777866763,17.3894675
+60,Glu.m -> Glu.data,P-5SA,8.75072e-07,20.31871375
+60,Glu.m -> Glu.data,Q-Mef,100.0,0.6027249999999995
+60,Glu.m -> Glu.data,Q-WT,100.0,1.718124999999997
+60,Glu.m -> Glu.data,Q-5SA,100.0,0.6744500000000002
+61,Asp.c -> Asp.data,P-Mef,4.42485,3.732615
+61,Asp.c -> Asp.data,P-WT,55.16402460005524,5.1053862500000005
+61,Asp.c -> Asp.data,P-5SA,82.3813,4.419000625000001
+61,Asp.c -> Asp.data,Q-Mef,85.307,7.513824999999997
+61,Asp.c -> Asp.data,Q-WT,50.2265,12.077975000000002
+61,Asp.c -> Asp.data,Q-5SA,95.1286,9.2159
+62,Asp.m -> Asp.data,P-Mef,95.5751,3.714925000000001
+62,Asp.m -> Asp.data,P-WT,44.83597539994476,5.09665
+62,Asp.m -> Asp.data,P-5SA,17.6187,4.405787500000001
+62,Asp.m -> Asp.data,Q-Mef,14.693,7.4978249974999995
+62,Asp.m -> Asp.data,Q-WT,49.7735,12.07795
+62,Asp.m -> Asp.data,Q-5SA,4.8714,9.1913749975
+63,Cit.c -> Cit.data,P-Mef,1e-08,3.0446749974999996
+63,Cit.c -> Cit.data,P-WT,1.4311317739153023e-09,2.8555874974999997
+63,Cit.c -> Cit.data,P-5SA,2.54524e-05,2.9501312475
+63,Cit.c -> Cit.data,Q-Mef,1e-08,3.3962249974999996
+63,Cit.c -> Cit.data,Q-WT,1e-08,2.9181999975
+63,Cit.c -> Cit.data,Q-5SA,1e-08,0.8226399975
+64,Cit.m -> Cit.data,P-Mef,100.0,2.9955
+64,Cit.m -> Cit.data,P-WT,99.99999999856887,2.8058125
+64,Cit.m -> Cit.data,P-5SA,100.0,2.90065625
+64,Cit.m -> Cit.data,Q-Mef,100.0,3.344224999999998
+64,Cit.m -> Cit.data,Q-WT,100.0,2.8817249999999994
+64,Cit.m -> Cit.data,Q-5SA,100.0,0.8297249999999998
+65,Mal.c -> Mal.data,P-Mef,1e-08,0.6022024975
+65,Mal.c -> Mal.data,P-WT,2.367844646605962e-12,0.6944399975
+65,Mal.c -> Mal.data,P-5SA,1e-08,0.6483212475
+65,Mal.c -> Mal.data,Q-Mef,62.7077,12.423150000000001
+65,Mal.c -> Mal.data,Q-WT,2.89724,6.7685499975
+65,Mal.c -> Mal.data,Q-5SA,52.9256,18.404999999999998
+66,Mal.m -> Mal.data,P-Mef,100.0,0.6151499999999999
+66,Mal.m -> Mal.data,P-WT,99.99999999999763,0.7081374999999994
+66,Mal.m -> Mal.data,P-5SA,100.0,0.6616437499999996
+66,Mal.m -> Mal.data,Q-Mef,37.2923,12.423210000000001
+66,Mal.m -> Mal.data,Q-WT,97.1028,6.7928
+66,Mal.m -> Mal.data,Q-5SA,47.0743,18.4050875
+67,Pyr.c -> Pyr.data,P-Mef,1e-08,25.0229999975
+67,Pyr.c -> Pyr.data,P-WT,5.476657655864171,25.023249997500002
+67,Pyr.c -> Pyr.data,P-5SA,0.0342955,25.023124997500002
+67,Pyr.c -> Pyr.data,Q-Mef,87.2632,11.9702
+67,Pyr.c -> Pyr.data,Q-WT,76.5915,22.708617500000003
+67,Pyr.c -> Pyr.data,Q-5SA,94.8914,9.785974999999999
+68,Pyr.m -> Pyr.data,P-Mef,100.0,25.0242499975
+68,Pyr.m -> Pyr.data,P-WT,94.52334234413583,25.0242499975
+68,Pyr.m -> Pyr.data,P-5SA,99.9658,25.0242499975
+68,Pyr.m -> Pyr.data,Q-Mef,12.7368,11.9476999975
+68,Pyr.m -> Pyr.data,Q-WT,23.4085,22.6860999975
+68,Pyr.m -> Pyr.data,Q-5SA,5.10857,9.761749997499999
+69,Ala.c -> Ala.data,P-Mef,1e-08,25.0159999975
+69,Ala.c -> Ala.data,P-WT,94.46602295580571,25.020124997499998
+69,Ala.c -> Ala.data,P-5SA,0.000854217,25.018062497499997
+69,Ala.c -> Ala.data,Q-Mef,87.4204,8.864574999999999
+69,Ala.c -> Ala.data,Q-WT,68.1986,18.608224999999997
+69,Ala.c -> Ala.data,Q-5SA,66.3783,11.205274999999999
+70,Ala.m -> Ala.data,P-Mef,100.0,25.0242499975
+70,Ala.m -> Ala.data,P-WT,5.5339770441942875,25.0203749975
+70,Ala.m -> Ala.data,P-5SA,99.9992,25.0223124975
+70,Ala.m -> Ala.data,Q-Mef,12.5796,8.8433249975
+70,Ala.m -> Ala.data,Q-WT,31.8014,18.593449997500002
+70,Ala.m -> Ala.data,Q-5SA,33.6217,11.205264999999999
+71,Fum.c -> Fum.data,P-Mef,51.4071,10.650025
+71,Fum.c -> Fum.data,P-WT,63.00405486083533,9.622287499999999
+71,Fum.c -> Fum.data,P-5SA,99.9941,10.136156249999999
+71,Fum.c -> Fum.data,Q-Mef,89.9191,5.27195
+71,Fum.c -> Fum.data,Q-WT,89.7917,6.32535
+71,Fum.c -> Fum.data,Q-5SA,99.7166,3.483774999999998
+72,Fum.m -> Fum.data,P-Mef,48.5929,10.650025000000001
+72,Fum.m -> Fum.data,P-WT,36.99594513916467,9.622275000000002
+72,Fum.m -> Fum.data,P-5SA,0.00593234,10.13615
+72,Fum.m -> Fum.data,Q-Mef,10.0809,5.2531499975
+72,Fum.m -> Fum.data,Q-WT,10.2083,6.305799997499999
+72,Fum.m -> Fum.data,Q-5SA,0.283404,3.4594249974999998
+73,AKG.c -> AKG.data,P-Mef,77.1796,10.619425
+73,AKG.c -> AKG.data,P-WT,87.63561792057396,9.046724999999999
+73,AKG.c -> AKG.data,P-5SA,84.7622,9.833075
+73,AKG.c -> AKG.data,Q-Mef,31.9496,6.3782000000000005
+73,AKG.c -> AKG.data,Q-WT,65.3073,13.065299999999999
+73,AKG.c -> AKG.data,Q-5SA,30.6933,7.578525000000001
+74,AKG.m -> AKG.data,P-Mef,22.8204,10.6127499975
+74,AKG.m -> AKG.data,P-WT,12.364382079426036,9.04341249875
+74,AKG.m -> AKG.data,P-5SA,15.2379,9.828081248124999
+74,AKG.m -> AKG.data,Q-Mef,68.0504,6.378374999999998
+74,AKG.m -> AKG.data,Q-WT,34.6927,13.065327499999999
+74,AKG.m -> AKG.data,Q-5SA,69.3066,7.5786999999999995
+75,0.0624 Ala.c + 0.0392 Arg.c + … -> Biomass,P-Mef,127.767,4.8509999999999955
+75,0.0624 Ala.c + 0.0392 Arg.c + … -> Biomass,P-WT,102.304,4.848012499999998
+75,0.0624 Ala.c + 0.0392 Arg.c + … -> Biomass,P-5SA,126.602,4.849506249999997
+75,0.0624 Ala.c + 0.0392 Arg.c + … -> Biomass,Q-Mef,-2.15e-06,2.4504405375
+75,0.0624 Ala.c + 0.0392 Arg.c + … -> Biomass,Q-WT,0.159679,2.4486549975
+75,0.0624 Ala.c + 0.0392 Arg.c + … -> Biomass,Q-5SA,-1.88e-06,2.4103829699999997
+3,F6P.c <=> FBP.c,P-Mef,0.813478,
+3,F6P.c <=> FBP.c,P-WT,1.36338,
+3,F6P.c <=> FBP.c,P-5SA,16.7462,
+3,F6P.c <=> FBP.c,Q-Mef,13.09,
+3,F6P.c <=> FBP.c,Q-WT,15.725,
+3,F6P.c <=> FBP.c,Q-5SA,16.03,
+4,FBP.c <=> DHAP.c + GAP.c,P-Mef,3.38127e-07,
+4,FBP.c <=> DHAP.c + GAP.c,P-WT,0.690468,
+4,FBP.c <=> DHAP.c + GAP.c,P-5SA,16.2837,
+4,FBP.c <=> DHAP.c + GAP.c,Q-Mef,18.21,
+4,FBP.c <=> DHAP.c + GAP.c,Q-WT,20.236,
+4,FBP.c <=> DHAP.c + GAP.c,Q-5SA,19.74,
+12,X5P.c <=> E-C2.c + GAP.c,P-Mef,4.5999,
+12,X5P.c <=> E-C2.c + GAP.c,P-WT,6.19666e-08,
+12,X5P.c <=> E-C2.c + GAP.c,P-5SA,14.2586,
+12,X5P.c <=> E-C2.c + GAP.c,Q-Mef,1e-08,
+12,X5P.c <=> E-C2.c + GAP.c,Q-WT,28.9708,
+12,X5P.c <=> E-C2.c + GAP.c,Q-5SA,21.9731,
+13,F6P.c <=> E-C2.c + E4P.c,P-Mef,-1.7947e-10,1.0921825000448675
+13,F6P.c <=> E-C2.c + E4P.c,P-WT,1.00004e-10,1.2671037487724337
+13,F6P.c <=> E-C2.c + E4P.c,P-5SA,4.60965e-13,1.1796431244086505
+13,F6P.c <=> E-C2.c + E4P.c,Q-Mef,25.65,
+13,F6P.c <=> E-C2.c + E4P.c,Q-WT,21.0088,
+13,F6P.c <=> E-C2.c + E4P.c,Q-5SA,23.31,
+14,S7P.c <=> E-C2.c + R5P.c,P-Mef,3.67867,
+14,S7P.c <=> E-C2.c + R5P.c,P-WT,5.90399,
+14,S7P.c <=> E-C2.c + R5P.c,P-5SA,14.59,
+15,F6P.c <=> E-C3.c + GAP.c,P-Mef,5.27865,
+15,F6P.c <=> E-C3.c + GAP.c,P-WT,0.00308178,
+15,F6P.c <=> E-C3.c + GAP.c,P-5SA,0.273287,
+15,F6P.c <=> E-C3.c + GAP.c,Q-Mef,5.28333,
+15,F6P.c <=> E-C3.c + GAP.c,Q-WT,9.99999e-09,
+15,F6P.c <=> E-C3.c + GAP.c,Q-5SA,18.513,
+16,S7P.c <=> E-C3.c + E4P.c,P-Mef,7.2753,
+16,S7P.c <=> E-C3.c + E4P.c,P-WT,11.327,
+16,S7P.c <=> E-C3.c + E4P.c,P-5SA,9.0628,
+17,Pyr.c <=> Lact.c,P-Mef,24.081,
+17,Pyr.c <=> Lact.c,P-WT,37.8971,
+17,Pyr.c <=> Lact.c,P-5SA,32.7225,
+17,Pyr.c <=> Lact.c,Q-Mef,1.91375,
+17,Pyr.c <=> Lact.c,Q-WT,0.753687,
+17,Pyr.c <=> Lact.c,Q-5SA,2.04755,
+21,Cit.m <=> AKG.m + CO2,P-Mef,10.2168,1.26048
+21,Cit.m <=> AKG.m + CO2,P-WT,11.3766,1.1140275000000002
+21,Cit.m <=> AKG.m + CO2,P-5SA,9.80507,1.18725375
+21,Cit.m <=> AKG.m + CO2,Q-Mef,107.434,20.406075
+21,Cit.m <=> AKG.m + CO2,Q-WT,103.71,16.588875
+21,Cit.m <=> AKG.m + CO2,Q-5SA,167.681,12.280999999999999
+23,Suc.m <=> Fum.m,P-Mef,12.6801,
+23,Suc.m <=> Fum.m,P-WT,19.9736,
+23,Suc.m <=> Fum.m,P-5SA,17.2351,
+23,Suc.m <=> Fum.m,Q-Mef,126.58,
+23,Suc.m <=> Fum.m,Q-WT,51.6454,
+23,Suc.m <=> Fum.m,Q-5SA,117.124,
+24,Fum.m <=> Mal.m,P-Mef,1e-08,9.4249749975
+24,Fum.m <=> Mal.m,P-WT,6.464,11.2891624975
+24,Fum.m <=> Mal.m,P-5SA,2.41,10.3570687475
+24,Fum.m <=> Mal.m,Q-Mef,9.95033e-05,
+24,Fum.m <=> Mal.m,Q-WT,1e-08,
+24,Fum.m <=> Mal.m,Q-5SA,1e-08,
+25,Mal.m <=> OAC.m,P-Mef,24.19,
+25,Mal.m <=> OAC.m,P-WT,21.238,
+25,Mal.m <=> OAC.m,P-5SA,10.6466,
+25,Mal.m <=> OAC.m,Q-Mef,374.357,
+25,Mal.m <=> OAC.m,Q-WT,655.058,
+30,Mal.c <=> Mal.m,P-Mef,56.3014,37.461725
+30,Mal.c <=> Mal.m,P-WT,185.926,32.16405
+30,Mal.c <=> Mal.m,P-5SA,145.166,34.8128875
+30,Mal.c <=> Mal.m,Q-Mef,73.8218,38.533875
+30,Mal.c <=> Mal.m,Q-WT,269.618,105.02100000000002
+30,Mal.c <=> Mal.m,Q-5SA,620.952,206.30125000000004
+32,Mal.c <=> Fum.c,P-Mef,422.667,229.14375
+32,Mal.c <=> Fum.c,P-WT,1.00016e-08,144.027375
+32,Mal.c <=> Fum.c,P-5SA,0.199246,186.5855625
+37,DHAP.c <=> Glyc3P.c,P-Mef,49.1331,
+37,DHAP.c <=> Glyc3P.c,P-WT,77.3902,
+37,DHAP.c <=> Glyc3P.c,P-5SA,66.6592,
+37,DHAP.c <=> Glyc3P.c,Q-Mef,174.314,
+37,DHAP.c <=> Glyc3P.c,Q-WT,70.7269,
+37,DHAP.c <=> Glyc3P.c,Q-5SA,161.175,
+38,Gln.c <=> Glu.c,P-Mef,0.085452,0.3449674975
+38,Gln.c <=> Glu.c,P-WT,0.0346816,0.32343999749999996
+38,Gln.c <=> Glu.c,P-5SA,1e-10,0.3342037475
+38,Gln.c <=> Glu.c,Q-Mef,5.03936,0.6206375000000001
+38,Gln.c <=> Glu.c,Q-WT,1.16142,0.644845
+38,Gln.c <=> Glu.c,Q-5SA,1.09747,1.0458324975
+40,Glu.c <=> Pro.c,P-Mef,7.93402,
+40,Glu.c <=> Pro.c,P-WT,12.508,
+40,Glu.c <=> Pro.c,P-5SA,10.8045,
+40,Glu.c <=> Pro.c,Q-Mef,1.37835,
+40,Glu.c <=> Pro.c,Q-WT,0.497762,
+40,Glu.c <=> Pro.c,Q-5SA,1.29596,
+41,AKG.c <=> Glu.c,P-Mef,10.6135,
+41,AKG.c <=> Glu.c,P-WT,32.6472,
+41,AKG.c <=> Glu.c,P-5SA,28.4245,
+41,AKG.c <=> Glu.c,Q-Mef,170.746,
+41,AKG.c <=> Glu.c,Q-WT,52.4115,
+41,AKG.c <=> Glu.c,Q-5SA,140.782,
+43,Asp.c <=> OAC.c,Q-Mef,401.529,
+43,Asp.c <=> OAC.c,Q-WT,201.284,
+43,Asp.c <=> OAC.c,Q-5SA,428.443,
+44,Asp.m <=> OAC.m,P-Mef,8.20231,
+44,Asp.m <=> OAC.m,P-WT,12.9238,
+44,Asp.m <=> OAC.m,P-5SA,11.0964,
+44,Asp.m <=> OAC.m,Q-Mef,124.312,
+44,Asp.m <=> OAC.m,Q-WT,51.3741,
+44,Asp.m <=> OAC.m,Q-5SA,116.911,
+45,Pyr.c <=> Ala.c,P-Mef,5.26888,
+45,Pyr.c <=> Ala.c,P-WT,13.7247,
+45,Pyr.c <=> Ala.c,P-5SA,28.8496,
+45,Pyr.c <=> Ala.c,Q-Mef,118.526,
+45,Pyr.c <=> Ala.c,Q-WT,118.566,
+45,Pyr.c <=> Ala.c,Q-5SA,135.768,
+46,Pyr.m <=> Ala.m,P-Mef,16.3405,
+46,Pyr.m <=> Ala.m,P-WT,25.7729,
+46,Pyr.m <=> Ala.m,P-5SA,22.1674,
+46,Pyr.m <=> Ala.m,Q-Mef,109.189,
+46,Pyr.m <=> Ala.m,Q-WT,43.7827,
+46,Pyr.m <=> Ala.m,Q-5SA,100.772,
+1,Fractional labeling of Pyr.data (data set #1),P-Mef,0.972183,0.013280750000000008
+1,Fractional labeling of Pyr.data (data set #1),P-WT,0.967985,0.011594750000000001
+1,Fractional labeling of Pyr.data (data set #1),P-5SA,0.98229,0.012437750000000004
+1,Fractional labeling of Pyr.data (data set #1),Q-Mef,0.992904,0.03546774999999999
+1,Fractional labeling of Pyr.data (data set #1),Q-WT,0.935195,0.021427499999999988
+1,Fractional labeling of Pyr.data (data set #1),Q-5SA,0.950589,0.007741749999999992
+2,Fractional labeling of Lact.c (data set #1),P-Mef,0.977073,0.010796749999999994
+2,Fractional labeling of Lact.c (data set #1),P-WT,0.976135,0.009702375
+2,Fractional labeling of Lact.c (data set #1),P-5SA,0.975029,0.010249562499999997
+2,Fractional labeling of Lact.c (data set #1),Q-Mef,0.885373,0.03329699999999999
+2,Fractional labeling of Lact.c (data set #1),Q-WT,0.861809,0.022475250000000002
+2,Fractional labeling of Lact.c (data set #1),Q-5SA,0.869321,0.005417499999999992
+3,Fractional labeling of Ala.data (data set #1),P-Mef,0.985863,0.007964250000000006
+3,Fractional labeling of Ala.data (data set #1),P-WT,0.964286,0.007884000000000002
+3,Fractional labeling of Ala.data (data set #1),P-5SA,0.977312,0.007924125000000004
+3,Fractional labeling of Ala.data (data set #1),Q-Mef,0.890381,0.033460499999999976
+3,Fractional labeling of Ala.data (data set #1),Q-WT,0.894134,0.021678500000000017
+3,Fractional labeling of Ala.data (data set #1),Q-5SA,0.898698,0.00574825000000001
+4,Fractional labeling of Fum.data (data set #1),P-Mef,0.98877,0.01340725000000001
+4,Fractional labeling of Fum.data (data set #1),P-WT,0.969058,0.014517749999999996
+4,Fractional labeling of Fum.data (data set #1),P-5SA,0.981068,0.013962500000000003
+4,Fractional labeling of Fum.data (data set #1),Q-Mef,0.722376,0.011806499999999998
+4,Fractional labeling of Fum.data (data set #1),Q-WT,0.854208,0.028726
+4,Fractional labeling of Fum.data (data set #1),Q-5SA,0.929642,0.016998000000000013
+5,Fractional labeling of Mal.data (data set #1),P-Mef,0.955753,0.01832249999999999
+5,Fractional labeling of Mal.data (data set #1),P-WT,0.960378,0.014777874999999996
+5,Fractional labeling of Mal.data (data set #1),P-5SA,0.945533,0.016550187499999994
+5,Fractional labeling of Mal.data (data set #1),Q-Mef,0.895518,0.011777249999999989
+5,Fractional labeling of Mal.data (data set #1),Q-WT,0.984976,0.010959250000000004
+5,Fractional labeling of Mal.data (data set #1),Q-5SA,0.994925,0.008278249999999987
+6,Fractional labeling of Asp.data (data set #1),P-Mef,0.94504,0.016980000000000023
+6,Fractional labeling of Asp.data (data set #1),P-WT,0.946024,0.013703875000000018
+6,Fractional labeling of Asp.data (data set #1),P-5SA,0.960608,0.01534193750000002
+6,Fractional labeling of Asp.data (data set #1),Q-Mef,0.772209,0.010847999999999997
+6,Fractional labeling of Asp.data (data set #1),Q-WT,0.981193,0.03568625
+6,Fractional labeling of Asp.data (data set #1),Q-5SA,0.720865,0.08399400000000001
+7,Fractional labeling of AKG.data (data set #1),P-Mef,0.94841,0.017945249999999996
+7,Fractional labeling of AKG.data (data set #1),P-WT,1.0,0.01609025
+7,Fractional labeling of AKG.data (data set #1),P-5SA,1.0,0.017017749999999998
+7,Fractional labeling of AKG.data (data set #1),Q-Mef,1.0,0.006700249999999991
+7,Fractional labeling of AKG.data (data set #1),Q-WT,1.0,0.003306749999999997
+7,Fractional labeling of AKG.data (data set #1),Q-5SA,1.0,0.009412250000000011
+8,Fractional labeling of Glu.data (data set #1),P-Mef,0.948205,0.013128250000000008
+8,Fractional labeling of Glu.data (data set #1),P-WT,0.98058,0.011553500000000008
+8,Fractional labeling of Glu.data (data set #1),P-5SA,0.985063,0.012340875000000008
+8,Fractional labeling of Glu.data (data set #1),Q-Mef,0.999049,0.00597700000000001
+8,Fractional labeling of Glu.data (data set #1),Q-WT,0.994994,0.005942749999999997
+8,Fractional labeling of Glu.data (data set #1),Q-5SA,0.954553,0.011770000000000003
+9,Fractional labeling of Gln.c (data set #1),P-Mef,4.084e-14,
+9,Fractional labeling of Gln.c (data set #1),P-WT,3.30613e-14,
+9,Fractional labeling of Gln.c (data set #1),P-5SA,3.08749e-06,
+9,Fractional labeling of Gln.c (data set #1),Q-Mef,0.914809,
+9,Fractional labeling of Gln.c (data set #1),Q-WT,1.0,
+9,Fractional labeling of Gln.c (data set #1),Q-5SA,0.872636,
+10,Fractional labeling of Cit.data (data set #1),P-Mef,1.0,0.002718999999999999
+10,Fractional labeling of Cit.data (data set #1),P-WT,1.0,0.0042016250000000005
+10,Fractional labeling of Cit.data (data set #1),P-5SA,0.984131,0.0034603125
+10,Fractional labeling of Cit.data (data set #1),Q-Mef,0.927123,0.008214250000000006
+10,Fractional labeling of Cit.data (data set #1),Q-WT,0.937936,0.007417500000000021
+10,Fractional labeling of Cit.data (data set #1),Q-5SA,0.995497,0.004780250000000014
+11,Fractional labeling of Glyc3P.c (data set #1),P-Mef,0.37207,0.053934750000000004
+11,Fractional labeling of Glyc3P.c (data set #1),P-WT,0.388499,0.057867625
+11,Fractional labeling of Glyc3P.c (data set #1),P-5SA,0.314734,0.055901187500000005
+11,Fractional labeling of Glyc3P.c (data set #1),Q-Mef,0.128816,0.0235635
+11,Fractional labeling of Glyc3P.c (data set #1),Q-WT,0.126499,0.022790150000000002
+11,Fractional labeling of Glyc3P.c (data set #1),Q-5SA,0.151851,0.022705549999999998
+12,Fractional labeling of PEP.c (data set #1),P-Mef,0.991426,0.006752000000000008
+12,Fractional labeling of PEP.c (data set #1),P-WT,0.973447,0.007051625000000006
+12,Fractional labeling of PEP.c (data set #1),P-5SA,1.0,0.006901812500000007
+12,Fractional labeling of PEP.c (data set #1),Q-Mef,0.958195,0.012179250000000003
+12,Fractional labeling of PEP.c (data set #1),Q-WT,0.994776,0.010836750000000006
+12,Fractional labeling of PEP.c (data set #1),Q-5SA,0.96728,0.007286999999999988
+13,Fractional labeling of 3PG.c (data set #1),P-Mef,0.974607,0.00759849999999998
+13,Fractional labeling of 3PG.c (data set #1),P-WT,0.960382,0.007300374999999984
+13,Fractional labeling of 3PG.c (data set #1),P-5SA,1.0,0.007449437499999982
+13,Fractional labeling of 3PG.c (data set #1),Q-Mef,0.98266,0.011825000000000002
+13,Fractional labeling of 3PG.c (data set #1),Q-WT,0.979051,0.016187000000000007
+13,Fractional labeling of 3PG.c (data set #1),Q-5SA,0.960837,0.007138999999999979
+14,Fractional labeling of Pro.c (data set #1),P-Mef,0.911363,0.018392500000000006
+14,Fractional labeling of Pro.c (data set #1),P-WT,0.92887,0.016801625
+14,Fractional labeling of Pro.c (data set #1),P-5SA,0.962954,0.017597062500000003
+14,Fractional labeling of Pro.c (data set #1),Q-Mef,0.648455,0.011563750000000012
+14,Fractional labeling of Pro.c (data set #1),Q-WT,0.733491,0.011506249999999996
+14,Fractional labeling of Pro.c (data set #1),Q-5SA,0.744426,0.015313999999999994
+15,Fractional labeling of Pyr.data (data set #2),P-Mef,0.970203,0.013253250000000022
+15,Fractional labeling of Pyr.data (data set #2),P-WT,0.964364,0.011679625000000013
+15,Fractional labeling of Pyr.data (data set #2),P-5SA,1.0,0.012466437500000017
+15,Fractional labeling of Pyr.data (data set #2),Q-Mef,1.0,0.032950249999999986
+15,Fractional labeling of Pyr.data (data set #2),Q-WT,0.946388,0.018654000000000004
+15,Fractional labeling of Pyr.data (data set #2),Q-5SA,0.953618,0.007733249999999997
+16,Fractional labeling of Lact.c (data set #2),P-Mef,0.977462,0.010697750000000006
+16,Fractional labeling of Lact.c (data set #2),P-WT,0.971546,0.009670374999999995
+16,Fractional labeling of Lact.c (data set #2),P-5SA,0.996939,0.0101840625
+16,Fractional labeling of Lact.c (data set #2),Q-Mef,0.907114,0.03403700000000001
+16,Fractional labeling of Lact.c (data set #2),Q-WT,0.886333,0.02316850000000001
+16,Fractional labeling of Lact.c (data set #2),Q-5SA,0.88222,0.005434499999999981
+17,Fractional labeling of Ala.data (data set #2),P-Mef,0.98318,0.008629749999999992
+17,Fractional labeling of Ala.data (data set #2),P-WT,0.964617,0.008279999999999996
+17,Fractional labeling of Ala.data (data set #2),P-5SA,0.97763,0.008454874999999994
+17,Fractional labeling of Ala.data (data set #2),Q-Mef,0.89385,0.033552
+17,Fractional labeling of Ala.data (data set #2),Q-WT,0.895761,0.02168050000000002
+17,Fractional labeling of Ala.data (data set #2),Q-5SA,0.912588,0.005773749999999994
+18,Fractional labeling of Fum.data (data set #2),P-Mef,0.971159,0.017681749999999996
+18,Fractional labeling of Fum.data (data set #2),P-WT,0.930803,0.016709500000000002
+18,Fractional labeling of Fum.data (data set #2),P-5SA,0.978998,0.017195625
+18,Fractional labeling of Fum.data (data set #2),Q-Mef,0.697767,0.011633499999999991
+18,Fractional labeling of Fum.data (data set #2),Q-WT,0.849459,0.02859600000000001
+18,Fractional labeling of Fum.data (data set #2),Q-5SA,0.924732,0.016939749999999976
+19,Fractional labeling of Mal.data (data set #2),P-Mef,0.917052,0.017790749999999994
+19,Fractional labeling of Mal.data (data set #2),P-WT,0.931908,0.012144124999999992
+19,Fractional labeling of Mal.data (data set #2),P-5SA,0.946258,0.014967437499999993
+19,Fractional labeling of Mal.data (data set #2),Q-Mef,0.888136,0.011739
+19,Fractional labeling of Mal.data (data set #2),Q-WT,0.975733,0.013217000000000007
+19,Fractional labeling of Mal.data (data set #2),Q-5SA,0.996735,0.007834000000000008
+20,Fractional labeling of Asp.data (data set #2),P-Mef,0.911647,0.01657700000000001
+20,Fractional labeling of Asp.data (data set #2),P-WT,0.916523,0.00985575000000001
+20,Fractional labeling of Asp.data (data set #2),P-5SA,0.95058,0.01321637500000001
+20,Fractional labeling of Asp.data (data set #2),Q-Mef,0.770338,0.010835749999999977
+20,Fractional labeling of Asp.data (data set #2),Q-WT,0.986022,0.03463074999999999
+20,Fractional labeling of Asp.data (data set #2),Q-5SA,0.713381,0.08572925
+21,Fractional labeling of AKG.data (data set #2),P-Mef,0.884266,0.017591999999999997
+21,Fractional labeling of AKG.data (data set #2),P-WT,0.966456,0.009891374999999994
+21,Fractional labeling of AKG.data (data set #2),P-5SA,1.0,0.013741687499999995
+21,Fractional labeling of AKG.data (data set #2),Q-Mef,0.98166,0.011333750000000004
+21,Fractional labeling of AKG.data (data set #2),Q-WT,0.986523,0.008799000000000001
+21,Fractional labeling of AKG.data (data set #2),Q-5SA,0.997705,0.010664249999999986
+22,Fractional labeling of Glu.data (data set #2),P-Mef,0.889255,0.012891750000000007
+22,Fractional labeling of Glu.data (data set #2),P-WT,0.940749,0.007269875000000009
+22,Fractional labeling of Glu.data (data set #2),P-5SA,0.993816,0.010080812500000008
+22,Fractional labeling of Glu.data (data set #2),Q-Mef,0.985113,0.009395750000000008
+22,Fractional labeling of Glu.data (data set #2),Q-WT,0.979535,0.009080499999999991
+22,Fractional labeling of Glu.data (data set #2),Q-5SA,0.945607,0.011693750000000003
+23,Fractional labeling of Gln.c (data set #2),P-Mef,3.7059e-14,
+23,Fractional labeling of Gln.c (data set #2),P-WT,3.24607e-14,
+23,Fractional labeling of Gln.c (data set #2),P-5SA,2.7041e-06,
+23,Fractional labeling of Gln.c (data set #2),Q-Mef,1.0,
+23,Fractional labeling of Gln.c (data set #2),Q-WT,0.962267,
+23,Fractional labeling of Gln.c (data set #2),Q-5SA,1.0,
+24,Fractional labeling of Cit.data (data set #2),P-Mef,0.983327,0.006860499999999992
+24,Fractional labeling of Cit.data (data set #2),P-WT,0.994485,0.006318124999999994
+24,Fractional labeling of Cit.data (data set #2),P-5SA,0.986714,0.006589312499999993
+24,Fractional labeling of Cit.data (data set #2),Q-Mef,0.91963,0.008147749999999981
+24,Fractional labeling of Cit.data (data set #2),Q-WT,0.93102,0.0073997500000000105
+24,Fractional labeling of Cit.data (data set #2),Q-5SA,0.997773,0.004250749999999998
+25,Fractional labeling of Glyc3P.c (data set #2),P-Mef,0.372637,0.05400599999999999
+25,Fractional labeling of Glyc3P.c (data set #2),P-WT,0.387885,0.05755387499999999
+25,Fractional labeling of Glyc3P.c (data set #2),P-5SA,0.308776,0.05577993749999999
+25,Fractional labeling of Glyc3P.c (data set #2),Q-Mef,0.137884,0.025071075
+25,Fractional labeling of Glyc3P.c (data set #2),Q-WT,0.123163,0.022267725
+25,Fractional labeling of Glyc3P.c (data set #2),Q-5SA,0.152294,0.022750925
+26,Fractional labeling of PEP.c (data set #2),P-Mef,0.992739,0.00643450000000001
+26,Fractional labeling of PEP.c (data set #2),P-WT,0.965942,0.006906750000000003
+26,Fractional labeling of PEP.c (data set #2),P-5SA,1.0,0.006670625000000006
+26,Fractional labeling of PEP.c (data set #2),Q-Mef,0.969315,0.012264749999999991
+26,Fractional labeling of PEP.c (data set #2),Q-WT,1.0,0.009617750000000008
+26,Fractional labeling of PEP.c (data set #2),Q-5SA,0.968054,0.007281999999999983
+27,Fractional labeling of 3PG.c (data set #2),P-Mef,0.980085,0.007606000000000002
+27,Fractional labeling of 3PG.c (data set #2),P-WT,0.960557,0.007315250000000009
+27,Fractional labeling of 3PG.c (data set #2),P-5SA,0.983367,0.0074606250000000054
+27,Fractional labeling of 3PG.c (data set #2),Q-Mef,0.979405,0.012214249999999982
+27,Fractional labeling of 3PG.c (data set #2),Q-WT,0.97919,0.016147250000000002
+27,Fractional labeling of 3PG.c (data set #2),Q-5SA,0.963552,0.0071390000000000065
+28,Fractional labeling of Pro.c (data set #2),P-Mef,0.884988,0.01826750000000002
+28,Fractional labeling of Pro.c (data set #2),P-WT,0.895439,0.016882625000000012
+28,Fractional labeling of Pro.c (data set #2),P-5SA,0.956116,0.017575062500000016
+28,Fractional labeling of Pro.c (data set #2),Q-Mef,0.637011,0.011476750000000008
+28,Fractional labeling of Pro.c (data set #2),Q-WT,0.720824,0.011394750000000009
+28,Fractional labeling of Pro.c (data set #2),Q-5SA,0.734712,0.015078250000000015
+29,Fractional labeling of Pyr.data (data set #3),P-Mef,0.451397,0.08159924999999998
+29,Fractional labeling of Pyr.data (data set #3),P-WT,0.409552,0.08528199999999998
+29,Fractional labeling of Pyr.data (data set #3),P-5SA,0.397675,0.08344062499999999
+29,Fractional labeling of Pyr.data (data set #3),Q-Mef,0.632277,0.07577725000000002
+29,Fractional labeling of Pyr.data (data set #3),Q-WT,0.712867,0.08992775
+29,Fractional labeling of Pyr.data (data set #3),Q-5SA,0.594966,0.07339575
+30,Fractional labeling of Lact.c (data set #3),P-Mef,0.275539,0.053846250000000005
+30,Fractional labeling of Lact.c (data set #3),P-WT,0.289554,0.05781975
+30,Fractional labeling of Lact.c (data set #3),P-5SA,0.386903,0.05583300000000001
+30,Fractional labeling of Lact.c (data set #3),Q-Mef,0.503983,0.05379275
+30,Fractional labeling of Lact.c (data set #3),Q-WT,0.6027,0.06374425
+30,Fractional labeling of Lact.c (data set #3),Q-5SA,0.572866,0.05363825
+31,Fractional labeling of Ala.data (data set #3),P-Mef,0.523138,0.058945250000000005
+31,Fractional labeling of Ala.data (data set #3),P-WT,0.534696,0.07412800000000001
+31,Fractional labeling of Ala.data (data set #3),P-5SA,0.649013,0.06653662500000002
+31,Fractional labeling of Ala.data (data set #3),Q-Mef,0.713843,0.06902950000000002
+31,Fractional labeling of Ala.data (data set #3),Q-WT,0.710823,0.06785425
+31,Fractional labeling of Ala.data (data set #3),Q-5SA,0.692434,0.051391749999999986
+32,Fractional labeling of Fum.data (data set #3),P-Mef,0.816335,0.010361249999999989
+32,Fractional labeling of Fum.data (data set #3),P-WT,0.835888,0.008794125
+32,Fractional labeling of Fum.data (data set #3),P-5SA,0.854912,0.009577687499999994
+32,Fractional labeling of Fum.data (data set #3),Q-Mef,0.598253,0.024747750000000013
+32,Fractional labeling of Fum.data (data set #3),Q-WT,0.794042,0.04323525
+32,Fractional labeling of Fum.data (data set #3),Q-5SA,0.851807,0.030301750000000016
+33,Fractional labeling of Mal.data (data set #3),P-Mef,0.971782,0.011776750000000002
+33,Fractional labeling of Mal.data (data set #3),P-WT,0.948329,0.010361750000000003
+33,Fractional labeling of Mal.data (data set #3),P-5SA,0.944494,0.011069250000000003
+33,Fractional labeling of Mal.data (data set #3),Q-Mef,0.679521,0.02722250000000001
+33,Fractional labeling of Mal.data (data set #3),Q-WT,0.927472,0.03465699999999999
+33,Fractional labeling of Mal.data (data set #3),Q-5SA,0.962856,0.02593675000000001
+34,Fractional labeling of Asp.data (data set #3),P-Mef,0.995506,0.007743250000000007
+34,Fractional labeling of Asp.data (data set #3),P-WT,0.979678,0.006852375000000008
+34,Fractional labeling of Asp.data (data set #3),P-5SA,0.984017,0.007297812500000007
+34,Fractional labeling of Asp.data (data set #3),Q-Mef,0.649367,0.027934750000000008
+34,Fractional labeling of Asp.data (data set #3),Q-WT,0.805966,0.04851425000000001
+34,Fractional labeling of Asp.data (data set #3),Q-5SA,0.713119,0.08123524999999998
+35,Fractional labeling of AKG.data (data set #3),P-Mef,0.967949,0.008751000000000009
+35,Fractional labeling of AKG.data (data set #3),P-WT,0.974021,0.0065468750000000075
+35,Fractional labeling of AKG.data (data set #3),P-5SA,0.979088,0.007648937500000008
+35,Fractional labeling of AKG.data (data set #3),Q-Mef,0.834743,0.0291825
+35,Fractional labeling of AKG.data (data set #3),Q-WT,0.927131,0.02470225000000001
+35,Fractional labeling of AKG.data (data set #3),Q-5SA,0.959623,0.025793750000000004
+36,Fractional labeling of Glu.data (data set #3),P-Mef,0.97631,0.007457750000000013
+36,Fractional labeling of Glu.data (data set #3),P-WT,0.98166,0.00534862500000001
+36,Fractional labeling of Glu.data (data set #3),P-5SA,0.993302,0.006403187500000011
+36,Fractional labeling of Glu.data (data set #3),Q-Mef,0.784635,0.027139750000000018
+36,Fractional labeling of Glu.data (data set #3),Q-WT,0.878005,0.023450500000000013
+36,Fractional labeling of Glu.data (data set #3),Q-5SA,0.909507,0.024534500000000015
+37,Fractional labeling of Gln.c (data set #3),P-Mef,0.9943,0.0029642500000000016
+37,Fractional labeling of Gln.c (data set #3),P-WT,0.994899,0.0029496249999999974
+37,Fractional labeling of Gln.c (data set #3),P-5SA,1.0,0.0029569374999999995
+37,Fractional labeling of Gln.c (data set #3),Q-Mef,0.963985,0.004925000000000013
+37,Fractional labeling of Gln.c (data set #3),Q-WT,0.984428,0.004708000000000018
+37,Fractional labeling of Gln.c (data set #3),Q-5SA,0.954381,0.005126249999999999
+38,Fractional labeling of Cit.data (data set #3),P-Mef,0.988787,0.004511249999999994
+38,Fractional labeling of Cit.data (data set #3),P-WT,0.992979,0.003078499999999998
+38,Fractional labeling of Cit.data (data set #3),P-5SA,0.981237,0.003794874999999996
+38,Fractional labeling of Cit.data (data set #3),Q-Mef,0.784994,0.029758499999999993
+38,Fractional labeling of Cit.data (data set #3),Q-WT,0.943795,0.02871475000000001
+38,Fractional labeling of Cit.data (data set #3),Q-5SA,0.921402,0.024208249999999987
+39,Fractional labeling of Glyc3P.c (data set #3),P-Mef,0.370094,
+39,Fractional labeling of Glyc3P.c (data set #3),P-WT,0.388378,
+39,Fractional labeling of Glyc3P.c (data set #3),P-5SA,0.313119,
+39,Fractional labeling of Glyc3P.c (data set #3),Q-Mef,0.441466,
+39,Fractional labeling of Glyc3P.c (data set #3),Q-WT,2.26731e-14,
+39,Fractional labeling of Glyc3P.c (data set #3),Q-5SA,0.483299,
+40,Fractional labeling of PEP.c (data set #3),P-Mef,1.0,
+40,Fractional labeling of PEP.c (data set #3),P-WT,0.903937,
+40,Fractional labeling of PEP.c (data set #3),P-5SA,1.0,
+40,Fractional labeling of PEP.c (data set #3),Q-Mef,0.380704,
+40,Fractional labeling of PEP.c (data set #3),Q-WT,0.432085,
+40,Fractional labeling of PEP.c (data set #3),Q-5SA,0.875218,
+41,Fractional labeling of 3PG.c (data set #3),P-Mef,0.974532,
+41,Fractional labeling of 3PG.c (data set #3),P-WT,0.954066,
+41,Fractional labeling of 3PG.c (data set #3),P-5SA,1.0,
+41,Fractional labeling of 3PG.c (data set #3),Q-Mef,0.213933,
+41,Fractional labeling of 3PG.c (data set #3),Q-WT,0.253898,
+41,Fractional labeling of 3PG.c (data set #3),Q-5SA,1.0,
+42,Fractional labeling of Pro.c (data set #3),P-Mef,0.900138,0.008396249999999994
+42,Fractional labeling of Pro.c (data set #3),P-WT,0.911066,0.006372624999999993
+42,Fractional labeling of Pro.c (data set #3),P-5SA,0.919666,0.0073844374999999934
+42,Fractional labeling of Pro.c (data set #3),Q-Mef,0.761222,0.02622000000000002
+42,Fractional labeling of Pro.c (data set #3),Q-WT,0.804136,0.02188575000000001
+42,Fractional labeling of Pro.c (data set #3),Q-5SA,0.84685,0.025066750000000027
+43,Fractional labeling of Pyr.data (data set #4),P-Mef,0.413082,0.07803624999999999
+43,Fractional labeling of Pyr.data (data set #4),P-WT,0.398205,0.084701375
+43,Fractional labeling of Pyr.data (data set #4),P-5SA,0.420588,0.0813688125
+43,Fractional labeling of Pyr.data (data set #4),Q-Mef,0.624961,0.07513349999999999
+43,Fractional labeling of Pyr.data (data set #4),Q-WT,0.717595,0.09041025
+43,Fractional labeling of Pyr.data (data set #4),Q-5SA,0.632891,0.07534949999999999
+44,Fractional labeling of Lact.c (data set #4),P-Mef,0.30873,0.05701875
+44,Fractional labeling of Lact.c (data set #4),P-WT,0.276974,0.060048624999999994
+44,Fractional labeling of Lact.c (data set #4),P-5SA,0.345455,0.0585336875
+44,Fractional labeling of Lact.c (data set #4),Q-Mef,0.542018,0.056999499999999995
+44,Fractional labeling of Lact.c (data set #4),Q-WT,0.570701,0.061204250000000016
+44,Fractional labeling of Lact.c (data set #4),Q-5SA,0.548853,0.052624249999999984
+45,Fractional labeling of Ala.data (data set #4),P-Mef,0.528809,0.05930925000000001
+45,Fractional labeling of Ala.data (data set #4),P-WT,0.539844,0.07630575
+45,Fractional labeling of Ala.data (data set #4),P-5SA,0.619735,0.0678075
+45,Fractional labeling of Ala.data (data set #4),Q-Mef,0.743847,0.07156799999999999
+45,Fractional labeling of Ala.data (data set #4),Q-WT,0.709046,0.06774150000000001
+45,Fractional labeling of Ala.data (data set #4),Q-5SA,0.676866,0.0508585
+46,Fractional labeling of Fum.data (data set #4),P-Mef,0.855364,0.010794500000000012
+46,Fractional labeling of Fum.data (data set #4),P-WT,0.844803,0.009005625000000017
+46,Fractional labeling of Fum.data (data set #4),P-5SA,0.831623,0.009900062500000015
+46,Fractional labeling of Fum.data (data set #4),Q-Mef,0.606152,0.024919250000000004
+46,Fractional labeling of Fum.data (data set #4),Q-WT,0.778305,0.04245975000000002
+46,Fractional labeling of Fum.data (data set #4),Q-5SA,0.822548,0.029373999999999983
+47,Fractional labeling of Mal.data (data set #4),P-Mef,0.982972,0.01162125
+47,Fractional labeling of Mal.data (data set #4),P-WT,0.963471,0.010251874999999994
+47,Fractional labeling of Mal.data (data set #4),P-5SA,0.952889,0.010936562499999997
+47,Fractional labeling of Mal.data (data set #4),Q-Mef,0.690892,0.02763774999999999
+47,Fractional labeling of Mal.data (data set #4),Q-WT,0.936736,0.03286025000000001
+47,Fractional labeling of Mal.data (data set #4),Q-5SA,0.960311,0.026529999999999998
+48,Fractional labeling of Asp.data (data set #4),P-Mef,1.0,0.006531750000000003
+48,Fractional labeling of Asp.data (data set #4),P-WT,0.990625,0.006232250000000009
+48,Fractional labeling of Asp.data (data set #4),P-5SA,0.980371,0.006382000000000006
+48,Fractional labeling of Asp.data (data set #4),Q-Mef,0.667162,0.028572000000000014
+48,Fractional labeling of Asp.data (data set #4),Q-WT,0.82954,0.049885999999999986
+48,Fractional labeling of Asp.data (data set #4),Q-5SA,0.756303,0.08134225
+49,Fractional labeling of AKG.data (data set #4),P-Mef,0.973077,0.008781500000000025
+49,Fractional labeling of AKG.data (data set #4),P-WT,0.983157,0.0065528750000000136
+49,Fractional labeling of AKG.data (data set #4),P-5SA,0.982592,0.0076671875000000195
+49,Fractional labeling of AKG.data (data set #4),Q-Mef,0.841339,0.029532000000000003
+49,Fractional labeling of AKG.data (data set #4),Q-WT,0.924226,0.02461775000000002
+49,Fractional labeling of AKG.data (data set #4),Q-5SA,0.96984,0.02338575000000001
+50,Fractional labeling of Glu.data (data set #4),P-Mef,0.981601,0.006136499999999989
+50,Fractional labeling of Glu.data (data set #4),P-WT,0.989424,0.004687374999999994
+50,Fractional labeling of Glu.data (data set #4),P-5SA,0.989879,0.005411937499999991
+50,Fractional labeling of Glu.data (data set #4),Q-Mef,0.79705,0.027530250000000006
+50,Fractional labeling of Glu.data (data set #4),Q-WT,0.892963,0.023821499999999995
+50,Fractional labeling of Glu.data (data set #4),Q-5SA,0.920272,0.024790000000000006
+51,Fractional labeling of Gln.c (data set #4),P-Mef,0.995129,0.0027567500000000023
+51,Fractional labeling of Gln.c (data set #4),P-WT,0.996511,0.003084125000000007
+51,Fractional labeling of Gln.c (data set #4),P-5SA,1.0,0.0029204375000000046
+51,Fractional labeling of Gln.c (data set #4),Q-Mef,0.958557,0.004907750000000016
+51,Fractional labeling of Gln.c (data set #4),Q-WT,0.985239,0.004710749999999986
+51,Fractional labeling of Gln.c (data set #4),Q-5SA,0.956581,0.005134500000000014
+52,Fractional labeling of Cit.data (data set #4),P-Mef,0.991787,0.004098500000000005
+52,Fractional labeling of Cit.data (data set #4),P-WT,1.0,0.0033821249999999997
+52,Fractional labeling of Cit.data (data set #4),P-5SA,1.0,0.0037403125000000023
+52,Fractional labeling of Cit.data (data set #4),Q-Mef,0.815313,0.030753749999999996
+52,Fractional labeling of Cit.data (data set #4),Q-WT,0.946695,0.02803449999999999
+52,Fractional labeling of Cit.data (data set #4),Q-5SA,0.920699,0.024189500000000003
+53,Fractional labeling of Glyc3P.c (data set #4),P-Mef,0.370094,
+53,Fractional labeling of Glyc3P.c (data set #4),P-WT,0.388359,
+53,Fractional labeling of Glyc3P.c (data set #4),P-5SA,0.313119,
+53,Fractional labeling of Glyc3P.c (data set #4),Q-Mef,0.425695,
+53,Fractional labeling of Glyc3P.c (data set #4),Q-WT,2.52255e-14,
+53,Fractional labeling of Glyc3P.c (data set #4),Q-5SA,0.294145,
+54,Fractional labeling of PEP.c (data set #4),P-Mef,0.731221,
+54,Fractional labeling of PEP.c (data set #4),P-WT,1.0,
+54,Fractional labeling of PEP.c (data set #4),P-5SA,1.0,
+54,Fractional labeling of PEP.c (data set #4),Q-Mef,0.363091,
+54,Fractional labeling of PEP.c (data set #4),Q-WT,0.460637,
+54,Fractional labeling of PEP.c (data set #4),Q-5SA,0.934005,
+55,Fractional labeling of 3PG.c (data set #4),P-Mef,0.974532,
+55,Fractional labeling of 3PG.c (data set #4),P-WT,0.947414,
+55,Fractional labeling of 3PG.c (data set #4),P-5SA,1.0,
+55,Fractional labeling of 3PG.c (data set #4),Q-Mef,0.159367,
+55,Fractional labeling of 3PG.c (data set #4),Q-WT,0.224857,
+55,Fractional labeling of 3PG.c (data set #4),Q-5SA,0.905576,
+56,Fractional labeling of Pro.c (data set #4),P-Mef,0.905909,0.00841450000000002
+56,Fractional labeling of Pro.c (data set #4),P-WT,0.920672,0.0063740000000000185
+56,Fractional labeling of Pro.c (data set #4),P-5SA,0.920158,0.007394250000000019
+56,Fractional labeling of Pro.c (data set #4),Q-Mef,0.762026,0.026278000000000024
+56,Fractional labeling of Pro.c (data set #4),Q-WT,0.790659,0.021514000000000005
+56,Fractional labeling of Pro.c (data set #4),Q-5SA,0.85428,0.025270999999999988

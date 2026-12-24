@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fluxml xmlns="http://www.13cflux.net/fluxml">
+  <info>
+    <name>human_gbm_mfa</name>
+    <comment>Custom network human_gbm_mfa</comment>
+  </info>
+  <reactionnetwork>
+    <metabolitepools>
+      <pool id="Glc_ext" atoms="6"/>
+      <pool id="Lac_ext" atoms="3"/>
+      <pool id="Gln_ext" atoms="5"/>
+      <pool id="Ser_ext" atoms="3"/>
+      <pool id="Glc_c" atoms="6"/>
+      <pool id="F6P_c" atoms="6"/>
+      <pool id="GAP_c" atoms="3"/>
+      <pool id="PG3_c" atoms="3"/>
+      <pool id="Ser_c" atoms="3"/>
+      <pool id="Pyr_c" atoms="3"/>
+      <pool id="Lac_e" atoms="3"/>
+      <pool id="Lac_c" atoms="3"/>
+      <pool id="R5P_c" atoms="5"/>
+      <pool id="Gln_c" atoms="5"/>
+      <pool id="Glu_c" atoms="5"/>
+      <pool id="AcCoA_c" atoms="2"/>
+      <pool id="Mal_c" atoms="4"/>
+      <pool id="CO2_c" atoms="1"/>
+      <pool id="Pyr_m" atoms="3"/>
+      <pool id="AcCoA_m" atoms="2"/>
+      <pool id="Cit_m" atoms="6"/>
+      <pool id="AKG_m" atoms="5"/>
+      <pool id="Suc_m" atoms="4" symmetric="true"/>
+      <pool id="Mal_m" atoms="4"/>
+      <pool id="OAC_m" atoms="4"/>
+      <pool id="CO2_m" atoms="1"/>
+    </metabolitepools>
+    <reaction id="EX_glc" bidirectional="false">
+      <reduct id="Glc_ext" cfg="C#a C#b C#c C#d C#e C#f"/>
+      <rproduct id="Glc_c" cfg="C#a C#b C#c C#d C#e C#f"/>
+    </reaction>
+    <reaction id="EX_lac_in" bidirectional="false">
+      <reduct id="Lac_ext" cfg="C#a C#b C#c"/>
+      <rproduct id="Lac_e" cfg="C#a C#b C#c"/>
+    </reaction>
+    <reaction id="EX_gln_in" bidirectional="false">
+      <reduct id="Gln_ext" cfg="C#a C#b C#c C#d C#e"/>
+      <rproduct id="Gln_c" cfg="C#a C#b C#c C#d C#e"/>
+    </reaction>
+    <reaction id="EX_ser_in" bidirectional="false">
+      <reduct id="Ser_ext" cfg="C#a C#b C#c"/>
+      <rproduct id="Ser_c" cfg="C#a C#b C#c"/>
+    </reaction>
+    <reaction id="PGI" bidirectional="true">
+      <reduct id="Glc_c" cfg="C#a C#b C#c C#d C#e C#f"/>
+      <rproduct id="F6P_c" cfg="C#a C#b C#c C#d C#e C#f"/>
+    </reaction>
+    <reaction id="PFK_FBA" bidirectional="false">
+      <reduct id="F6P_c" cfg="C#a C#b C#c C#d C#e C#f"/>
+      <rproduct id="GAP_c" cfg="C#c C#b C#a"/>
+      <rproduct id="GAP_c" cfg="C#d C#e C#f"/>
+    </reaction>
+    <reaction id="GAP_3PG" bidirectional="false">
+      <reduct id="GAP_c" cfg="C#a C#b C#c"/>
+      <rproduct id="PG3_c" cfg="C#a C#b C#c"/>
+    </reaction>
+    <reaction id="PHGDH" bidirectional="false">
+      <reduct id="PG3_c" cfg="C#a C#b C#c"/>
+      <rproduct id="Ser_c" cfg="C#a C#b C#c"/>
+    </reaction>
+    <reaction id="EX_ser_out" bidirectional="false">
+      <reduct id="Ser_c" cfg="C#a C#b C#c"/>
+    </reaction>
+    <reaction id="PYK" bidirectional="false">
+      <reduct id="PG3_c" cfg="C#a C#b C#c"/>
+      <rproduct id="Pyr_c" cfg="C#a C#b C#c"/>
+    </reaction>
+    <reaction id="LDH" bidirectional="true">
+      <reduct id="Pyr_c" cfg="C#a C#b C#c"/>
+      <rproduct id="Lac_c" cfg="C#a C#b C#c"/>
+    </reaction>
+    <reaction id="LAC_TR" bidirectional="true">
+      <reduct id="Lac_e" cfg="C#a C#b C#c"/>
+      <rproduct id="Lac_c" cfg="C#a C#b C#c"/>
+    </reaction>
+    <reaction id="EX_lac_out" bidirectional="false">
+      <reduct id="Lac_c" cfg="C#a C#b C#c"/>
+    </reaction>
+    <reaction id="G6PD" bidirectional="false">
+      <reduct id="Glc_c" cfg="C#a C#b C#c C#d C#e C#f"/>
+      <rproduct id="R5P_c" cfg="C#b C#c C#d C#e C#f"/>
+      <rproduct id="CO2_c" cfg="C#a"/>
+    </reaction>
+    <reaction id="NONOX_PPP" bidirectional="false">
+      <reduct id="R5P_c" cfg="C#a C#b C#c C#d C#e"/>
+      <reduct id="R5P_c" cfg="C#f C#g C#h C#i C#j"/>
+      <reduct id="R5P_c" cfg="C#k C#l C#m C#n C#o"/>
+      <rproduct id="F6P_c" cfg="C#a C#b C#c C#f C#g C#h"/>
+      <rproduct id="F6P_c" cfg="C#d C#e C#i C#j C#k C#l"/>
+      <rproduct id="GAP_c" cfg="C#m C#n C#o"/>
+    </reaction>
+    <reaction id="EX_nuc" bidirectional="false">
+      <reduct id="R5P_c" cfg="C#a C#b C#c C#d C#e"/>
+    </reaction>
+    <reaction id="MPC" bidirectional="false">
+      <reduct id="Pyr_c" cfg="C#a C#b C#c"/>
+      <rproduct id="Pyr_m" cfg="C#a C#b C#c"/>
+    </reaction>
+    <reaction id="PDH" bidirectional="false">
+      <reduct id="Pyr_m" cfg="C#a C#b C#c"/>
+      <rproduct id="AcCoA_m" cfg="C#b C#c"/>
+      <rproduct id="CO2_m" cfg="C#a"/>
+    </reaction>
+    <reaction id="PC" bidirectional="false">
+      <reduct id="Pyr_m" cfg="C#a C#b C#c"/>
+      <reduct id="CO2_m" cfg="C#d"/>
+      <rproduct id="OAC_m" cfg="C#a C#b C#c C#d"/>
+    </reaction>
+    <reaction id="CS" bidirectional="false">
+      <reduct id="OAC_m" cfg="C#a C#b C#c C#d"/>
+      <reduct id="AcCoA_m" cfg="C#e C#f"/>
+      <rproduct id="Cit_m" cfg="C#d C#c C#b C#a C#e C#f"/>
+    </reaction>
+    <reaction id="IDH" bidirectional="true">
+      <reduct id="Cit_m" cfg="C#a C#b C#c C#d C#e C#f"/>
+      <rproduct id="AKG_m" cfg="C#a C#b C#c C#d C#e"/>
+      <rproduct id="CO2_m" cfg="C#f"/>
+    </reaction>
+    <reaction id="GLS" bidirectional="false">
+      <reduct id="Gln_c" cfg="C#a C#b C#c C#d C#e"/>
+      <rproduct id="Glu_c" cfg="C#a C#b C#c C#d C#e"/>
+    </reaction>
+    <reaction id="GLUD" bidirectional="true">
+      <reduct id="Glu_c" cfg="C#a C#b C#c C#d C#e"/>
+      <rproduct id="AKG_m" cfg="C#a C#b C#c C#d C#e"/>
+    </reaction>
+    <reaction id="EX_glu_out" bidirectional="false">
+      <reduct id="Glu_c" cfg="C#a C#b C#c C#d C#e"/>
+    </reaction>
+    <reaction id="OGDH" bidirectional="false">
+      <reduct id="AKG_m" cfg="C#a C#b C#c C#d C#e"/>
+      <rproduct id="Suc_m" cfg="C#b C#c C#d C#e"/>
+      <rproduct id="CO2_m" cfg="C#a"/>
+    </reaction>
+    <reaction id="SDH_FUM" bidirectional="true">
+      <reduct id="Suc_m" cfg="C#a C#b C#c C#d"/>
+      <rproduct id="Mal_m" cfg="C#a C#b C#c C#d"/>
+    </reaction>
+    <reaction id="MDH_m" bidirectional="true">
+      <reduct id="Mal_m" cfg="C#a C#b C#c C#d"/>
+      <rproduct id="OAC_m" cfg="C#a C#b C#c C#d"/>
+    </reaction>
+    <reaction id="ACLY" bidirectional="false">
+      <reduct id="Cit_m" cfg="C#a C#b C#c C#d C#e C#f"/>
+      <rproduct id="AcCoA_c" cfg="C#e C#f"/>
+      <rproduct id="Mal_c" cfg="C#d C#c C#b C#a"/>
+    </reaction>
+    <reaction id="EX_lip" bidirectional="false">
+      <reduct id="AcCoA_c" cfg="C#a C#b"/>
+    </reaction>
+    <reaction id="MAL_SH" bidirectional="true">
+      <reduct id="Mal_c" cfg="C#a C#b C#c C#d"/>
+      <rproduct id="Mal_m" cfg="C#a C#b C#c C#d"/>
+    </reaction>
+    <reaction id="ME1" bidirectional="false">
+      <reduct id="Mal_c" cfg="C#a C#b C#c C#d"/>
+      <rproduct id="Pyr_c" cfg="C#a C#b C#c"/>
+      <rproduct id="CO2_c" cfg="C#d"/>
+    </reaction>
+    <reaction id="CO2_TR" bidirectional="true">
+      <reduct id="CO2_m" cfg="C#a"/>
+      <rproduct id="CO2_c" cfg="C#a"/>
+    </reaction>
+    <reaction id="EX_co2" bidirectional="false">
+      <reduct id="CO2_c" cfg="C#a"/>
+    </reaction>
+  </reactionnetwork>
+  <constraints>
+    <net>
+      <textual>EX_glc &gt;= 8;
+        EX_glc &lt;= 12;
+        EX_lac_in &gt;= 0;
+        EX_lac_in &lt;= 14;
+        EX_gln_in &gt;= 0;
+        EX_gln_in &lt;= 10;
+        EX_ser_in &gt;= 0;
+        EX_ser_in &lt;= 8;
+        PGI &gt;= -4;
+        PGI &lt;= 14;
+        PFK_FBA &gt;= 0;
+        PFK_FBA &lt;= 18;
+        GAP_3PG &gt;= 0;
+        GAP_3PG &lt;= 32;
+        PHGDH &gt;= 0;
+        PHGDH &lt;= 6;
+        EX_ser_out &gt;= 0;
+        EX_ser_out &lt;= 14;
+        PYK &gt;= 0;
+        PYK &lt;= 32;
+        LDH &gt;= -14;
+        LDH &lt;= 26;
+        LAC_TR &gt;= -14;
+        LAC_TR &lt;= 28;
+        EX_lac_out &gt;= 0;
+        EX_lac_out &lt;= 28;
+        G6PD &gt;= 0;
+        G6PD &lt;= 8;
+        NONOX_PPP &gt;= 0;
+        NONOX_PPP &lt;= 6;
+        EX_nuc &gt;= 0;
+        EX_nuc &lt;= 8;
+        MPC &gt;= 0;
+        MPC &lt;= 28;
+        PDH &gt;= 0;
+        PDH &lt;= 24;
+        PC &gt;= 0;
+        PC &lt;= 8;
+        CS &gt;= 0;
+        CS &lt;= 24;
+        IDH &gt;= -4;
+        IDH &lt;= 24;
+        GLS &gt;= 0;
+        GLS &lt;= 12;
+        GLUD &gt;= -8;
+        GLUD &lt;= 14;
+        EX_glu_out &gt;= 0;
+        EX_glu_out &lt;= 14;
+        OGDH &gt;= 0;
+        OGDH &lt;= 24;
+        SDH_FUM &gt;= 0;
+        SDH_FUM &lt;= 24;
+        MDH_m &gt;= -10;
+        MDH_m &lt;= 24;
+        ACLY &gt;= 0;
+        ACLY &lt;= 8;
+        EX_lip &gt;= 0;
+        EX_lip &lt;= 10;
+        MAL_SH &gt;= -12;
+        MAL_SH &lt;= 12;
+        ME1 &gt;= 0;
+        ME1 &lt;= 10;
+        CO2_TR &gt;= -60;
+        CO2_TR &lt;= 60;
+        EX_co2 &gt;= 0;
+        EX_co2 &lt;= 80;</textual>
+    </net>
+  </constraints>
+  <configuration name="[U]Glc" stationary="true">
+    <input pool="Glc_ext" type="isotopomer">
+      <label cfg="000000" purity="1">0.638525</label>
+      <label cfg="111111" purity="1">0.344125</label>
+      <label cfg="111000" purity="1">0.01735</label>
+    </input>
+    <input pool="Gln_ext" type="isotopomer">
+      <label cfg="00000" purity="1">1</label>
+    </input>
+    <input pool="Lac_ext" type="isotopomer">
+      <label cfg="000" purity="1">0.65</label>
+      <label cfg="111" purity="1">0.35</label>
+    </input>
+    <input pool="Ser_ext" type="isotopomer">
+      <label cfg="000" purity="1">1</label>
+    </input>
+    <measurement>
+      <model>
+        <msgroup id="GAP_mdv">
+          <textual>GAP_c[1-3]#M0,1,2,3</textual>
+        </msgroup>
+        <msgroup id="PG3_mdv">
+          <textual>PG3_c[1-3]#M0,1,2,3</textual>
+        </msgroup>
+        <msgroup id="Ser_mdv">
+          <textual>Ser_c[1-3]#M0,1,2,3</textual>
+        </msgroup>
+        <msgroup id="Pyr_mdv">
+          <textual>Pyr_c[1-3]#M0,1,2,3</textual>
+        </msgroup>
+        <msgroup id="Lac_mdv">
+          <textual>Lac_c[1-3]#M0,1,2,3</textual>
+        </msgroup>
+        <msgroup id="R5P_mdv">
+          <textual>R5P_c[1-5]#M0,1,2,3,4,5</textual>
+        </msgroup>
+        <msgroup id="Cit_mdv">
+          <textual>Cit_m[1-6]#M0,1,2,3,4,5,6</textual>
+        </msgroup>
+        <msgroup id="AKG_mdv">
+          <textual>AKG_m[1-5]#M0,1,2,3,4,5</textual>
+        </msgroup>
+        <msgroup id="Glu_mdv">
+          <textual>Glu_c[1-5]#M0,1,2,3,4,5</textual>
+        </msgroup>
+        <msgroup id="Suc_mdv">
+          <textual>Suc_m[1-4]#M0,1,2,3,4</textual>
+        </msgroup>
+        <msgroup id="Mal_mdv">
+          <textual>Mal_m[1-4]#M0,1,2,3,4</textual>
+        </msgroup>
+        <fluxmeasurement>
+          <netflux id="fm_EX_glc">
+            <textual>EX_glc</textual>
+          </netflux>
+        </fluxmeasurement>
+      </model>
+      <data>
+        <datum id="GAP_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="GAP_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="GAP_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="GAP_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="PG3_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="PG3_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="PG3_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="PG3_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="Ser_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="Ser_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="Ser_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="Ser_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="Pyr_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="Pyr_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="Pyr_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="Pyr_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="Lac_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="Lac_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="Lac_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="Lac_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="R5P_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="R5P_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="R5P_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="R5P_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="R5P_mdv" weight="4" stddev="0.015">0.000000</datum>
+        <datum id="R5P_mdv" weight="5" stddev="0.015">0.000000</datum>
+        <datum id="Cit_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="Cit_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="Cit_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="Cit_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="Cit_mdv" weight="4" stddev="0.015">0.000000</datum>
+        <datum id="Cit_mdv" weight="5" stddev="0.015">0.000000</datum>
+        <datum id="Cit_mdv" weight="6" stddev="0.015">0.000000</datum>
+        <datum id="AKG_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="AKG_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="AKG_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="AKG_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="AKG_mdv" weight="4" stddev="0.015">0.000000</datum>
+        <datum id="AKG_mdv" weight="5" stddev="0.015">0.000000</datum>
+        <datum id="Glu_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="Glu_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="Glu_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="Glu_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="Glu_mdv" weight="4" stddev="0.015">0.000000</datum>
+        <datum id="Glu_mdv" weight="5" stddev="0.015">0.000000</datum>
+        <datum id="Suc_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="Suc_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="Suc_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="Suc_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="Suc_mdv" weight="4" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="4" stddev="0.015">0.000000</datum>
+        <datum id="fm_EX_glc" stddev="0.8">10.000000</datum>
+      </data>
+    </measurement>
+  </configuration>
+</fluxml>

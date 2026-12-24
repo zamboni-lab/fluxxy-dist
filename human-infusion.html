@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Human — FLUXXY</title>
+<link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">FLUXXY</a>
+    <nav class="nav-links" aria-label="Primary"><a href="index.html" class="">Overview</a>
+<a href="benchmarks.html" class="">Benchmarks</a>
+<a href="cancer-models.html" class="">Cancer</a>
+<a href="lipid-homeostasis.html" class="">Lipids</a>
+<a href="instationary.html" class="">Instationary</a>
+<a href="spatial.html" class="">Spatial</a>
+<a href="human-infusion.html" class="active">Human</a>
+<a href="downloads.html" class="">Archive</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="hero hero-sm">
+  <h1>Human <i>In Vivo</i> Patient Infusions</h1>
+  <p class="lead">Intraoperative <sup>13</sup>C patient infusions combine rising arterial plasma wash-in, mixed tumor and stromal cell populations, and biopsy-to-biopsy vascular variability. Re-analyzing two landmark <i>Nature</i> patient cohorts demonstrates why explicit wash-in curves, dilution pools, and Bayes-factor topology tests are essential in clinical oncology.</p>
+</section>
+
+<section class="sec" id="gbm-patients">
+  <div class="sec-head"><h2>Human Glioblastoma: Wash-in Kinetics &amp; Margin Flipping</h2></div>
+  <p><a href="https://pubmed.ncbi.nlm.nih.gov/40903569/" target="_blank" rel="noopener">Scott, Wahl &amp; Lyssiotis (<i>Nature</i> 2025)</a> infused eight glioblastoma patients with [U-<sup>13</sup>C]glucose during surgery, collecting 23 biopsies across healthy adjacent cortex, non-enhancing infiltrative margin, and MRI-enhancing tumor core (27 metabolites, 5,107 MDV rows). Because each patient plateaus at a different arterial glucose enrichment (28–48%), FLUXXY conditions every biopsy on its own measured plasma curve. Comparing raw labeling across zones reveals a striking clinical feature: the unresectable non-enhancing margin has already shifted toward tumor metabolism—losing most GABA labeling while adopting core-like succinate and UMP levels.</p>
+  <figure class="fig"><img src="assets/figures/fig_gbm_washin_and_margin.png" alt="fig_gbm_washin_and_margin.png" loading="lazy"><figcaption><strong>Individual arterial plasma wash-in curves and early metabolic flipping in the GBM margin.</strong> Panel A shows arterial [U-<sup>13</sup>C]glucose <i>M</i>+6 enrichment over time for all eight patients; shading indicates the surgical biopsy window. Panel B compares total <sup>13</sup>C-labeled fractions (%) across cortex (blue), non-enhancing margin (amber), and enhancing core (red); margin GABA, succinate, and UMP already converge toward the enhancing core, and lactate labeling exceeds pyruvate and GAP.</figcaption></figure>
+
+  <h3 class="subhead">Bayes-Factor Proof of Compartment-Structured Dilution</h3>
+  <p>Undiluted metabolic models cannot fit enhancing human GBM biopsies: both oxidative cortical (M1) and undiluted biosynthetic/scavenging (M2) topologies fail severely (SSR&nbsp;&gt;&nbsp;1,900). Adding compartment-structured inactive dilution pools (M3) lowers MAP SSR 23.1&times; (<code>1904 &rarr; 82.3</code>) and wins marginal-likelihood comparison by <strong>&Delta;log&nbsp;<i>Z</i>&nbsp;=&nbsp;+898.1&nbsp;nats</strong> (posterior probability <strong>1.000</strong>). Crucially, dilution is not uniform noise: lactate equilibrates rapidly with blood (9–22%), whereas triose-P and TCA pools retain large slowly exchanging buffers (60–83%).</p>
+  <figure class="fig"><img src="assets/figures/fig_gbm_dilution_bayes.png" alt="fig_gbm_dilution_bayes.png" loading="lazy"><figcaption><strong>Formal model selection and inferred dilution-pool structure across surgical zones.</strong> Panel A compares MAP &chi;<sup>2</sup> SSR and marginal log-evidence differences (&Delta;log&nbsp;<i>Z</i> in nats) across competing topologies on the enhancing GBM core. Panel B plots inferred inactive/unlabeled pool fractions (%) across all 11 modeled intermediates in cortex, margin, and enhancing core.</figcaption></figure>
+
+  <h3 class="subhead">Posterior Flux Shifts &amp; Exogenous Serine Scavenging</h3>
+  <p>With wash-in kinetics and dilution pools accounted for, FLUXXY estimates full posterior molar fluxes anchored to <code>EX_glc_in = 10.0 mol / 10 mol Glc uptake</code> (<code>10.0 = 100 mol%</code>; supplying a clinical FDG-PET or arteriovenous glucose uptake rate rescales every reaction linearly to <code>&mu;mol / (100 g &middot; min)</code>). Across surgical zones, FLUXXY independently recovers the <strong>2.35&times; jump in exogenous serine scavenging</strong> (<code>EX_ser_in: 2.19 &rarr; 5.15 mol / 10 mol Glc</code>; 21.9% &rarr; 51.5 mol% of glucose uptake, <i>P</i>&nbsp;=&nbsp;0.940).</p>
+  <figure class="fig"><img src="assets/figures/fig_gbm_flux_posteriors.png" alt="fig_gbm_flux_posteriors.png" loading="lazy"><figcaption><strong>Posterior molar fluxes and 95% credible intervals across human GBM surgical zones.</strong> Anchored to <code>EX_glc_in = 10.0 mol / 10 mol Glc uptake</code>, enhancing cores (red) elevate exogenous lactate import (<code>EX_lac_in</code>) and serine scavenging (<code>EX_ser_in</code>) relative to adjacent cortex (blue) while suppressing lipogenic export (<code>ACLY</code>).</figcaption></figure>
+  <details class="data-fold">
+    <summary>Show Bayes-factor model-comparison table (M1 vs. M2 vs. M3)</summary>
+    <div class="fold-inner"><div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Topology</th><th class="num">log Z</th><th class="num">&Delta;log Z</th><th class="num">Post. Prob.</th><th class="num">MAP SSR</th><th class="num">DOF</th><th class="num">PPC 90%</th></tr></thead>
+      <tbody><tr><td><strong>M3: Scavenging + Dilution Pools</strong></td><td class='num'>86.2</td><td class='num'>+0.0</td><td class='num'><strong>1.000</strong></td><td class='num'>82.3</td><td class='num'>24</td><td class='num'>80.0%</td></tr>
+<tr><td><strong>M2: Biosynthetic + Scavenging</strong></td><td class='num'>-811.9</td><td class='num'>-898.1</td><td class='num'><strong>0.000</strong></td><td class='num'>1904.4</td><td class='num'>35</td><td class='num'>63.6%</td></tr>
+<tr><td><strong>M1: Oxidative Cortical</strong></td><td class='num'>-863.8</td><td class='num'>-950.0</td><td class='num'><strong>0.000</strong></td><td class='num'>1946.4</td><td class='num'>35</td><td class='num'>56.4%</td></tr></tbody>
+    </table></div></div>
+  </details>
+  <div class="dos-group-lbl">Interactive Human GBM Reports</div>
+  <a class="dos-row" href="dossiers/gbm_cortex_vs_enhancing_clinical.html"><div><div class="dos-title">GBM Clinical Monograph</div><div class="dos-desc">Fuel budgets, dilution pools, pathway map, and Bayes factors.</div></div><div class="dos-stat">SSR 82.4<span>mol/10 mol Glc</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/gbm_8patient_cohort.html"><div><div class="dos-title">Patient Cohort Explorer</div><div class="dos-desc">Inspect any of the 23 individual surgical biopsies.</div></div><div class="dos-stat">23 biopsies<span>mol/10 mol Glc</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/gbm_margin_vs_core_diff.html"><div><div class="dos-title">Margin vs. Cortex Diff</div><div class="dos-desc">Paired Bayesian proof of early metabolic flipping in the margin.</div></div><div class="dos-stat">Margin flip<span>mol/10 mol Glc</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/gbm_model_comparison.html"><div><div class="dos-title">Model Selection Dashboard</div><div class="dos-desc">Visual comparison of M1, M2, and M3 evidence and predictive coverage.</div></div><div class="dos-stat">+898 nats<span>Model test</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/gbm_clinical_oed.html"><div><div class="dos-title">Clinical Infusion Trial OED</div><div class="dos-desc">D-optimal tracer allocation over four candidate infusion substrates.</div></div><div class="dos-stat">D = 323.1<span>Trial design</span></div><div class="dos-open">Open &rarr;</div></a>
+</section>
+
+<section class="sec" id="gbm-pdx">
+  <div class="sec-head"><h2>Orthotopic PDX Validation</h2></div>
+  <p>To verify reproducibility under controlled perfusion, <a href="https://pubmed.ncbi.nlm.nih.gov/40903569/" target="_blank" rel="noopener">Scott et al. (2025)</a> infused mice bearing three orthotopic patient-derived xenograft lines (<code>HF2303</code>, <code>GBM12</code>, <code>GBM38</code>; 9,998 MDV rows across 29 metabolites). Pooling all lines inside one dilution-aware FLUXXY workflow (MAP SSR Cortex&nbsp;=&nbsp;<strong>35.6</strong>, Tumor&nbsp;=&nbsp;<strong>78.3</strong>; dossier fluxes in <code>mol / 10 mol Glc uptake</code>) confirms conserved TCA suppression and elevated nucleotide labeling across every patient tumor model.</p>
+  <figure class="fig"><img src="assets/figures/fig_human_gbm_pdx_serine.png" alt="fig_human_gbm_pdx_serine.png" loading="lazy"><figcaption><strong>Reproducible TCA suppression across three orthotopic GBM PDX lines.</strong> Panel A compares pooled total <sup>13</sup>C-labeled fractions (%) between healthy mouse cortex (blue) and orthotopic human tumors (red). Panel B plots dimensionless Tumor / Cortex ratios per PDX line; citrate and glutamate fall consistently below 1.0 (dashed line) while lactate remains near unity.</figcaption></figure>
+  <div class="dos-group-lbl">Interactive PDX &amp; Reference Reports</div>
+  <a class="dos-row" href="dossiers/gbm_pdx_serine_diff.html"><div><div class="dos-title">GBM PDX Differential Plot</div><div class="dos-desc">Pooled Bayesian flux comparison across HF2303, GBM12, and GBM38.</div></div><div class="dos-stat">9,998 rows<span>mol/10 mol Glc</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/human_warburg_report.html"><div><div class="dos-title">Reference Healthy vs. Warburg Report</div><div class="dos-desc">Canonical human central-carbon dossier template.</div></div><div class="dos-stat">Template<span>mol/10 mol Glc</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/human_clinical_cohort.html"><div><div class="dos-title">Reference 12-Sample Clinical Cohort</div><div class="dos-desc">Healthy, Warburg, and Hypoxic cohort stratification demo.</div></div><div class="dos-stat">12 samples<span>mol/10 mol Glc</span></div><div class="dos-open">Open &rarr;</div></a>
+</section>
+
+<section class="sec" id="rcc">
+  <div class="sec-head"><h2>Human Renal Cell Carcinoma Across Six Histologies</h2></div>
+  <p><a href="https://pubmed.ncbi.nlm.nih.gov/39143213/" target="_blank" rel="noopener">Bezwada &amp; DeBerardinis (<i>Nature</i> 2024)</a> infused 78 nephrectomy patients with [U-<sup>13</sup>C]glucose to quantify mitochondrial glucose oxidation across renal cancer subtypes (1,271 ratio measurements). Computing uniform bootstrap 95% confidence intervals of the dimensionless <code>Cit M+2 / Pyr M+3</code> enrichment ratio directly highlights opposing phenotypes relative to adjacent kidney (mean <strong>0.627</strong>): common <strong>ccRCC collapses PDH entry by half</strong> (<code>0.314</code>, <strong>0.50&times;</strong>), while rare <strong>FH-deficient RCC is an extreme oxidative outlier</strong> (<code>0.828</code>, <strong>1.32&times;</strong>).</p>
+  <figure class="fig"><img src="assets/figures/fig_human_rcc_bezwada.png" alt="fig_human_rcc_bezwada.png" loading="lazy"><figcaption><strong>Mitochondrial glucose oxidation across 78 human RCC patients.</strong> Panel A shows mean <code>Cit M+2 / Pyr M+3</code> enrichment ratios with bootstrap 95% CIs across six histologies; the dashed vertical line marks Adjacent Kidney (0.627). Panel B validates ccRCC mitochondrial suppression through three orthogonal dimensionless readouts: second-turn TCA cycling (<code>Cit M+4/M+2</code>), isolated-mitochondrial oxidation, and <code>[4,5-<sup>13</sup>C]Glu / Total Glu</code> retention.</figcaption></figure>
+  <details class="data-fold">
+    <summary>Show 6-histology bootstrap 95% CI table</summary>
+    <div class="fold-inner"><div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Renal Histology</th><th class="num">Samples</th><th class="num">Mean Cit M+2 / Pyr M+3</th><th class="num">Bootstrap 95% CI</th><th class="num">Median</th><th class="num">vs. Adj. Kidney</th></tr></thead>
+      <tbody><tr><td><strong>FH def RCC</strong></td><td class='num'>9</td><td class='num'>0.828</td><td class='num'>[0.662, 1.011]</td><td class='num'>0.767</td><td class='num'><strong>1.32&times;</strong></td></tr>
+<tr><td><strong>Chromophobe</strong></td><td class='num'>10</td><td class='num'>0.683</td><td class='num'>[0.228, 1.287]</td><td class='num'>0.289</td><td class='num'><strong>1.09&times;</strong></td></tr>
+<tr><td><strong>Adjacent Kidney</strong></td><td class='num'>138</td><td class='num'>0.627</td><td class='num'>[0.558, 0.696]</td><td class='num'>0.535</td><td class='num'><strong>1.00&times;</strong></td></tr>
+<tr><td><strong>Papillary</strong></td><td class='num'>32</td><td class='num'>0.551</td><td class='num'>[0.379, 0.756]</td><td class='num'>0.344</td><td class='num'><strong>0.88&times;</strong></td></tr>
+<tr><td><strong>Oncocytoma</strong></td><td class='num'>12</td><td class='num'>0.430</td><td class='num'>[0.259, 0.629]</td><td class='num'>0.285</td><td class='num'><strong>0.68&times;</strong></td></tr>
+<tr><td><strong>ccRCC</strong></td><td class='num'>109</td><td class='num'>0.314</td><td class='num'>[0.277, 0.352]</td><td class='num'>0.237</td><td class='num'><strong>0.50&times;</strong></td></tr></tbody>
+    </table></div></div>
+  </details>
+  <div class="next-ch"><a href="spatial.html">&larr; Spatial</a><a href="downloads.html">Archive &rarr;</a></div>
+</section>
+
+<footer class="foot">
+  <strong>FLUXXY</strong> &middot; Zamboni Lab, Institute of Molecular Systems Biology, ETH Zurich.
+</footer>
+</main>
+
+<div id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="Expanded figure"></div>
+<script>
+document.querySelectorAll('.fig img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb').classList.add('open');
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lb').classList.remove('open');
+});
+</script>
+
+
+</body>
+</html>

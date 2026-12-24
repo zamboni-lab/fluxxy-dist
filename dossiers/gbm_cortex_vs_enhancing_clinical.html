@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Human Glioblastoma Intraoperative [U-13C]Glc Infusion — Clinical Dossier</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --tint: #f7f6f2;
+  --border: #e4e2dc;
+  --border-subtle: #efede8;
+  --ink: #141413;
+  --muted: #57534e;
+  --subtle: #8c877e;
+  --cobalt: #1b435d;
+  --teal: #2e6f68;
+  --teal-soft: #f7f6f2;
+  --vermilion: #b9382c;
+  --vermilion-soft: #f7f6f2;
+  --amber: #9a6b2f;
+  --amber-soft: #f7f6f2;
+  --blue-soft: #f7f6f2;
+  --radius: 2px;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.fx-wrap { max-width: 1080px; margin: 0 auto; padding: 32px 28px 72px; }
+.fx-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap;
+  border-top: 2px solid var(--ink);
+  padding-top: 18px;
+  margin-bottom: 24px;
+}
+.fx-brand {
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 500; color: var(--muted); margin-bottom: 8px;
+}
+.fx-title {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 400; letter-spacing: -0.015em;
+  line-height: 1.2; margin: 0; color: var(--ink);
+}
+.fx-subtitle { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.fx-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fx-btn {
+  appearance: none; border: 1px solid var(--border); background: transparent;
+  color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 500;
+  letter-spacing: 0.02em; padding: 5px 11px; border-radius: 2px; cursor: pointer;
+  text-decoration: none; transition: border-color 0.12s, background 0.12s;
+}
+.fx-btn:hover { background: var(--tint); border-color: var(--ink); }
+.fx-btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.fx-btn-primary:hover { background: var(--cobalt); border-color: var(--cobalt); }
+.fx-btn-sm { padding: 3px 8px; font-size: 11px; }
+.fx-tabs {
+  display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px; padding: 0;
+}
+.fx-tab {
+  appearance: none; border: none; border-bottom: 2px solid transparent;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12.5px; font-weight: 500;
+  letter-spacing: 0.03em; padding: 8px 0 10px; margin-bottom: -1px;
+  cursor: pointer; transition: color 0.12s, border-color 0.12s;
+}
+.fx-tab:hover { color: var(--ink); }
+.fx-tab.active {
+  color: var(--ink); font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+.fx-subtabs {
+  display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-subtle); padding: 0;
+}
+.fx-subtab {
+  appearance: none; border: none; border-bottom: 1.5px solid transparent;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.02em; padding: 6px 0 8px; margin-bottom: -1px; cursor: pointer;
+}
+.fx-subtab:hover { color: var(--ink); }
+.fx-subtab.active { color: var(--cobalt); border-bottom-color: var(--cobalt); font-weight: 600; }
+.fx-panel-view { display: none; }
+.fx-panel-view.active { display: block; }
+.fx-grid { display: grid; gap: 36px; }
+.fx-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fx-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.fx-grid-auto { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .fx-grid-2, .fx-grid-4 { grid-template-columns: 1fr; gap: 24px; } }
+.fx-card {
+  background: transparent; border: none; border-top: 1px solid var(--border);
+  border-radius: 0; padding: 20px 0 8px;
+}
+.fx-card-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+}
+.fx-card-title {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink); margin: 0;
+}
+.fx-sec-num {
+  font-family: var(--font-mono); font-size: 11px; color: var(--subtle);
+  margin-right: 8px; font-weight: 400; letter-spacing: 0.04em;
+}
+.fx-card-desc { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+.fx-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.fx-strip-cell { padding: 16px 20px 16px 0; }
+.fx-strip-cell + .fx-strip-cell {
+  border-left: 1px solid var(--border-subtle); padding-left: 20px;
+}
+@media (max-width: 780px) {
+  .fx-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fx-strip-cell:nth-child(3) { border-left: none; padding-left: 0; }
+  .fx-strip-cell:nth-child(n+3) { border-top: 1px solid var(--border-subtle); }
+}
+.fx-kpi-label {
+  font-family: var(--font-mono);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--subtle); font-weight: 500; margin-bottom: 5px;
+}
+.fx-kpi-val {
+  font-family: var(--font-serif);
+  font-size: 23px; font-weight: 400; letter-spacing: -0.015em;
+  color: var(--ink); line-height: 1.2;
+}
+.fx-kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.fx-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0; border-radius: 0;
+  background: transparent; color: var(--muted); white-space: nowrap;
+}
+.fx-badge::before {
+  content: ""; display: inline-block; width: 5px; height: 5px;
+  background: currentColor; flex-shrink: 0;
+}
+.fx-badge-good { color: var(--teal); }
+.fx-badge-high { color: var(--vermilion); }
+.fx-badge-low { color: var(--cobalt); }
+.fx-badge-warn { color: var(--amber); }
+.fx-badge-muted { color: var(--subtle); }
+.fx-badge-muted::before { display: none; }
+.fx-mono { font-family: var(--font-mono); font-size: 11.5px; }
+.fx-bullets { display: grid; gap: 12px; }
+.fx-bullet {
+  border-left: 2px solid var(--border);
+  padding: 2px 0 2px 14px;
+  background: transparent; border-radius: 0;
+}
+.fx-bullet-headline {
+  font-family: var(--font-serif);
+  font-weight: 400; font-size: 15.5px; color: var(--ink); line-height: 1.35;
+}
+.fx-bullet-detail { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.fx-fold {
+  border-top: 1px solid var(--border);
+  margin-top: 28px; padding-top: 14px;
+}
+.fx-fold > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); padding: 4px 0;
+  user-select: none;
+}
+.fx-fold > summary::-webkit-details-marker { display: none; }
+.fx-fold > summary:hover { color: var(--ink); }
+.fx-fold > summary::after {
+  content: "+"; font-family: var(--font-mono); font-size: 15px;
+  font-weight: 400; color: var(--subtle);
+}
+.fx-fold[open] > summary::after { content: "−"; color: var(--ink); }
+.fx-fold[open] > summary { color: var(--ink); margin-bottom: 14px; }
+.fx-toolbar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.fx-pill-group {
+  display: inline-flex; border: 1px solid var(--border); border-radius: 2px;
+  overflow: hidden; background: transparent;
+}
+.fx-pill {
+  appearance: none; border: none; border-right: 1px solid var(--border);
+  background: transparent; color: var(--muted); font-family: inherit;
+  font-size: 11.5px; font-weight: 500; padding: 5px 11px; cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.fx-pill:last-child { border-right: none; }
+.fx-pill:hover { color: var(--ink); background: var(--tint); }
+.fx-pill.active { background: var(--ink); color: #fff; }
+.fx-input {
+  border: 1px solid var(--border); border-radius: 2px; padding: 5px 9px;
+  font-family: inherit; font-size: 12px; color: var(--ink); background: var(--surface);
+}
+.fx-input:focus { outline: none; border-color: var(--ink); }
+.fx-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
+.fx-bullet-row { padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }
+.fx-bullet-row:last-child { border-bottom: none; }
+.fx-budget-bar {
+  display: flex; height: 8px; border-radius: 1px; overflow: hidden;
+  background: var(--border-subtle); margin: 8px 0 8px;
+}
+.fx-budget-seg { height: 100%; transition: opacity 0.12s; cursor: pointer; }
+.fx-budget-seg:hover { opacity: 0.78; }
+.fx-budget-leg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+.fx-budget-swatch {
+  display: inline-block; width: 7px; height: 7px; border-radius: 0; margin-right: 5px; vertical-align: middle;
+}
+.fx-table-wrap { overflow-x: auto; max-height: 440px; overflow-y: auto; }
+table.fx-table {
+  width: 100%; border-collapse: collapse; font-size: 12.5px;
+}
+table.fx-table th {
+  position: sticky; top: 0; background: var(--bg); text-align: left;
+  padding: 8px 10px 8px 0; border-bottom: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); font-weight: 600; cursor: pointer; user-select: none;
+}
+table.fx-table td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--border-subtle); }
+table.fx-table tr:hover td { background: var(--tint); }
+.fx-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; }
+@media (max-width: 920px) { .fx-map-layout { grid-template-columns: 1fr; } }
+.fx-drawer {
+  background: transparent; border-left: 1px solid var(--border);
+  border-radius: 0; padding: 0 0 0 20px; font-size: 12.5px;
+}
+@media (max-width: 920px) {
+  .fx-drawer { border-left: none; border-top: 1px solid var(--border); padding: 14px 0 0; }
+}
+.fx-tooltip {
+  position: fixed; z-index: 9999; pointer-events: none; display: none;
+  background: var(--ink); color: #fff; padding: 7px 10px;
+  border-radius: 2px; font-size: 11.5px; line-height: 1.45; max-width: 280px;
+}
+.fx-slider-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; flex-wrap: wrap; }
+.fx-slider-row input[type=range] { flex: 1; min-width: 180px; accent-color: var(--ink); }
+.fx-dil-bar {
+  display: flex; height: 6px; border-radius: 1px; overflow: hidden;
+  background: var(--border-subtle); margin-top: 6px;
+}
+.fx-foot {
+  margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em;
+  color: var(--subtle); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.fx-svg-box svg { width: 100%; height: auto; display: block; }
+@media print {
+  body { background: #fff; }
+  .fx-tabs, .fx-subtabs, .fx-actions, .fx-toolbar, .no-print { display: none !important; }
+  .fx-card { break-inside: avoid; }
+  .fx-wrap { padding: 0; max-width: none; }
+  .fx-panel-view.print-include { display: block !important; }
+}
+</style>
+</head>
+<body>
+<!-- FLUXXY_UNIFIED_PORT_NAV_START -->
+<style>.fxp-bar{position:sticky;top:0;z-index:9999;background:rgba(255,255,255,0.98);border-bottom:1px solid #dcdad4;font-family:'Helvetica Neue',Arial,sans-serif;}.fxp-in{max-width:1180px;margin:0 auto;padding:0 24px;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}.fxp-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}.fxp-mark{font-family:'SF Mono',Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:0.15em;color:#161615;text-decoration:none;}.fxp-sep{color:#b5b2aa;font-size:12px;}.fxp-back{font-size:12.5px;color:#1b435d;text-decoration:none;font-weight:500;}.fxp-back:hover{text-decoration:underline;}.fxp-unit{font-family:'SF Mono',Consolas,monospace;font-size:11px;color:#615e57;white-space:nowrap;}.fxp-nav{display:flex;gap:14px;flex-wrap:wrap;}.fxp-a{font-size:12.5px;color:#615e57;text-decoration:none;padding:12px 0;border-bottom:2px solid transparent;white-space:nowrap;}.fxp-a:hover{color:#161615;}.fxp-act{color:#161615;font-weight:600;border-bottom-color:#161615;}@media print{.fxp-bar{display:none!important;}}</style><nav class="fxp-bar" aria-label="FLUXXY"><div class="fxp-in"><div class="fxp-left"><a class="fxp-mark" href="../index.html">FLUXXY</a><span class="fxp-sep">&middot;</span><a class="fxp-back" href="../human-infusion.html">&larr; Human</a><span class="fxp-sep">&middot;</span><span class="fxp-unit">Units: mol / 10 mol Glc uptake</span></div><div class="fxp-nav"><a href="../index.html" class="fxp-a">Overview</a><a href="../benchmarks.html" class="fxp-a">Benchmarks</a><a href="../cancer-models.html" class="fxp-a">Cancer</a><a href="../lipid-homeostasis.html" class="fxp-a">Lipids</a><a href="../instationary.html" class="fxp-a">Instationary</a><a href="../spatial.html" class="fxp-a">Spatial</a><a href="../human-infusion.html" class="fxp-a fxp-act">Human</a><a href="../downloads.html" class="fxp-a">Archive</a></div></div></nav>
+<!-- FLUXXY_UNIFIED_PORT_NAV_END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="fx-wrap">
+  <header class="fx-header">
+    <div>
+      <div class="fx-brand">FLUXXY &middot; METABOLIC DOSSIER</div>
+      <h1 class="fx-title">Human Glioblastoma Intraoperative [U-13C]Glc Infusion — Clinical Dossier</h1>
+      <p class="fx-subtitle">Model: human_gbm_mfa · Comparison: Enhancing GBM Core vs. Normal Cortex · Human Brain / Glioblastoma Metabolic Panel</p>
+    </div>
+    <div class="fx-actions no-print">
+      
+      <button class="fx-btn" onclick="window.print()">Print / PDF</button>
+    </div>
+  </header>
+  
+    <nav class="fx-tabs no-print">
+      <button class="fx-tab" data-view="clinical">Clinical</button>
+      <button class="fx-tab" data-view="pathway">Pathway</button>
+      
+      <button class="fx-tab" data-view="expert">Expert</button>
+    </nav>
+
+    <!-- 1. CLINICAL VIEW -->
+    <section id="view-clinical" class="fx-panel-view print-include">
+      <div class="fx-strip"><div class="fx-strip-cell"><div class="fx-kpi-label">Fit Confidence</div><div class="fx-kpi-val">χ²/dof 3.43</div><div class="fx-kpi-sub">Review residuals</div></div><div class="fx-strip-cell"><div class="fx-kpi-label">Key Signals</div><div class="fx-kpi-val">5 / 7</div><div class="fx-kpi-sub">Physiological axes flagged</div></div><div class="fx-strip-cell"><div class="fx-kpi-label">Network Scope</div><div class="fx-kpi-val">33</div><div class="fx-kpi-sub">26 metabolites</div></div><div class="fx-strip-cell"><div class="fx-kpi-label">Comparison</div><div class="fx-kpi-val">1 shifted</div><div class="fx-kpi-sub">Enhancing GBM Core vs. Normal Cortex</div></div></div>
+      <div style="margin-bottom:32px">
+        <div class="fx-card-head"><h3 class="fx-card-title"><span class="fx-sec-num">00</span>Summary Findings</h3><span class="fx-badge fx-badge-muted">Rule-grounded from posterior draws</span></div>
+        <div class="fx-bullets"><div class="fx-bullet" style="border-left-color:#9A6B2F"><div class="fx-bullet-headline">Review model fit before clinical interpretation <span class="fx-badge fx-badge-muted" style="margin-left:8px">Data Quality</span></div><div class="fx-bullet-detail">Poor fit (χ²/dof = 3.43) — check missing pathways or dilution pools.</div></div><div class="fx-bullet" style="border-left-color:#B9382C"><div class="fx-bullet-headline">5 physiological axis shift(s) detected <span class="fx-badge fx-badge-muted" style="margin-left:8px">Key Phenotype</span></div><div class="fx-bullet-detail">Most notable: Citrate Export / Lipogenesis (ACLY / EX_glc) (Within range, 96% prob.); Exogenous Serine Scavenging (EX_ser_in / EX_glc) (Scavenging-Dependent, 89% prob.); Circulating Lactate Import (EX_lac_in / EX_glc) (High Lactate Import, 89% prob.).</div></div><div class="fx-bullet" style="border-left-color:#1B435D"><div class="fx-bullet-headline">1 of 33 fluxes shifted with ≥95% credible separation <span class="fx-badge fx-badge-muted" style="margin-left:8px">Rewiring</span></div><div class="fx-bullet-detail">Largest changes: EX_glc (+0.71, P=99%).</div></div></div>
+      </div>
+      <div class="fx-grid fx-grid-2" style="margin-bottom:8px">
+        <div class="fx-card">
+          <div class="fx-card-head"><div><h3 class="fx-card-title"><span class="fx-sec-num">01</span>Metabolic Lab Report</h3><p class="fx-card-desc">Shaded band = reference range &middot; Click any metric to highlight on map.</p></div></div>
+          <div id="clin-indices"></div>
+        </div>
+        <div class="fx-card">
+          <div class="fx-card-head"><div><h3 class="fx-card-title"><span class="fx-sec-num">02</span>Fuel &amp; Energy Allocation</h3><p class="fx-card-desc">Carbon, ATP, and redox routing (posterior medians).</p></div></div>
+          <div id="clin-budgets"></div>
+        </div>
+      </div>
+      <div class="fx-card" id="forks-card" style="margin-top:20px;display:none">
+        <div class="fx-card-head">
+          <div>
+            <h3 class="fx-card-title"><span class="fx-sec-num">03</span>Key Metabolic Forks</h3>
+            <p class="fx-card-desc">Decision points governing pathway fate (thin upper bar = baseline &middot; thick bar = current &middot; click any fork to highlight on the map).</p>
+          </div>
+        </div>
+        <div id="clin-forks" class="fx-grid fx-grid-2" style="gap:24px"></div>
+      </div>
+      <details class="fx-fold no-print" id="whatif-card">
+        <summary>04 &middot; Explore hypothetical enzyme perturbation (What-If)</summary>
+        <p class="fx-card-desc" style="margin-bottom:10px">Projected downstream rerouting via posterior covariance conditioning (live solver when running <code>fluxxy serve</code>).</p>
+        <div class="fx-slider-row">
+          <label style="font-size:12px;font-weight:500">Target:</label>
+          <select id="wi-rxn" class="fx-input"></select>
+          <input id="wi-slider" type="range" min="0" max="200" step="5" value="100">
+          <span id="wi-pct" class="fx-badge fx-badge-low" style="min-width:58px;justify-content:center">100%</span>
+          <button class="fx-btn fx-btn-sm" id="wi-reset">Reset</button>
+        </div>
+        <div id="wi-results"></div>
+      </details>
+    </section>
+
+    <!-- 2. PATHWAY VIEW -->
+    <section id="view-pathway" class="fx-panel-view">
+      <div class="fx-toolbar">
+        <div class="fx-pill-group">
+          <button class="fx-pill pw-mode active" data-mode="carbon">Carbon Flow</button>
+          <button class="fx-pill pw-mode" data-mode="diff">Rewiring &Delta;</button>
+          <button class="fx-pill pw-mode" data-mode="fog">Uncertainty Fog</button>
+          <button class="fx-pill pw-mode" data-mode="sankey">Carbon River</button>
+        </div>
+        <label class="fx-toggle"><input type="checkbox" id="pw-xch"> Exchange halos</label>
+        <label class="fx-toggle"><input type="checkbox" id="pw-vals" checked> Values</label>
+        <label class="fx-toggle"><input type="checkbox" id="pw-ids"> Reaction IDs</label>
+        <span id="pw-sk-color-wrap" style="display:none"><label class="fx-toggle"><input type="checkbox" id="pw-sk-delta"> Color by &Delta;</label></span>
+        <button class="fx-btn fx-btn-sm" id="pw-clear-hl" style="display:none">Clear highlight</button>
+        <span id="pw-zoom-wrap" style="margin-left:auto;display:inline-flex;gap:4px;align-items:center">
+          <button class="fx-btn fx-btn-sm" id="pw-zoom-in" title="Zoom in">+</button>
+          <button class="fx-btn fx-btn-sm" id="pw-zoom-out" title="Zoom out">&minus;</button>
+          <button class="fx-btn fx-btn-sm" id="pw-zoom-rst" title="Reset view">1:1</button>
+          <button class="fx-btn fx-btn-sm" onclick="fxDownloadSvg('pw-svg','fluxxy_pathway.svg')">&darr; SVG</button>
+        </span>
+      </div>
+      <div class="fx-map-layout">
+        <div id="pw-canvas" class="fx-svg-box" style="background:#fafaf7;min-height:360px"></div>
+        <aside class="fx-drawer" id="pw-drawer">
+          <div class="fx-kpi-label" style="margin-bottom:8px">Inspector</div>
+          <div id="pw-inspector" style="color:var(--muted)">Click any reaction arrow or metabolite node to inspect posterior flux, uncertainty, and exchange activity.</div>
+        </aside>
+      </div>
+      <details class="fx-fold" style="margin-top:24px">
+        <summary>Show full reaction flux table &amp; 95% credible intervals</summary>
+        <div class="fx-card-head">
+          <span class="fx-card-desc">Search by enzyme name, reaction ID, or pathway</span>
+          <input id="pw-search" class="fx-input" placeholder="Filter reactions...">
+        </div>
+        <div id="pw-table-wrap" class="fx-table-wrap"></div>
+      </details>
+    </section>
+
+    <!-- 3. KINETICS VIEW -->
+    <section id="view-kinetics" class="fx-panel-view">
+      <div class="fx-card" style="margin-bottom:16px">
+        <div class="fx-card-head">
+          <div><h3 class="fx-card-title">Pool Size vs. Turnover Quadrant</h3><p class="fx-card-desc">Distinguishes downstream bottlenecks (high pool, slow turnover) from hidden high-demand nodes (small pool, fast turnover).</p></div>
+          <button class="fx-btn fx-btn-sm" onclick="fxDownloadSvg('rep-quad-svg','turnover_quadrant.svg')">&darr; SVG</button>
+        </div>
+        <div id="rep-quad" class="fx-svg-box"></div>
+      </div>
+      <div class="fx-card" id="rep-dil-card" style="margin-bottom:16px;display:none">
+        <div class="fx-card-head"><h3 class="fx-card-title">Active vs. Inactive / Diluted Pool Fractions</h3></div>
+        <div id="rep-dil-bars"></div>
+      </div>
+      <div class="fx-card" id="rep-inst-card" style="display:none">
+        <div class="fx-card-head"><h3 class="fx-card-title">Dynamic Labeling Trajectories (INST-MFA)</h3><input id="rep-inst-q" class="fx-input" placeholder="Filter fragment..."></div>
+        <div id="rep-inst-grid" class="fx-grid fx-grid-auto"></div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERT VIEW -->
+    <section id="view-expert" class="fx-panel-view">
+      <div class="fx-subtabs">
+        <button class="fx-subtab active" data-sub="contraction">Contraction</button>
+        <button class="fx-subtab" data-sub="corr">Correlations &amp; Ridges</button>
+        <button class="fx-subtab" data-sub="profile">Profile Likelihood</button>
+        <button class="fx-subtab" data-sub="ppc">PPC &amp; SBC</button>
+        <button class="fx-subtab" data-sub="models">Models &amp; OED</button>
+      </div>
+      <div id="ex-contraction" class="ex-pane"></div>
+      <div id="ex-corr" class="ex-pane" style="display:none"></div>
+      <div id="ex-profile" class="ex-pane" style="display:none"></div>
+      <div id="ex-ppc" class="ex-pane" style="display:none"></div>
+      <div id="ex-models" class="ex-pane" style="display:none"></div>
+    </section>
+    
+  <footer class="fx-foot">
+    <span>Offline monograph &middot; zero external dependencies</span>
+    <span>Zamboni Lab &middot; ETH Zurich</span>
+  </footer>
+</div>
+<div id="fx-tooltip" class="fx-tooltip"></div>
+<script id="fx-data" type="application/json">{"title":"Human Glioblastoma Intraoperative [U-13C]Glc Infusion \u2014 Clinical Dossier","model_id":"human_gbm_mfa","labels":["Normal Cortex","Enhancing GBM Core"],"default_view":"clinical","live_api_base":null,"bullets":[{"severity":"warn","category":"Data Quality","headline":"Review model fit before clinical interpretation","detail":"Poor fit (\u03c7\u00b2/dof = 3.43) \u2014 check missing pathways or dilution pools."},{"severity":"alert","category":"Key Phenotype","headline":"5 physiological axis shift(s) detected","detail":"Most notable: Citrate Export / Lipogenesis (ACLY / EX_glc) (Within range, 96% prob.); Exogenous Serine Scavenging (EX_ser_in / EX_glc) (Scavenging-Dependent, 89% prob.); Circulating Lactate Import (EX_lac_in / EX_glc) (High Lactate Import, 89% prob.)."},{"severity":"info","category":"Rewiring","headline":"1 of 33 fluxes shifted with \u226595% credible separation","detail":"Largest changes: EX_glc (+0.71, P=99%)."}],"phenotype":{"model_id":"human_gbm_mfa","title":"Human Brain / Glioblastoma Metabolic Panel","indices":[{"id":"pdh_oxidation","name":"Glucose Entering Mitochondria (PDH / 2\u00b7EX_glc)","category":"Fuel Selection","unit":"%","description":"Share of glucose-derived 3-carbon units oxidized through pyruvate dehydrogenase.","median":92.61858896601578,"mean":76.7126871954986,"ci_low":40.12122187221956,"ci_high":106.19118007618604,"ci_width":66.06995820396648,"ref_low":45.0,"ref_high":90.0,"status":"normal","status_label":"Within range","reactions":["EX_glc","PDH"],"baseline_median":58.5624549271576,"baseline_ci_low":55.41874593552631,"baseline_ci_high":115.73370934741831,"delta_median":27.701734222507,"prob_gt_baseline":0.576,"prob_direction":0.576,"shifted":false,"narrative":"No clear shift vs. baseline"},{"id":"lac_import_share","name":"Circulating Lactate Import (EX_lac_in / EX_glc)","category":"Fuel Selection","unit":"ratio","description":"Direct blood-lactate entry explaining higher lactate than triose-P labeling.","median":0.9032126933105804,"mean":0.9403709454093045,"ci_low":0.6482188239355348,"ci_high":1.3556064325628066,"ci_width":0.7073876086272718,"ref_low":0.0,"ref_high":0.4,"status":"high","status_label":"High Lactate Import","reactions":["EX_glc","EX_lac_in"],"baseline_median":0.3687943638963909,"baseline_ci_low":0.27135391992432356,"baseline_ci_high":1.1253686328540569,"delta_median":0.5315218913515058,"prob_gt_baseline":0.888,"prob_direction":0.888,"shifted":false,"narrative":"Suggests higher (89% prob.)"},{"id":"pc_anaplerosis","name":"Pyruvate Carboxylation (PC / PDH)","category":"Anaplerosis","unit":"ratio","description":"Astrocytic/tumor anaplerotic OAC replenishment relative to PDH oxidation.","median":0.03602873631732044,"mean":0.05200764739470031,"ci_low":0.004871053247524926,"ci_high":0.13677891758839344,"ci_width":0.1319078643408685,"ref_low":0.1,"ref_high":0.35,"status":"low","status_label":"Low PC","reactions":["PC","PDH"],"baseline_median":0.02559346009649918,"baseline_ci_low":0.00714306200379259,"baseline_ci_high":0.040932893667354316,"delta_median":0.014222758231357803,"prob_gt_baseline":0.758,"prob_direction":0.758,"shifted":false,"narrative":"Suggests higher (76% prob.)"},{"id":"serine_scavenging","name":"Exogenous Serine Scavenging (EX_ser_in / EX_glc)","category":"Biosynthesis","unit":"ratio","description":"Environmental serine uptake replacing de novo synthesis from 3PG.","median":0.5031940752773428,"mean":0.5156490785242335,"ci_low":0.3500717845816463,"ci_high":0.6971586699656241,"ci_width":0.34708688538397786,"ref_low":0.0,"ref_high":0.25,"status":"high","status_label":"Scavenging-Dependent","reactions":["EX_glc","EX_ser_in"],"baseline_median":0.12586943209710794,"baseline_ci_low":0.062165647407069674,"baseline_ci_high":0.5623987165811325,"delta_median":0.32744363407357785,"prob_gt_baseline":0.89,"prob_direction":0.89,"shifted":false,"narrative":"Suggests higher (89% prob.)"},{"id":"gln_fuel_share","name":"Glutamine Fuel Entry (EX_gln_in / EX_glc)","category":"Fuel Selection","unit":"ratio","description":"Anaplerotic glutamine carbon feeding glutamate/\u03b1-KG.","median":0.07563959174048977,"mean":0.1034429240918669,"ci_low":0.014252739109361787,"ci_high":0.36817978279307173,"ci_width":0.3539270436837099,"ref_low":0.05,"ref_high":0.3,"status":"normal","status_label":"Within range","reactions":["EX_glc","EX_gln_in"],"baseline_median":0.05023502075160719,"baseline_ci_low":0.0007782504082008395,"baseline_ci_high":0.15062257221404343,"delta_median":0.04741960619843798,"prob_gt_baseline":0.626,"prob_direction":0.626,"shifted":false,"narrative":"No clear shift vs. baseline"},{"id":"ppp_fraction","name":"PPP / Nucleotide Diversion (G6PD / EX_glc)","category":"Redox & Growth","unit":"%","description":"Glucose-6-phosphate carbon routed to ribose-5-phosphate and NADPH.","median":62.57643280583102,"mean":57.625926451838616,"ci_low":35.841903523871835,"ci_high":71.62610862414732,"ci_width":35.784205100275486,"ref_low":5.0,"ref_high":20.0,"status":"high","status_label":"Biosynthetic Growth","reactions":["EX_glc","G6PD"],"baseline_median":75.9288003183581,"baseline_ci_low":38.24383994416375,"baseline_ci_high":78.61746035039167,"delta_median":-12.901365581220961,"prob_gt_baseline":0.138,"prob_direction":0.862,"shifted":false,"narrative":"Suggests lower (86% prob.)"},{"id":"lipogenesis_share","name":"Citrate Export / Lipogenesis (ACLY / EX_glc)","category":"Biosynthesis","unit":"ratio","description":"Mitochondrial citrate exported for cytosolic acetyl-CoA synthesis.","median":0.25797355873167843,"mean":0.21691653476536185,"ci_low":0.02989186295932658,"ci_high":0.37898410009340583,"ci_width":0.3490922371340792,"ref_low":0.05,"ref_high":0.28,"status":"normal","status_label":"Within range","reactions":["ACLY","EX_glc"],"baseline_median":0.4333430361224312,"baseline_ci_low":0.15835820862409455,"baseline_ci_high":0.5668741298296357,"delta_median":-0.1439142286244117,"prob_gt_baseline":0.036,"prob_direction":0.964,"shifted":true,"narrative":"96% probability lower than baseline"}],"budgets":[]},"graph":{"model_id":"human_gbm_mfa","nodes":[{"id":"AKG_m","label":"AKG_m","compartment":"c","n_carbons":5,"x":0.44,"y":0.14,"throughput":88.261,"pool_size":null,"is_cofactor":false},{"id":"AcCoA_c","label":"AcCoA_c","compartment":"c","n_carbons":2,"x":0.92,"y":0.14,"throughput":10.265,"pool_size":null,"is_cofactor":false},{"id":"AcCoA_m","label":"AcCoA_m","compartment":"c","n_carbons":2,"x":0.92,"y":0.5,"throughput":81.232,"pool_size":null,"is_cofactor":false},{"id":"CO2_c","label":"CO2_c","compartment":"c","n_carbons":1,"x":0.32,"y":0.14,"throughput":70.842,"pool_size":null,"is_cofactor":true},{"id":"CO2_m","label":"CO2_m","compartment":"c","n_carbons":1,"x":0.56,"y":0.14,"throughput":140.271,"pool_size":null,"is_cofactor":true},{"id":"Cit_m","label":"Cit_m","compartment":"c","n_carbons":6,"x":0.8,"y":0.14,"throughput":110.661,"pool_size":null,"is_cofactor":false},{"id":"F6P_c","label":"F6P_c","compartment":"c","n_carbons":6,"x":0.32,"y":0.32,"throughput":48.837,"pool_size":null,"is_cofactor":false},{"id":"GAP_c","label":"GAP_c","compartment":"c","n_carbons":3,"x":0.44,"y":0.86,"throughput":63.973,"pool_size":null,"is_cofactor":false},{"id":"Glc_c","label":"Glc_c","compartment":"c","n_carbons":6,"x":0.2,"y":0.14,"throughput":59.649,"pool_size":null,"is_cofactor":false},{"id":"Glc_ext","label":"Glc_ext","compartment":"c","n_carbons":6,"x":0.08,"y":0.14,"throughput":30.065,"pool_size":null,"is_cofactor":false},{"id":"Gln_c","label":"Gln_c","compartment":"c","n_carbons":5,"x":0.2,"y":0.38,"throughput":3.862,"pool_size":null,"is_cofactor":false},{"id":"Gln_ext","label":"Gln_ext","compartment":"c","n_carbons":5,"x":0.08,"y":0.38,"throughput":1.931,"pool_size":null,"is_cofactor":false},{"id":"Glu_c","label":"Glu_c","compartment":"c","n_carbons":5,"x":0.32,"y":0.5,"throughput":4.709,"pool_size":null,"is_cofactor":false},{"id":"Lac_c","label":"Lac_c","compartment":"c","n_carbons":3,"x":0.32,"y":0.68,"throughput":29.504,"pool_size":null,"is_cofactor":false},{"id":"Lac_e","label":"Lac_e","compartment":"c","n_carbons":3,"x":0.2,"y":0.62,"throughput":27.201,"pool_size":null,"is_cofactor":false},{"id":"Lac_ext","label":"Lac_ext","compartment":"c","n_carbons":3,"x":0.08,"y":0.62,"throughput":13.6,"pool_size":null,"is_cofactor":false},{"id":"Mal_c","label":"Mal_c","compartment":"c","n_carbons":4,"x":0.92,"y":0.86,"throughput":12.565,"pool_size":null,"is_cofactor":false},{"id":"Mal_m","label":"Mal_m","compartment":"c","n_carbons":4,"x":0.68,"y":0.14,"throughput":69.494,"pool_size":null,"is_cofactor":false},{"id":"OAC_m","label":"OAC_m","compartment":"c","n_carbons":4,"x":0.68,"y":0.5,"throughput":89.838,"pool_size":null,"is_cofactor":false},{"id":"PG3_c","label":"PG3_c","compartment":"c","n_carbons":3,"x":0.56,"y":0.5,"throughput":52.586,"pool_size":null,"is_cofactor":false},{"id":"Pyr_c","label":"Pyr_c","compartment":"c","n_carbons":3,"x":0.68,"y":0.86,"throughput":59.135,"pool_size":null,"is_cofactor":false},{"id":"Pyr_m","label":"Pyr_m","compartment":"c","n_carbons":3,"x":0.8,"y":0.86,"throughput":57.414,"pool_size":null,"is_cofactor":false},{"id":"R5P_c","label":"R5P_c","compartment":"c","n_carbons":5,"x":0.32,"y":0.86,"throughput":33.224,"pool_size":null,"is_cofactor":false},{"id":"Ser_c","label":"Ser_c","compartment":"c","n_carbons":3,"x":0.2,"y":0.86,"throughput":23.754,"pool_size":null,"is_cofactor":false},{"id":"Ser_ext","label":"Ser_ext","compartment":"c","n_carbons":3,"x":0.08,"y":0.86,"throughput":7.583,"pool_size":null,"is_cofactor":false},{"id":"Suc_m","label":"Suc_m","compartment":"c","n_carbons":4,"x":0.56,"y":0.86,"throughput":69.998,"pool_size":null,"is_cofactor":false}],"edges":[{"id":"EX_glc","name":"Glucose Uptake","pathway":"Nutrient Uptake","sources":["Glc_ext"],"targets":["Glc_c"],"is_boundary":false,"net":10.021598527969303,"mean":9.998752534790857,"ci_low":9.503875668102845,"ci_high":10.505254098708415,"ci_width":1.0013784306055697,"carbon_flux":60.12959116781582,"baseline_net":9.2938,"baseline_carbon_flux":55.7631,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.25034460765139244,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":0.7143937563907237,"log2_fc":0.09876556693166368,"prob_direction":0.986,"prob_b_gt_a":0.986,"significant":true}},{"id":"EX_lac_in","name":"Circulating Lactate Import","pathway":"Nutrient Uptake","sources":["Lac_ext"],"targets":["Lac_e"],"is_boundary":false,"net":9.0669278654279,"mean":9.383041072199166,"ci_low":6.590462215903705,"ci_high":13.610219475257693,"ci_width":7.019757259353988,"carbon_flux":27.2007835962837,"baseline_net":3.4838,"baseline_carbon_flux":10.4515,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.5014112328109992,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":5.47309241767079,"log2_fc":1.081539746337273,"prob_direction":0.904,"prob_b_gt_a":0.904,"significant":false}},{"id":"EX_gln_in","name":"Glutamine Uptake","pathway":"Nutrient Uptake","sources":["Gln_ext"],"targets":["Gln_c"],"is_boundary":false,"net":0.7724396055318028,"mean":1.0271839674853476,"ci_low":0.1445449404441515,"ci_high":3.5364809404384987,"ci_width":3.391935999994347,"carbon_flux":3.862198027659014,"baseline_net":0.4663,"baseline_carbon_flux":2.3317,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.3391935999994347,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":0.506052597333394,"log2_fc":1.2330081637560484,"prob_direction":0.65,"prob_b_gt_a":0.65,"significant":false}},{"id":"EX_ser_in","name":"Exogenous Serine Scavenging","pathway":"Biosynthesis","sources":["Ser_ext"],"targets":["Ser_c"],"is_boundary":false,"net":5.055635580256223,"mean":5.146959835326934,"ci_low":3.446224441418567,"ci_high":6.751476491764673,"ci_width":3.305252050346106,"carbon_flux":15.16690674076867,"baseline_net":1.1934,"baseline_carbon_flux":3.5801,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.4131565062932632,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":3.3376287299393192,"log2_fc":1.2326143678472046,"prob_direction":0.94,"prob_b_gt_a":0.94,"significant":false}},{"id":"PGI","name":"Glucose-6-P Isomerase","pathway":"Glycolysis","sources":["Glc_c"],"targets":["F6P_c"],"is_boundary":false,"net":3.7476235646540426,"mean":4.242054952299087,"ci_low":2.8582146058216185,"ci_high":6.3961150936351645,"ci_width":3.537900487813546,"carbon_flux":22.485741387924257,"baseline_net":2.2652,"baseline_carbon_flux":13.5915,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.29482504065112886,"exchange_rho":0.0,"reversible":true,"diff":{"delta_median":1.4312572515599973,"log2_fc":0.6061718665761626,"prob_direction":0.918,"prob_b_gt_a":0.918,"significant":false}},{"id":"PFK_FBA","name":"Glycolytic Commitment (PFK)","pathway":"Glycolysis","sources":["F6P_c"],"targets":["GAP_c"],"is_boundary":false,"net":7.769234936934366,"mean":7.860012369748363,"ci_low":6.9180622186848115,"ci_high":8.716770910165621,"ci_width":1.79870869148081,"carbon_flux":46.61540962160619,"baseline_net":5.926,"baseline_carbon_flux":35.5561,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.14989239095673415,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":1.85977729079918,"log2_fc":0.31988806819840837,"prob_direction":0.958,"prob_b_gt_a":0.958,"significant":false}},{"id":"GAP_3PG","name":"Triose-P \u2192 3PG","pathway":"Glycolysis","sources":["GAP_c"],"targets":["PG3_c"],"is_boundary":false,"net":17.586011580272892,"mean":17.52900344822132,"ci_low":15.655214901176835,"ci_high":18.66007872231405,"ci_width":3.0048638211372154,"carbon_flux":52.75803474081867,"baseline_net":13.6941,"baseline_carbon_flux":41.0823,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.12520265921405063,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":3.947565941648625,"log2_fc":0.288805183788652,"prob_direction":0.974,"prob_b_gt_a":0.974,"significant":false}},{"id":"PHGDH","name":"De Novo Serine (PHGDH)","pathway":"Biosynthesis","sources":["PG3_c"],"targets":["Ser_c"],"is_boundary":false,"net":2.7863698638830563,"mean":2.6263214106785417,"ci_low":1.0118710991735387,"ci_high":3.5986741168157916,"ci_width":2.5868030176422527,"carbon_flux":8.359109591649169,"baseline_net":2.9032,"baseline_carbon_flux":8.7095,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.43113383627370877,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":-0.45583155392913843,"log2_fc":-0.2620999676205747,"prob_direction":0.6679999999999999,"prob_b_gt_a":0.332,"significant":false}},{"id":"EX_ser_out","name":"EX_ser_out","pathway":"Central","sources":["Ser_c"],"targets":[],"is_boundary":true,"net":7.994145743868651,"mean":7.773281246005477,"ci_low":5.9717354531884945,"ci_high":9.586673368188478,"ci_width":3.6149379149999836,"carbon_flux":23.982437231605953,"baseline_net":4.2254,"baseline_carbon_flux":12.6763,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.2582098510714274,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":3.0762078241490696,"log2_fc":0.5417349924957846,"prob_direction":0.826,"prob_b_gt_a":0.826,"significant":false}},{"id":"PYK","name":"Pyruvate Kinase","pathway":"Glycolysis","sources":["PG3_c"],"targets":["Pyr_c"],"is_boundary":false,"net":14.68515849366584,"mean":14.90268203754277,"ci_low":12.867809756909004,"ci_high":16.40109915365561,"ci_width":3.533289396746607,"carbon_flux":44.05547548099752,"baseline_net":10.6467,"baseline_carbon_flux":31.9402,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.14722039153110864,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":4.2636674800755365,"log2_fc":0.41215808454768044,"prob_direction":0.94,"prob_b_gt_a":0.94,"significant":false}},{"id":"LDH","name":"Lactate Dehydrogenase","pathway":"Fermentation","sources":["Pyr_c"],"targets":["Lac_c"],"is_boundary":false,"net":-4.862817407194331,"mean":-0.6406786559069433,"ci_low":-7.513537511817414,"ci_high":7.630081355788341,"ci_width":15.143618867605754,"carbon_flux":14.588452221582994,"baseline_net":-1.0094,"baseline_carbon_flux":3.0281,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.37859047169014387,"exchange_rho":0.0,"reversible":true,"diff":{"delta_median":-2.6865203668653486,"log2_fc":-1.385945531478775,"prob_direction":0.5740000000000001,"prob_b_gt_a":0.426,"significant":false}},{"id":"LAC_TR","name":"MCT Lactate Transport","pathway":"Transport","sources":["Lac_e"],"targets":["Lac_c"],"is_boundary":false,"net":9.06692786542791,"mean":9.383041072199179,"ci_low":6.5904622159037105,"ci_high":13.610219475257702,"ci_width":7.019757259353992,"carbon_flux":27.20078359628373,"baseline_net":3.4838,"baseline_carbon_flux":10.4515,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.5014112328109994,"exchange_rho":0.0,"reversible":true,"diff":{"delta_median":5.473092417670801,"log2_fc":1.081539746337273,"prob_direction":0.904,"prob_b_gt_a":0.904,"significant":false}},{"id":"EX_lac_out","name":"Lactate Export","pathway":"Fermentation","sources":["Lac_c"],"targets":[],"is_boundary":true,"net":5.739679716137948,"mean":8.742362416292226,"ci_low":1.1786889429113745,"ci_high":19.497607633190242,"ci_width":18.318918690278867,"carbon_flux":17.21903914841384,"baseline_net":2.6496,"baseline_carbon_flux":7.9487,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.6542470960813881,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":2.7735153584181154,"log2_fc":1.6636976622817334,"prob_direction":0.862,"prob_b_gt_a":0.862,"significant":false}},{"id":"G6PD","name":"Oxidative PPP (G6PD)","pathway":"Pentose Phosphate","sources":["Glc_c"],"targets":["R5P_c","CO2_c"],"is_boundary":false,"net":6.113722468452481,"mean":5.756697582491764,"ci_low":3.5238370137265447,"ci_high":7.014068729254833,"ci_width":3.4902317155282887,"carbon_flux":36.68233481071489,"baseline_net":7.1836,"baseline_carbon_flux":43.1013,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.4362789644410361,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":-0.7710857711332597,"log2_fc":-0.1863386458909282,"prob_direction":0.804,"prob_b_gt_a":0.196,"significant":false}},{"id":"NONOX_PPP","name":"NONOX_PPP","pathway":"Central","sources":["R5P_c"],"targets":["F6P_c","GAP_c"],"is_boundary":false,"net":1.9048318324820883,"mean":1.8089787087246332,"ci_low":1.0945203279412905,"ci_high":2.249288926430923,"ci_width":1.1547685984896325,"carbon_flux":28.572477487231325,"baseline_net":1.8582,"baseline_carbon_flux":27.8737,"reversed":false,"n_carbons":15.0,"contraction_pct":null,"fog_score":0.43303817030384095,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":0.1328534233849744,"log2_fc":0.04364583044264772,"prob_direction":0.636,"prob_b_gt_a":0.636,"significant":false}},{"id":"EX_nuc","name":"Nucleotide Precursor Drain","pathway":"Biosynthesis","sources":["R5P_c"],"targets":[],"is_boundary":true,"net":0.23868679336578344,"mean":0.32976145631787956,"ci_low":0.02159990351696718,"ci_high":1.1383247024291694,"ci_width":1.1167247989122022,"carbon_flux":1.1934339668289171,"baseline_net":1.6507,"baseline_carbon_flux":8.2533,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.13959059986402528,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":-1.4098850001850958,"log2_fc":-1.96246780836691,"prob_direction":0.8220000000000001,"prob_b_gt_a":0.178,"significant":false}},{"id":"MPC","name":"Mito. Pyruvate Carrier","pathway":"Mito. Transport","sources":["Pyr_c"],"targets":["Pyr_m"],"is_boundary":false,"net":19.328275213078307,"mean":16.034046259966342,"ci_low":8.701492984986958,"ci_high":22.075024948878234,"ci_width":13.373531963891276,"carbon_flux":57.98482563923492,"baseline_net":11.4038,"baseline_carbon_flux":34.2115,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.47762614156754557,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":7.358772574273144,"log2_fc":0.2953784194875042,"prob_direction":0.582,"prob_b_gt_a":0.582,"significant":false}},{"id":"PDH","name":"Pyruvate Dehydrogenase (PDH)","pathway":"TCA Fuel Entry","sources":["Pyr_m"],"targets":["AcCoA_m","CO2_m"],"is_boundary":false,"net":18.051505191820095,"mean":15.30371782240134,"ci_low":8.174763603316075,"ci_high":21.038961929396557,"ci_width":12.864198326080482,"carbon_flux":54.15451557546028,"baseline_net":11.0782,"baseline_carbon_flux":33.2346,"reversed":false,"n_carbons":3.0,"contraction_pct":null,"fog_score":0.5360082635866867,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":5.799342533486428,"log2_fc":0.2629951338559284,"prob_direction":0.578,"prob_b_gt_a":0.578,"significant":false}},{"id":"PC","name":"Pyruvate Carboxylase (PC)","pathway":"Anaplerosis","sources":["Pyr_m","CO2_m"],"targets":["OAC_m"],"is_boundary":false,"net":0.6723738673167804,"mean":0.7303284375649978,"ci_low":0.0488375275465856,"ci_high":1.9831794321521532,"ci_width":1.9343419046055677,"carbon_flux":2.6894954692671216,"baseline_net":0.3354,"baseline_carbon_flux":1.3418,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.24179273807569596,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":0.34623401077256094,"log2_fc":1.2268393619583349,"prob_direction":0.844,"prob_b_gt_a":0.844,"significant":false}},{"id":"CS","name":"Citrate Synthase","pathway":"TCA Cycle","sources":["OAC_m","AcCoA_m"],"targets":["Cit_m"],"is_boundary":false,"net":18.0515051918201,"mean":15.303717822401344,"ci_low":8.174763603316078,"ci_high":21.038961929396564,"ci_width":12.864198326080485,"carbon_flux":108.30903115092062,"baseline_net":11.0782,"baseline_carbon_flux":66.4691,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.5360082635866869,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":5.799342533486434,"log2_fc":0.26299513385592865,"prob_direction":0.578,"prob_b_gt_a":0.578,"significant":false}},{"id":"IDH","name":"Isocitrate Dehydrogenase","pathway":"TCA Cycle","sources":["Cit_m"],"targets":["AKG_m","CO2_m"],"is_boundary":false,"net":16.269430959580216,"mean":13.137254783560286,"ci_low":6.561573830626311,"ci_high":17.947710931986332,"ci_width":11.38613710136002,"carbon_flux":97.61658575748129,"baseline_net":6.9428,"baseline_carbon_flux":41.657,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.41860798166764784,"exchange_rho":0.0,"reversible":true,"diff":{"delta_median":9.176952415468637,"log2_fc":0.5545103684130384,"prob_direction":0.77,"prob_b_gt_a":0.77,"significant":false}},{"id":"GLS","name":"Glutaminolysis (GLS)","pathway":"Anaplerosis","sources":["Gln_c"],"targets":["Glu_c"],"is_boundary":false,"net":0.7724396055317895,"mean":1.027183967485325,"ci_low":0.14454494044412378,"ci_high":3.536480940438471,"ci_width":3.3919359999943475,"carbon_flux":3.8621980276589474,"baseline_net":0.4663,"baseline_carbon_flux":2.3317,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.33919359999943477,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":0.5060525973333994,"log2_fc":1.2330081637560697,"prob_direction":0.65,"prob_b_gt_a":0.65,"significant":false}},{"id":"GLUD","name":"Glutamate \u2194 \u03b1-KG","pathway":"Anaplerosis","sources":["Glu_c"],"targets":["AKG_m"],"is_boundary":false,"net":-0.22591511463135472,"mean":-0.2396428710483524,"ci_low":-1.2432319468732993,"ci_high":0.5344603912424349,"ci_width":1.7776923381157341,"carbon_flux":1.1295755731567736,"baseline_net":-0.1762,"baseline_carbon_flux":0.8808,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.09876068545087412,"exchange_rho":0.0,"reversible":true,"diff":{"delta_median":-0.09508572596945075,"log2_fc":0.9946549565716858,"prob_direction":0.62,"prob_b_gt_a":0.38,"significant":false}},{"id":"EX_glu_out","name":"EX_glu_out","pathway":"Central","sources":["Glu_c"],"targets":[],"is_boundary":true,"net":0.8854407959112,"mean":1.2668268385336678,"ci_low":0.2652859021976015,"ci_high":4.796938066885879,"ci_width":4.5316521646882775,"carbon_flux":4.427203979555999,"baseline_net":0.5683,"baseline_carbon_flux":2.8415,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.32368944033487695,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":0.45420105643495834,"log2_fc":1.1847955279022335,"prob_direction":0.718,"prob_b_gt_a":0.718,"significant":false}},{"id":"OGDH","name":"\u03b1-KG Dehydrogenase","pathway":"TCA Cycle","sources":["AKG_m"],"targets":["Suc_m","CO2_m"],"is_boundary":false,"net":15.555017458018064,"mean":12.897611912511918,"ci_low":6.343004789297905,"ci_high":17.549739852870932,"ci_width":11.206735063573028,"carbon_flux":77.77508729009031,"baseline_net":6.7253,"baseline_carbon_flux":33.6266,"reversed":false,"n_carbons":5.0,"contraction_pct":null,"fog_score":0.4669472943155428,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":8.555905942814501,"log2_fc":0.5474792167265784,"prob_direction":0.79,"prob_b_gt_a":0.79,"significant":false}},{"id":"SDH_FUM","name":"Succinate \u2192 Malate","pathway":"TCA Cycle","sources":["Suc_m"],"targets":["Mal_m"],"is_boundary":false,"net":15.555017458018071,"mean":12.897611912511925,"ci_low":6.343004789297907,"ci_high":17.549739852870943,"ci_width":11.206735063573035,"carbon_flux":62.220069832072284,"baseline_net":6.7253,"baseline_carbon_flux":26.9013,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.4669472943155431,"exchange_rho":0.0,"reversible":true,"diff":{"delta_median":8.555905942814505,"log2_fc":0.5474792167265777,"prob_direction":0.79,"prob_b_gt_a":0.79,"significant":false}},{"id":"MDH_m","name":"Mito. Malate Dehydrogenase","pathway":"TCA Cycle","sources":["Mal_m"],"targets":["OAC_m"],"is_boundary":false,"net":17.169401167345328,"mean":14.573389384836343,"ci_low":7.58442135733564,"ci_high":20.377047569771193,"ci_width":12.792626212435554,"carbon_flux":68.67760466938131,"baseline_net":10.7508,"baseline_carbon_flux":43.0033,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.39976956913861106,"exchange_rho":0.0,"reversible":true,"diff":{"delta_median":4.9224669747753795,"log2_fc":0.22818636643342116,"prob_direction":0.578,"prob_b_gt_a":0.578,"significant":false}},{"id":"ACLY","name":"Citrate Export (ACLY)","pathway":"Lipogenesis","sources":["Cit_m"],"targets":["AcCoA_c","Mal_c"],"is_boundary":false,"net":2.5661709941578312,"mean":2.166463038841062,"ci_low":0.2957205782790556,"ci_high":3.826793006593587,"ci_width":3.5310724283145314,"carbon_flux":15.397025964946987,"baseline_net":4.0876,"baseline_carbon_flux":24.5256,"reversed":false,"n_carbons":6.0,"contraction_pct":null,"fog_score":0.4413840535393164,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":-1.2928661419826006,"log2_fc":-0.8138603811908434,"prob_direction":0.944,"prob_b_gt_a":0.056,"significant":false}},{"id":"EX_lip","name":"Lipid Synthesis Drain","pathway":"Biosynthesis","sources":["AcCoA_c"],"targets":[],"is_boundary":true,"net":2.5661709941578303,"mean":2.166463038841067,"ci_low":0.29572057827905734,"ci_high":3.826793006593594,"ci_width":3.5310724283145367,"carbon_flux":5.132341988315661,"baseline_net":4.0876,"baseline_carbon_flux":8.1752,"reversed":false,"n_carbons":2.0,"contraction_pct":null,"fog_score":0.4413840535393171,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":-1.2928661419825975,"log2_fc":-0.8138603811908417,"prob_direction":0.944,"prob_b_gt_a":0.056,"significant":false}},{"id":"MAL_SH","name":"MAL_SH","pathway":"Central","sources":["Mal_c"],"targets":["Mal_m"],"is_boundary":false,"net":2.0225889742870047,"mean":1.6757774723244225,"ci_low":-0.4410554964580901,"ci_high":3.2257496325007633,"ci_width":3.6668051289588535,"carbon_flux":8.090355897148019,"baseline_net":3.9473,"baseline_carbon_flux":15.7891,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.20371139605326963,"exchange_rho":0.0,"reversible":true,"diff":{"delta_median":-1.4774791099132047,"log2_fc":-1.1098339460277777,"prob_direction":0.952,"prob_b_gt_a":0.048,"significant":false}},{"id":"ME1","name":"Malic Enzyme (ME1)","pathway":"Redox","sources":["Mal_c"],"targets":["Pyr_c","CO2_c"],"is_boundary":false,"net":0.41054883514192503,"mean":0.490685566516633,"ci_low":0.03503938729350919,"ci_high":1.4881682475003162,"ci_width":1.453128860206807,"carbon_flux":1.6421953405677001,"baseline_net":0.052,"baseline_carbon_flux":0.208,"reversed":false,"n_carbons":4.0,"contraction_pct":null,"fog_score":0.1453128860206807,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":0.24769366079556615,"log2_fc":1.3554336614875881,"prob_direction":0.836,"prob_b_gt_a":0.836,"significant":false}},{"id":"CO2_TR","name":"CO2_TR","pathway":"Central","sources":["CO2_m"],"targets":["CO2_c"],"is_boundary":false,"net":48.30540175287156,"mean":40.60825608090857,"ci_low":20.895863114306522,"ci_high":55.62549067263988,"ci_width":34.729627558333355,"carbon_flux":48.30540175287156,"baseline_net":24.4011,"baseline_carbon_flux":24.4011,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.4961375365476194,"exchange_rho":0.0,"reversible":true,"diff":{"delta_median":23.083038613027906,"log2_fc":0.42669218319440316,"prob_direction":0.65,"prob_b_gt_a":0.65,"significant":false}},{"id":"EX_co2","name":"EX_co2","pathway":"Central","sources":["CO2_c"],"targets":[],"is_boundary":true,"net":55.05349562245894,"mean":46.85563922991697,"ci_low":25.55808175819638,"ci_high":62.855281987062384,"ci_width":37.297200228866004,"carbon_flux":55.05349562245894,"baseline_net":31.8033,"baseline_carbon_flux":31.8033,"reversed":false,"n_carbons":1.0,"contraction_pct":null,"fog_score":0.4781692337034103,"exchange_rho":0.0,"reversible":false,"diff":{"delta_median":22.8023925671036,"log2_fc":0.3425194613278685,"prob_direction":0.592,"prob_b_gt_a":0.592,"significant":false}}],"branch_points":[],"sankey":[{"source":"Core Metabolism","target":"EX_ser_out","value":23.982,"baseline_value":12.676,"delta":11.306,"fog":0.2582098510714274,"sig":false,"rxn_id":"EX_ser_out","col_s":1,"col_t":2,"color":"#2E6F68"},{"source":"Core Metabolism","target":"Lactate Export","value":17.219,"baseline_value":7.949,"delta":9.27,"fog":0.6542470960813881,"sig":false,"rxn_id":"EX_lac_out","col_s":1,"col_t":2,"color":"#2E6F68"},{"source":"Core Metabolism","target":"Nucleotide Precursor Drain","value":1.193,"baseline_value":8.253,"delta":-7.06,"fog":0.13959059986402528,"sig":false,"rxn_id":"EX_nuc","col_s":1,"col_t":2,"color":"#2E6F68"},{"source":"Core Metabolism","target":"EX_glu_out","value":4.427,"baseline_value":2.841,"delta":1.586,"fog":0.32368944033487695,"sig":false,"rxn_id":"EX_glu_out","col_s":1,"col_t":2,"color":"#2E6F68"},{"source":"Core Metabolism","target":"Lipid Synthesis Drain","value":5.132,"baseline_value":8.175,"delta":-3.043,"fog":0.4413840535393171,"sig":false,"rxn_id":"EX_lip","col_s":1,"col_t":2,"color":"#2E6F68"},{"source":"Core Metabolism","target":"EX_co2","value":55.053,"baseline_value":31.803,"delta":23.25,"fog":0.4781692337034103,"sig":false,"rxn_id":"EX_co2","col_s":1,"col_t":2,"color":"#2E6F68"}],"sankey_stages":["Fuels","Core Metabolism","Final Fates"],"escher":{"map_name":"human_gbm_mfa","canvas":{"width":960.0,"height":620.0},"compartments":[],"text_labels":[],"nodes":[{"id":"1","node_type":"metabolite","x":120.0,"y":90.0,"bigg_id":"Glc_ext","name":"Glc_ext","label_x":120.0,"label_y":73.0,"primary":true,"compartment":"c"},{"id":"2","node_type":"metabolite","x":120.0,"y":236.7,"bigg_id":"Gln_ext","name":"Gln_ext","label_x":120.0,"label_y":219.7,"primary":true,"compartment":"c"},{"id":"3","node_type":"metabolite","x":120.0,"y":383.3,"bigg_id":"Lac_ext","name":"Lac_ext","label_x":120.0,"label_y":366.3,"primary":true,"compartment":"c"},{"id":"4","node_type":"metabolite","x":120.0,"y":530.0,"bigg_id":"Ser_ext","name":"Ser_ext","label_x":120.0,"label_y":513.0,"primary":true,"compartment":"c"},{"id":"5","node_type":"metabolite","x":222.9,"y":90.0,"bigg_id":"Glc_c","name":"Glc_c","label_x":222.9,"label_y":73.0,"primary":true,"compartment":"c"},{"id":"6","node_type":"metabolite","x":222.9,"y":236.7,"bigg_id":"Gln_c","name":"Gln_c","label_x":222.9,"label_y":219.7,"primary":true,"compartment":"c"},{"id":"7","node_type":"metabolite","x":222.9,"y":383.3,"bigg_id":"Lac_e","name":"Lac_e","label_x":222.9,"label_y":366.3,"primary":true,"compartment":"e"},{"id":"8","node_type":"metabolite","x":222.9,"y":530.0,"bigg_id":"Ser_c","name":"Ser_c","label_x":222.9,"label_y":513.0,"primary":true,"compartment":"c"},{"id":"9","node_type":"metabolite","x":325.7,"y":90.0,"bigg_id":"CO2_c","name":"CO2_c","label_x":325.7,"label_y":73.0,"primary":false,"compartment":"c"},{"id":"10","node_type":"metabolite","x":325.7,"y":200.0,"bigg_id":"F6P_c","name":"F6P_c","label_x":325.7,"label_y":183.0,"primary":true,"compartment":"c"},{"id":"11","node_type":"metabolite","x":325.7,"y":310.0,"bigg_id":"Glu_c","name":"Glu_c","label_x":325.7,"label_y":293.0,"primary":true,"compartment":"c"},{"id":"12","node_type":"metabolite","x":325.7,"y":420.0,"bigg_id":"Lac_c","name":"Lac_c","label_x":325.7,"label_y":403.0,"primary":true,"compartment":"c"},{"id":"13","node_type":"metabolite","x":325.7,"y":530.0,"bigg_id":"R5P_c","name":"R5P_c","label_x":325.7,"label_y":513.0,"primary":true,"compartment":"c"},{"id":"14","node_type":"metabolite","x":428.6,"y":90.0,"bigg_id":"AKG_m","name":"AKG_m","label_x":428.6,"label_y":73.0,"primary":true,"compartment":"m"},{"id":"15","node_type":"metabolite","x":428.6,"y":530.0,"bigg_id":"GAP_c","name":"GAP_c","label_x":428.6,"label_y":513.0,"primary":true,"compartment":"c"},{"id":"16","node_type":"metabolite","x":531.4,"y":90.0,"bigg_id":"CO2_m","name":"CO2_m","label_x":531.4,"label_y":73.0,"primary":false,"compartment":"m"},{"id":"17","node_type":"metabolite","x":531.4,"y":310.0,"bigg_id":"PG3_c","name":"PG3_c","label_x":531.4,"label_y":293.0,"primary":true,"compartment":"c"},{"id":"18","node_type":"metabolite","x":531.4,"y":530.0,"bigg_id":"Suc_m","name":"Suc_m","label_x":531.4,"label_y":513.0,"primary":true,"compartment":"m"},{"id":"19","node_type":"metabolite","x":634.3,"y":90.0,"bigg_id":"Mal_m","name":"Mal_m","label_x":634.3,"label_y":73.0,"primary":true,"compartment":"m"},{"id":"20","node_type":"metabolite","x":634.3,"y":310.0,"bigg_id":"OAC_m","name":"OAC_m","label_x":634.3,"label_y":293.0,"primary":true,"compartment":"m"},{"id":"21","node_type":"metabolite","x":634.3,"y":530.0,"bigg_id":"Pyr_c","name":"Pyr_c","label_x":634.3,"label_y":513.0,"primary":true,"compartment":"c"},{"id":"22","node_type":"metabolite","x":737.1,"y":90.0,"bigg_id":"Cit_m","name":"Cit_m","label_x":737.1,"label_y":73.0,"primary":true,"compartment":"m"},{"id":"23","node_type":"metabolite","x":737.1,"y":530.0,"bigg_id":"Pyr_m","name":"Pyr_m","label_x":737.1,"label_y":513.0,"primary":true,"compartment":"m"},{"id":"24","node_type":"metabolite","x":840.0,"y":90.0,"bigg_id":"AcCoA_c","name":"AcCoA_c","label_x":840.0,"label_y":73.0,"primary":true,"compartment":"c"},{"id":"25","node_type":"metabolite","x":840.0,"y":310.0,"bigg_id":"AcCoA_m","name":"AcCoA_m","label_x":840.0,"label_y":293.0,"primary":true,"compartment":"m"},{"id":"26","node_type":"metabolite","x":840.0,"y":530.0,"bigg_id":"Mal_c","name":"Mal_c","label_x":840.0,"label_y":513.0,"primary":true,"compartment":"c"},{"id":"36","node_type":"boundary","x":298.9,"y":530.0,"name":""},{"id":"41","node_type":"boundary","x":401.7,"y":420.0,"name":""},{"id":"45","node_type":"boundary","x":401.7,"y":530.0,"name":""},{"id":"54","node_type":"boundary","x":401.7,"y":310.0,"name":""},{"id":"60","node_type":"boundary","x":916.0,"y":90.0,"name":""},{"id":"65","node_type":"boundary","x":401.7,"y":90.0,"name":""}],"reactions":[{"rxn_id":"EX_glc","bigg_id":"EX_glc","name":"Glucose Uptake","reversibility":false,"label_x":171.4,"label_y":80.0,"segments":[{"x1":120.0,"y1":90.0,"x2":171.4,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":171.4,"y1":90.0,"x2":222.9,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"EX_lac_in","bigg_id":"EX_lac_in","name":"Circulating Lactate Import","reversibility":false,"label_x":171.4,"label_y":373.3,"segments":[{"x1":120.0,"y1":383.3,"x2":171.4,"y2":383.3,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":171.4,"y1":383.3,"x2":222.9,"y2":383.3,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"EX_gln_in","bigg_id":"EX_gln_in","name":"Glutamine Uptake","reversibility":false,"label_x":171.4,"label_y":226.7,"segments":[{"x1":120.0,"y1":236.7,"x2":171.4,"y2":236.7,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":171.4,"y1":236.7,"x2":222.9,"y2":236.7,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"EX_ser_in","bigg_id":"EX_ser_in","name":"Exogenous Serine Scavenging","reversibility":false,"label_x":171.4,"label_y":520.0,"segments":[{"x1":120.0,"y1":530.0,"x2":171.4,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":171.4,"y1":530.0,"x2":222.9,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"PGI","bigg_id":"PGI","name":"Glucose-6-P Isomerase","reversibility":true,"label_x":274.3,"label_y":135.0,"segments":[{"x1":222.9,"y1":90.0,"x2":274.3,"y2":145.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":274.3,"y1":145.0,"x2":325.7,"y2":200.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"PFK_FBA","bigg_id":"PFK_FBA","name":"Glycolytic Commitment (PFK)","reversibility":false,"label_x":377.1,"label_y":355.0,"segments":[{"x1":325.7,"y1":200.0,"x2":377.1,"y2":365.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":377.1,"y1":365.0,"x2":428.6,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"GAP_3PG","bigg_id":"GAP_3PG","name":"Triose-P \u2192 3PG","reversibility":false,"label_x":480.0,"label_y":410.0,"segments":[{"x1":428.6,"y1":530.0,"x2":480.0,"y2":420.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":480.0,"y1":420.0,"x2":531.4,"y2":310.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"PHGDH","bigg_id":"PHGDH","name":"De Novo Serine (PHGDH)","reversibility":false,"label_x":377.1,"label_y":410.0,"segments":[{"x1":531.4,"y1":310.0,"x2":377.1,"y2":420.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":377.1,"y1":420.0,"x2":222.9,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"EX_ser_out","bigg_id":"EX_ser_out","name":"EX_ser_out","reversibility":false,"label_x":260.9,"label_y":520.0,"segments":[{"x1":222.9,"y1":530.0,"x2":260.9,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":260.9,"y1":530.0,"x2":298.9,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":true,"from_is_boundary":false}]},{"rxn_id":"PYK","bigg_id":"PYK","name":"Pyruvate Kinase","reversibility":false,"label_x":582.9,"label_y":410.0,"segments":[{"x1":531.4,"y1":310.0,"x2":582.9,"y2":420.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":582.9,"y1":420.0,"x2":634.3,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"LDH","bigg_id":"LDH","name":"Lactate Dehydrogenase","reversibility":true,"label_x":480.0,"label_y":465.0,"segments":[{"x1":634.3,"y1":530.0,"x2":480.0,"y2":475.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":480.0,"y1":475.0,"x2":325.7,"y2":420.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"LAC_TR","bigg_id":"LAC_TR","name":"MCT Lactate Transport","reversibility":true,"label_x":274.3,"label_y":391.7,"segments":[{"x1":222.9,"y1":383.3,"x2":274.3,"y2":401.7,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":274.3,"y1":401.7,"x2":325.7,"y2":420.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"EX_lac_out","bigg_id":"EX_lac_out","name":"Lactate Export","reversibility":false,"label_x":363.7,"label_y":410.0,"segments":[{"x1":325.7,"y1":420.0,"x2":363.7,"y2":420.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":363.7,"y1":420.0,"x2":401.7,"y2":420.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":true,"from_is_boundary":false}]},{"rxn_id":"G6PD","bigg_id":"G6PD","name":"Oxidative PPP (G6PD)","reversibility":false,"label_x":291.4,"label_y":226.7,"segments":[{"x1":222.9,"y1":90.0,"x2":291.4,"y2":236.7,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":291.4,"y1":236.7,"x2":325.7,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false},{"x1":291.4,"y1":236.7,"x2":325.7,"y2":90.0,"b1":null,"b2":null,"is_secondary":true,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"NONOX_PPP","bigg_id":"NONOX_PPP","name":"NONOX_PPP","reversibility":false,"label_x":360.0,"label_y":410.0,"segments":[{"x1":325.7,"y1":530.0,"x2":360.0,"y2":420.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":360.0,"y1":420.0,"x2":325.7,"y2":200.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false},{"x1":360.0,"y1":420.0,"x2":428.6,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"EX_nuc","bigg_id":"EX_nuc","name":"Nucleotide Precursor Drain","reversibility":false,"label_x":363.7,"label_y":520.0,"segments":[{"x1":325.7,"y1":530.0,"x2":363.7,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":363.7,"y1":530.0,"x2":401.7,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":true,"from_is_boundary":false}]},{"rxn_id":"MPC","bigg_id":"MPC","name":"Mito. Pyruvate Carrier","reversibility":false,"label_x":685.7,"label_y":520.0,"segments":[{"x1":634.3,"y1":530.0,"x2":685.7,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":685.7,"y1":530.0,"x2":737.1,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"PDH","bigg_id":"PDH","name":"Pyruvate Dehydrogenase (PDH)","reversibility":false,"label_x":702.9,"label_y":300.0,"segments":[{"x1":737.1,"y1":530.0,"x2":702.9,"y2":310.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":702.9,"y1":310.0,"x2":840.0,"y2":310.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false},{"x1":702.9,"y1":310.0,"x2":531.4,"y2":90.0,"b1":null,"b2":null,"is_secondary":true,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"PC","bigg_id":"PC","name":"Pyruvate Carboxylase (PC)","reversibility":false,"label_x":634.3,"label_y":300.0,"segments":[{"x1":737.1,"y1":530.0,"x2":634.3,"y2":310.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":531.4,"y1":90.0,"x2":634.3,"y2":310.0,"b1":null,"b2":null,"is_secondary":true,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":634.3,"y1":310.0,"x2":634.3,"y2":310.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"CS","bigg_id":"CS","name":"Citrate Synthase","reversibility":false,"label_x":737.1,"label_y":226.7,"segments":[{"x1":634.3,"y1":310.0,"x2":737.1,"y2":236.7,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":840.0,"y1":310.0,"x2":737.1,"y2":236.7,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":737.1,"y1":236.7,"x2":737.1,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"IDH","bigg_id":"IDH","name":"Isocitrate Dehydrogenase","reversibility":true,"label_x":565.7,"label_y":80.0,"segments":[{"x1":737.1,"y1":90.0,"x2":565.7,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":565.7,"y1":90.0,"x2":428.6,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false},{"x1":565.7,"y1":90.0,"x2":531.4,"y2":90.0,"b1":null,"b2":null,"is_secondary":true,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"GLS","bigg_id":"GLS","name":"Glutaminolysis (GLS)","reversibility":false,"label_x":274.3,"label_y":263.3,"segments":[{"x1":222.9,"y1":236.7,"x2":274.3,"y2":273.3,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":274.3,"y1":273.3,"x2":325.7,"y2":310.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"GLUD","bigg_id":"GLUD","name":"Glutamate \u2194 \u03b1-KG","reversibility":true,"label_x":377.1,"label_y":190.0,"segments":[{"x1":325.7,"y1":310.0,"x2":377.1,"y2":200.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":377.1,"y1":200.0,"x2":428.6,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"EX_glu_out","bigg_id":"EX_glu_out","name":"EX_glu_out","reversibility":false,"label_x":363.7,"label_y":300.0,"segments":[{"x1":325.7,"y1":310.0,"x2":363.7,"y2":310.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":363.7,"y1":310.0,"x2":401.7,"y2":310.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":true,"from_is_boundary":false}]},{"rxn_id":"OGDH","bigg_id":"OGDH","name":"\u03b1-KG Dehydrogenase","reversibility":false,"label_x":497.1,"label_y":226.7,"segments":[{"x1":428.6,"y1":90.0,"x2":497.1,"y2":236.7,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":497.1,"y1":236.7,"x2":531.4,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false},{"x1":497.1,"y1":236.7,"x2":531.4,"y2":90.0,"b1":null,"b2":null,"is_secondary":true,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"SDH_FUM","bigg_id":"SDH_FUM","name":"Succinate \u2192 Malate","reversibility":true,"label_x":582.9,"label_y":300.0,"segments":[{"x1":531.4,"y1":530.0,"x2":582.9,"y2":310.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":582.9,"y1":310.0,"x2":634.3,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"MDH_m","bigg_id":"MDH_m","name":"Mito. Malate Dehydrogenase","reversibility":true,"label_x":634.3,"label_y":190.0,"segments":[{"x1":634.3,"y1":90.0,"x2":634.3,"y2":200.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":634.3,"y1":200.0,"x2":634.3,"y2":310.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"ACLY","bigg_id":"ACLY","name":"Citrate Export (ACLY)","reversibility":false,"label_x":805.7,"label_y":226.7,"segments":[{"x1":737.1,"y1":90.0,"x2":805.7,"y2":236.7,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":805.7,"y1":236.7,"x2":840.0,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false},{"x1":805.7,"y1":236.7,"x2":840.0,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"EX_lip","bigg_id":"EX_lip","name":"Lipid Synthesis Drain","reversibility":false,"label_x":878.0,"label_y":80.0,"segments":[{"x1":840.0,"y1":90.0,"x2":878.0,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":878.0,"y1":90.0,"x2":916.0,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":true,"from_is_boundary":false}]},{"rxn_id":"MAL_SH","bigg_id":"MAL_SH","name":"MAL_SH","reversibility":true,"label_x":737.1,"label_y":300.0,"segments":[{"x1":840.0,"y1":530.0,"x2":737.1,"y2":310.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":737.1,"y1":310.0,"x2":634.3,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"ME1","bigg_id":"ME1","name":"Malic Enzyme (ME1)","reversibility":false,"label_x":600.0,"label_y":373.3,"segments":[{"x1":840.0,"y1":530.0,"x2":600.0,"y2":383.3,"b1":null,"b2":null,"is_secondary":false,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":600.0,"y1":383.3,"x2":634.3,"y2":530.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false},{"x1":600.0,"y1":383.3,"x2":325.7,"y2":90.0,"b1":null,"b2":null,"is_secondary":true,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"CO2_TR","bigg_id":"CO2_TR","name":"CO2_TR","reversibility":true,"label_x":428.6,"label_y":80.0,"segments":[{"x1":531.4,"y1":90.0,"x2":428.6,"y2":90.0,"b1":null,"b2":null,"is_secondary":true,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":428.6,"y1":90.0,"x2":325.7,"y2":90.0,"b1":null,"b2":null,"is_secondary":true,"to_is_end":true,"from_is_end":false,"to_is_boundary":false,"from_is_boundary":false}]},{"rxn_id":"EX_co2","bigg_id":"EX_co2","name":"EX_co2","reversibility":false,"label_x":363.7,"label_y":80.0,"segments":[{"x1":325.7,"y1":90.0,"x2":363.7,"y2":90.0,"b1":null,"b2":null,"is_secondary":true,"to_is_end":false,"from_is_end":true,"to_is_boundary":false,"from_is_boundary":false},{"x1":363.7,"y1":90.0,"x2":401.7,"y2":90.0,"b1":null,"b2":null,"is_secondary":false,"to_is_end":true,"from_is_end":false,"to_is_boundary":true,"from_is_boundary":false}]}]}},"turnover":[],"turnover_cuts":{"pool":1.0,"rate":1.0},"inst_panels":[],"contraction":[],"corr":{"cols":["EX_co2","CO2_TR","EX_lac_out","LDH","MPC","CS","PDH","MDH_m","IDH","SDH_FUM","OGDH","EX_lac_in"],"matrix":[[0.9999999999999999,0.9990569655700734,-0.9575636109978303,-0.987934799740963,0.9922713180916258,0.9966405720893671,0.9966405720893676,0.992916445816031,0.9957549950726469,0.9969629538801698,0.9969629538801702,-0.08974941417432655],[0.9990569655700734,1.0,-0.9542360210484248,-0.9853903491304945,0.9893964667140815,0.9956721404659524,0.9956721404659528,0.9939391207621777,0.9963840649978654,0.998129640043297,0.9981296400432974,-0.08672493287591457],[-0.9575636109978303,-0.9542360210484248,0.9999999999999999,0.951321950769531,-0.9542314450717646,-0.9597760544179061,-0.9597760544179064,-0.9575804035191502,-0.9477678514580091,-0.9447101824637077,-0.9447101824637075,0.3391239629704299],[-0.9879347997409631,-0.9853903491304945,0.9513219507695311,1.0,-0.990929234459119,-0.9888067455883232,-0.9888067455883235,-0.9783948583186942,-0.985913772168346,-0.980461402073321,-0.9804614020733214,0.032680538638450184],[0.9922713180916258,0.9893964667140815,-0.9542314450717645,-0.990929234459119,1.0,0.9960908028689476,0.9960908028689479,0.9837599334923316,0.9879745865220342,0.984841187408202,0.9848411874082024,-0.06980328147971887],[0.9966405720893671,0.9956721404659524,-0.9597760544179063,-0.9888067455883233,0.9960908028689475,1.0,1.0,0.995769446326029,0.9889642053291686,0.9897491535033848,0.9897491535033849,-0.09426268772041264],[0.9966405720893675,0.9956721404659528,-0.9597760544179064,-0.9888067455883235,0.9960908028689478,1.0,1.0,0.995769446326029,0.9889642053291684,0.9897491535033848,0.9897491535033849,-0.09426268772041277],[0.9929164458160309,0.9939391207621777,-0.9575804035191503,-0.9783948583186942,0.9837599334923315,0.995769446326029,0.995769446326029,1.0,0.9817882484524378,0.9866425770430868,0.986642577043087,-0.11892344749100354],[0.9957549950726469,0.9963840649978655,-0.947767851458009,-0.985913772168346,0.9879745865220342,0.9889642053291686,0.9889642053291684,0.9817882484524377,0.9999999999999998,0.9971468932921698,0.9971468932921698,-0.06415145493878081],[0.9969629538801698,0.998129640043297,-0.9447101824637076,-0.980461402073321,0.984841187408202,0.9897491535033848,0.9897491535033848,0.9866425770430867,0.9971468932921697,1.0,1.0,-0.07087839759290714],[0.9969629538801701,0.9981296400432974,-0.9447101824637075,-0.9804614020733214,0.9848411874082024,0.9897491535033849,0.9897491535033851,0.9866425770430869,0.9971468932921698,1.0,1.0,-0.07087839759290719],[-0.08974941417432657,-0.08672493287591457,0.3391239629704299,0.032680538638450184,-0.06980328147971886,-0.09426268772041264,-0.09426268772041277,-0.11892344749100354,-0.06415145493878083,-0.07087839759290715,-0.0708783975929072,1.0]],"samples":[[53.83422938930597,47.728458350882285,4.697975982868196,-2.6510761005451067,18.171888149577306,17.845837921498106,17.845837921498102,17.5197876934189,15.236807441413104,14.971863216050268,14.971863216050261,7.349052083413298],[54.73533326822139,47.596492370882316,7.5007817797535745,-4.162728814915829,18.881651809249547,17.11874146759293,17.11874146759292,15.3558311259363,16.613256700387122,15.627404544558868,15.627404544558857,11.663510594669402],[58.00168116271204,51.325532143326704,4.886034868574593,-5.4291182365922905,20.15654110576134,18.642971767922436,18.64297176792243,17.129402430083516,17.600785995757604,16.59534371748557,16.595343717485562,10.315153105166878],[56.20355335608977,49.35520200864176,6.823080898240851,-5.140446796926122,20.18365299748539,18.214539524640053,18.21453952464004,16.245426051794702,17.099100826616517,16.010675130230517,16.010675130230506,11.963527695166972],[56.48874360584753,49.63823656496517,6.442099393254316,-5.019013528880705,20.170998593284953,18.074008597151394,18.074008597151387,15.977018601017825,17.430120010509164,16.231097953438166,16.23109795343816,11.461112922135017],[49.84153777717228,43.42726447478595,6.928730054806873,-4.740884123944016,18.4968395778395,16.500954917443927,16.500954917443917,14.505070257048335,15.346890554321421,13.575303663416177,13.57530366341617,11.669614178750887],[54.21539494134086,47.633033302444844,5.338039688320611,-5.552673702282118,20.46497640226264,18.225758714547855,18.225758714547844,15.986541026833056,16.785240167963355,14.86125210764842,14.861252107648413,10.890713390602725],[58.61270071672337,52.21436970783812,6.866939159018906,-5.934739954760244,19.970934801022953,18.526470363758353,18.526470363758346,17.08200592649375,18.138753591457576,16.993610189886763,16.993610189886756,12.801679113779143],[59.93673941138359,52.84204753319071,1.622438765330159,-5.487685968374116,20.74222947443862,20.10554027499537,20.105540274995366,19.468851075552124,16.915383315142225,16.45781314249633,16.45781314249632,7.1101247337042714],[58.878970907563684,51.796102752315484,4.380824026340015,-5.666601176866212,21.641331972834852,20.071558339746083,20.071558339746076,18.501784706657315,17.188791529186005,16.10552651647214,16.10552651647213,10.047425203206222],[60.900090993735866,53.624578194736856,3.0552367621097214,-5.414296207380807,20.579847591350024,20.00555756999091,20.0055575699909,19.43126754863178,17.126836724919432,17.066473921185636,17.066473921185626,8.469532969490523],[60.78931958228771,53.96114490231653,2.4686112335605976,-6.546851158753851,21.21781428963104,20.416570228740305,20.416570228740298,19.61532616784956,17.368091868632554,16.9777268658344,16.97772686583439,9.015462392314445],[60.96724953298961,54.139409494578004,2.774825394430469,-6.34232378691673,21.271803699283954,20.504172482132905,20.504172482132905,19.736541264981852,17.45355750767446,16.949310721921663,16.94931072192165,9.117149181347193],[61.27924430539743,54.62008538302666,4.26029053136535,-5.756056938683607,21.17704129940475,20.55971005188868,20.559710051888672,19.94237880437261,17.576332441928912,17.101374136725124,17.101374136725116,10.016347470048954],[61.015401986990085,54.0206929939931,2.767695532893649,-6.44035077543168,21.14519750070547,20.321755592708147,20.321755592708136,19.498313684710826,17.446679463020402,17.075699846261852,17.075699846261845,9.20804630832533],[61.08978217450734,54.21615281522676,2.539743563413638,-6.137643958505226,20.947120086706217,20.356894265532805,20.356894265532798,19.766668444359386,17.328420027290967,17.12106434357638,17.121064343576364,8.67738752191886],[61.08685072705104,54.18972759733244,2.516417797622548,-6.137286317255823,21.033038774801014,20.38447046755018,20.384470467550173,19.735902160299347,17.38754794963615,17.066277487396924,17.066277487396917,8.653704114878368],[62.66950394083945,56.02296447748293,2.1759955201691312,-6.892223402834742,21.224990600911283,20.888032838453686,20.888032838453675,20.551075075996074,17.876328544281783,17.595560857205044,17.59556085720503,9.06821892300387],[61.40832867440204,54.740393858664106,2.666866693536165,-6.386032226443232,21.121339756367252,20.546370942001854,20.546370942001847,19.971402127636434,17.56882088697723,17.2001708440504,17.200170844050394,9.052898919979393],[61.27237067511217,54.388067789785104,2.6541427308514614,-5.94497037204114,21.075503610493552,20.382702032313357,20.382702032313357,19.689900454133166,17.4654726607585,17.232694674893423,17.232694674893413,8.599113102892602],[61.27136734622892,54.382140661864995,2.663998966708662,-5.927652778950786,21.074678592954278,20.37988198923566,20.379881989235653,19.685085385517038,17.461485195489644,17.23557008085828,17.235570080858274,8.591651745659444],[61.27136734622892,54.382140661864995,2.663998966708662,-5.927652778950786,21.074678592954278,20.37988198923566,20.379881989235653,19.685085385517038,17.461485195489644,17.23557008085828,17.235570080858274,8.591651745659444],[61.08413845346654,54.13350091817196,3.725305761912567,-6.319415423820349,20.971254168662764,20.530119356395424,20.53011935639542,20.088984544128095,17.099576565194873,16.944939808848964,16.944939808848954,10.044721185732918],[61.425316731216405,54.383100500930595,2.7259042190419644,-5.862845152741417,21.14442182980388,20.391004469255893,20.391004469255886,19.637587108707898,17.472348100549816,17.27316529167286,17.273165291672854,8.58874937178338],[60.24010022912559,53.58127270291026,2.7585622396859804,-5.843105871733935,20.85929311041495,20.276616379179174,20.27661637917916,19.693939647943385,17.192673911288978,16.694659143677875,16.694659143677864,8.601668111419913],[61.24841774645219,54.499906986609815,2.680114353868892,-6.2920323902348345,21.224220905104207,20.515246315615773,20.515246315615762,19.80627172612732,17.56189913794551,17.13173612253697,17.13173612253696,8.972146744103725],[61.33780955933648,54.59630895929935,2.6422461717238024,-6.421241889130898,21.22840172574863,20.548413594654452,20.54841359465445,19.868425463560285,17.578659374441823,17.14922412129721,17.1492241212972,9.063488060854697],[61.33780955933648,54.59630895929935,2.6422461717238024,-6.421241889130898,21.22840172574863,20.548413594654452,20.54841359465445,19.868425463560285,17.578659374441823,17.14922412129721,17.1492241212972,9.063488060854697],[61.33780955933648,54.59630895929935,2.6422461717238024,-6.421241889130898,21.22840172574863,20.548413594654452,20.54841359465445,19.868425463560285,17.578659374441823,17.14922412129721,17.1492241212972,9.063488060854697],[61.33780955933648,54.59630895929935,2.6422461717238024,-6.421241889130898,21.22840172574863,20.548413594654452,20.54841359465445,19.868425463560285,17.578659374441823,17.14922412129721,17.1492241212972,9.063488060854697],[61.386918254260465,54.62025805599414,2.7762748372425112,-6.292644034913794,21.198930099909454,20.544121138264806,20.5441211382648,19.889312176620148,17.560851792985094,17.170094086388865,17.170094086388854,9.068918872156303],[61.19213639838755,54.68822345079268,2.4797970131622438,-6.601725347834294,21.240919502748756,20.57260759161218,20.57260759161217,19.904295680475585,17.683610772189077,17.100316998127987,17.10031699812798,9.08152236099653],[60.63900235715522,53.95184817180529,2.938328414311288,-6.123952545108889,20.989518366661834,20.349371966102368,20.34937196610236,19.709225565542887,17.34345843290228,16.899164173360088,16.89916417336008,9.062280959420175],[61.66754972164663,54.97939518759635,2.350382433798019,-6.529019379596723,21.6644401169985,20.799094843351444,20.799094843351437,19.93374956970438,17.83319646988066,17.21244914801131,17.2124491480113,8.879401813394738],[61.13896498520156,54.639685517019515,2.5218486836666947,-6.6555913442360115,21.11590615166633,20.597490733969025,20.59749073396902,20.079075316271716,17.53847462953988,17.022135571207905,17.022135571207894,9.177440027902703],[61.386918254260465,54.62025805599414,2.7762748372425112,-6.292644034913794,21.198930099909454,20.544121138264806,20.5441211382648,19.889312176620148,17.560851792985094,17.170094086388865,17.170094086388854,9.068918872156303],[61.00890651554206,54.019899075700955,1.9622833878443486,-6.025695174394553,21.20354625355226,20.42811960958319,20.428119609583185,19.652692965614108,17.270315846852125,17.0968902632347,17.096890263234688,7.987978562238897],[61.31159719190863,54.89780104142065,2.212435158953741,-5.759581087629107,20.24875619342082,19.756546745614006,19.756546745614,19.26433729780718,17.9163145284566,17.71714921515685,17.71714921515684,7.972016246582845],[61.075415362893594,54.2892711645967,3.696575319673012,-6.077925109941073,21.057964138444376,20.497893236169595,20.497893236169585,19.93782233389481,17.319551118080945,17.03189771262094,17.031897712620932,9.774500429614081],[60.17391025628124,53.25927914671004,3.403540783691944,-6.745294049378039,21.16765917814308,20.42394112970055,20.42394112970054,19.680223081258017,17.12066502466109,16.45839104079091,16.458391040790904,10.148834833069976],[60.807107631229165,54.55626014787003,3.9354879483721352,-6.245810931452979,20.951433822466402,20.54333137229752,20.54333137229751,20.135228922128626,17.375201237518606,17.04582998822278,17.04582998822277,10.181298879825112],[61.54059434872438,54.252199920947426,2.9511639819877646,-6.197038534726528,21.22017021980359,20.417317722447425,20.41731772244741,19.61446522509124,17.45631157020285,17.18142312565331,17.1814231256533,9.148202516714292],[60.9286280965314,54.08151435718108,2.8725600298627754,-6.356794022209536,21.254843145833895,20.45450124919376,20.454501249193754,19.654159352553624,17.451349577084773,16.97600542754266,16.97600542754265,9.229354052072312],[59.71323131015728,53.25566883135909,2.226910423282088,-6.493497183795893,20.849370182179467,20.2075527824922,20.20755278249219,19.565735382804924,17.165124946112222,16.52480850244192,16.524808502441914,8.720407607077977],[60.9286280965314,54.08151435718108,2.8725600298627754,-6.356794022209536,21.254843145833895,20.45450124919376,20.454501249193754,19.654159352553624,17.451349577084773,16.97600542754266,16.97600542754265,9.229354052072312],[61.5255269108989,54.69494498869745,2.5998235528435676,-6.730659002700822,21.762296004038667,20.830322701712568,20.83032270171256,19.898349399386465,17.707358027822647,17.089237561488325,17.089237561488314,9.330482555544387],[60.910767190843444,54.07018868129054,2.8744013907520154,-6.376540254721198,21.277371316020723,20.470972634195217,20.470972634195206,19.6645739523697,17.447823685952713,16.95779104296809,16.957791042968083,9.250941645473208],[60.65206225250668,53.4763024591602,4.581650397610892,-6.739888880269187,21.18556824934838,19.948434884569338,19.94843488456933,18.711301519790297,17.797552082331684,16.967448857038207,16.9674488570382,11.321539277880074],[59.24528869535534,52.569982033817226,2.954587872087295,-4.8464728816813105,19.98226770969061,19.413451423092795,19.413451423092784,18.844635136494958,17.01918620421878,16.70616069310347,16.706160693103463,7.801060753768603],[67.14057983833644,59.56701029111385,0.8967269566620113,-8.55054147744312,24.55817916786982,23.158071830982404,23.158071830982397,21.757964494094995,19.252801614186787,18.556244182832046,18.55624418283204,9.447268434105128],[59.64217721577158,52.64433849814342,2.0779629316793033,-6.889930883934127,21.88277519608497,21.071637921165237,21.07163792116523,20.260500646245497,16.374581028703158,16.009256823194736,16.00925682319473,8.96789381561343],[58.84906036237582,52.16180583478229,2.1881382687871787,-5.360419146906398,20.333566398085026,19.85413943889215,19.854139438892147,19.374712479699276,16.57722364097704,16.20986971410595,16.209869714105942,7.548557415693574],[58.093516186187756,51.23022255174247,2.024525285781701,-5.2020712525452675,20.442990457414798,19.890382657063753,19.890382657063743,19.337774856712695,16.150327619640823,15.742120075388932,15.742120075388922,7.226596538326966],[53.92037059943859,47.539930332281294,4.754889948456706,-2.0592793307667856,18.643349749615798,18.019912488062648,18.01991248806264,17.396475226509494,15.14714471578137,14.996310389990402,14.996310389990395,6.8141692792234885],[53.102294872806475,47.08137625936079,5.871333770345595,-1.8740754446303596,18.56978387492677,18.103301153653078,18.10330115365307,17.636818432379375,14.81318779872921,14.63137002825218,14.631370028252173,7.745409214975952],[51.89458723674004,45.8136030252198,6.467027721706716,-1.6293659780817469,18.229016138274172,17.751944735518673,17.75194473551867,17.27487333276317,14.395981794976786,14.142747897479813,14.142747897479808,8.096393699788457],[53.14052299088093,47.03310760243359,3.931189074797109,-2.3207070648827255,18.13076031849571,17.833870869877405,17.8338708698774,17.536981421259103,14.87637709646106,14.6197490847134,14.619749084713389,6.251896139679832],[53.265042801295486,46.68330501025172,6.298116205804176,-2.2047565329019365,18.693938774837456,18.02843576162963,18.028435761629623,17.362932748421795,14.813892262169015,14.506479999660897,14.50647999966089,8.502872738706108],[28.339716648983533,22.39976629798746,18.631038752158677,5.66175279794618,11.398330591927248,10.101686969608878,10.10168696960887,8.805043347290495,6.7454454109696895,6.849277539727259,6.849277539727254,12.969285954212497],[25.640028809411366,21.345311071906643,17.623660289639076,6.015207627625387,10.015109514645168,9.193752426864084,9.19375242686408,8.372395339082987,6.564974975595282,6.407940757228356,6.407940757228355,11.608452662013688],[25.55808175819638,21.337236836032854,17.64921198303939,6.017395563390553,10.024024791030802,9.194809277307856,9.194809277307856,8.365593763584908,6.6286382831500275,6.343004789297907,6.343004789297905,11.631816419648835],[34.569786097849004,28.82635420407577,14.404177122293072,5.053413588713745,10.185419362480395,10.175533315634127,10.175533315634123,10.165647268787847,9.074473950003343,9.586232985284566,9.586232985284562,9.350763533579329],[31.436641203205575,25.893865108237264,19.062240826173593,5.792522605468327,11.153319859196312,9.941766438100247,9.941766438100244,8.730213017004182,8.52018454756364,8.643467543669432,8.64346754366943,13.269718220705268],[30.196363856779968,25.386688200597575,17.656903592823557,6.096325306582095,9.655967616937243,9.628397231013656,9.62839723101365,9.600826845090056,7.652565918594574,8.133295436912935,8.133295436912935,11.560578286241464],[29.561834102541866,23.279963621024383,18.857638657578033,5.2699793129127315,11.017508586542402,9.448970227005004,9.448970227005,7.8804318674676015,7.750417510636019,7.64911424292075,7.649114242920748,13.587659344665303],[26.234334301377494,20.81270880147693,18.36250862408163,5.826324815838237,8.403892291411802,8.231331856982875,8.23133185698287,8.058771422553937,6.421937754935683,6.331999623987296,6.331999623987294,12.536183808243393],[27.515058530607195,21.993940724314385,18.65250861996201,6.0498346235488345,8.801485800597993,8.56953921986754,8.569539219867536,8.337592639137082,6.865646125122495,6.790701960054794,6.790701960054791,12.602673996413182],[27.515058530607195,21.993940724314385,18.65250861996201,6.0498346235488345,8.801485800597993,8.56953921986754,8.569539219867536,8.337592639137082,6.865646125122495,6.790701960054794,6.790701960054791,12.602673996413182],[27.515058530607195,21.993940724314385,18.65250861996201,6.0498346235488345,8.801485800597993,8.56953921986754,8.569539219867536,8.337592639137082,6.865646125122495,6.790701960054794,6.790701960054791,12.602673996413182],[27.999538639132624,22.570839642332164,18.364060792627853,5.9179196284791695,8.793014995964754,8.627824149554463,8.627824149554456,8.46263330314416,7.105475869518216,7.002730469669767,7.002730469669765,12.44614116414869],[31.379482656581526,24.878124532559728,18.28459044679914,4.672217548747278,11.603500390040299,9.889348477766811,9.889348477766804,8.17519656549332,8.374900896520053,8.328027070546344,8.32802707054634,13.61237289805187],[31.66334461061036,26.14399962780989,15.48572046476741,6.530068923535622,9.835506796358452,9.517240672818753,9.517240672818748,9.198974549279045,8.314507011832887,8.630518066697947,8.630518066697944,8.955651541231783],[31.537607960556585,26.14404868452436,15.192116811649791,6.37830451077868,9.923187713957281,9.59569402021237,9.595694020212372,9.268200326467461,8.329782474360012,8.546065883696876,8.546065883696874,8.813812300871112],[31.387040464738973,25.849124411681473,14.927678151559634,6.3465772369006315,10.076260423473236,9.62558006427768,9.625580064277672,9.174899705082112,8.248356742359212,8.42586796424014,8.425867964240135,8.581100914659006],[31.390049008616288,26.051749906423517,15.100947319920193,6.373148641428468,9.88206299450932,9.535513799809488,9.535513799809483,9.188964605109643,8.328539178143307,8.534246123170545,8.534246123170542,8.727798678491727],[27.853340179045418,21.83000854242377,13.815693545125761,7.338277551163681,9.137153762042969,8.488145395957678,8.488145395957675,7.839137029872385,7.034443344808202,6.956428167743174,6.95642816774317,6.477415993962081],[27.177000934126102,21.37382152526062,14.426263868144112,7.322489083447336,8.898254677788463,8.34407726907469,8.344077269074692,7.789899860360919,6.879319416950874,6.704602247948812,6.704602247948812,7.10377478469678],[27.462884088968323,21.527114203567606,14.191338097091709,7.464163588385192,8.977694234346835,8.288708725679863,8.28870872567986,7.59972321701289,7.02934831560406,6.898042670950642,6.898042670950638,6.727174508706517],[27.5775435802938,21.692291071606228,14.015292353063737,7.424830137160036,9.003251297857277,8.337292601704467,8.337292601704466,7.671333905551646,7.073594957968328,6.947362208086239,6.947362208086241,6.590462215903705],[27.462884088968323,21.527114203567606,14.191338097091709,7.464163588385192,8.977694234346835,8.288708725679863,8.28870872567986,7.59972321701289,7.02934831560406,6.898042670950642,6.898042670950638,6.727174508706517],[27.462884088968323,21.527114203567606,14.191338097091709,7.464163588385192,8.977694234346835,8.288708725679863,8.28870872567986,7.59972321701289,7.02934831560406,6.898042670950642,6.898042670950638,6.727174508706517],[27.462884088968323,21.527114203567606,14.191338097091709,7.464163588385192,8.977694234346835,8.288708725679863,8.28870872567986,7.59972321701289,7.02934831560406,6.898042670950642,6.898042670950638,6.727174508706517],[27.462884088968323,21.527114203567606,14.191338097091709,7.464163588385192,8.977694234346835,8.288708725679863,8.28870872567986,7.59972321701289,7.02934831560406,6.898042670950642,6.898042670950638,6.727174508706517],[26.852803067218073,20.895863114306522,14.359247275479108,7.738060203506754,8.879576785868636,8.09767097439671,8.09767097439671,7.315765162924778,6.857024345497377,6.723073605884354,6.72307360588435,6.621187071972356],[34.7541165532477,29.67342530915817,13.445367608647766,5.273149677455139,11.439355043973865,11.164533670272782,11.164533670272778,10.889712296571691,9.306728039419108,9.476984973167351,9.476984973167347,8.172217931192625],[32.26670254464481,27.805082482165748,13.563830005198701,6.021700057679293,10.401293153719555,10.374066805974786,10.374066805974781,10.346840458230014,8.686094915598026,8.772147108337698,8.772147108337695,7.542129947519409],[34.2583835218581,28.897440645304926,13.712807842272293,5.472604566366337,11.238654794972636,10.877354517733295,10.877354517733291,10.516054240493947,9.114187974565278,9.267198430245687,9.26719843024568,8.240203275905957],[29.692591767242416,24.431604325268722,15.44056476629226,6.607280141461283,9.109428032480071,9.008772065467841,9.00877206546784,8.90811609845561,7.599139053670491,7.924349173142601,7.924349173142596,8.833284624830984],[29.381013397940784,24.12565200853405,15.51075226231825,7.050921187108346,8.79827582490826,8.552139460719593,8.55213946071959,8.306003096530928,7.854588214329333,7.9650606976737786,7.9650606976737786,8.459831075209905],[33.6088564940445,28.02865719653036,15.724125566881765,4.701321121665225,10.352853373821185,9.801454874493372,9.801454874493366,9.250056375165546,9.46864133332383,9.309959488040967,9.309959488040963,11.02280444521654],[35.3240074581609,29.938628813143822,16.134260645451647,4.662789834250619,10.22887067573893,10.180033148192347,10.180033148192344,10.131195620645757,9.749890579386872,10.057542613111174,10.05754261311117,11.471470811201028],[30.401830394894773,25.675961299104095,15.566183443845585,6.88937793080492,9.931194808279262,9.167133072507033,9.167133072507024,8.4030713367348,8.690572416637616,8.582317545731662,8.582317545731655,8.676805513040666],[30.94446673389462,26.38194565146484,15.41869955737131,6.830758860755623,9.78282364017221,9.188421325460961,9.188421325460958,8.594019010749706,8.939542844556666,8.848383796158448,8.848383796158448,8.58794069661569],[30.517291868564627,25.819096901086187,15.597399364742765,6.845726541772916,9.938487773465129,9.202167327506013,9.202167327506006,8.465846881546888,8.731373968411052,8.621876051128233,8.621876051128227,8.75167282296985],[29.01075892857841,24.831687202001557,15.390876890279868,7.630081355788341,9.19338556756895,8.781384699318405,8.7813846993184,8.369383831067854,8.078548566642324,8.383754804291366,8.38375480429136,7.760795534491528],[29.01075892857841,24.831687202001557,15.390876890279868,7.630081355788341,9.19338556756895,8.781384699318405,8.7813846993184,8.369383831067854,8.078548566642324,8.383754804291366,8.38375480429136,7.760795534491528],[30.55773452785658,25.016720383763847,18.70138448383503,5.701399000785643,9.265248633437572,8.813529160776056,8.813529160776053,8.361809688114532,8.107556433482088,8.547354262167216,8.547354262167213,12.99998548304939],[32.714978256024075,27.45756753965763,16.192677411745393,5.826029866808645,11.29926598995383,10.634819043552072,10.634819043552069,9.970372097150316,8.376076590200434,9.111118852306863,9.111118852306863,10.366647544936749],[29.960572004100808,23.40100930225294,17.001692426085803,4.394393147324344,10.104568556235039,10.072030989758668,10.072030989758666,10.039493423282293,6.492048366675775,6.869467512294858,6.869467512294855,12.607299278761461],[21.715393732844134,13.391067939845929,12.509394346974007,7.929872921354852,7.321727188624971,6.399851109508566,6.399851109508565,5.477975030392161,4.087162210346355,3.8259306991074027,3.8259306991073974,4.579521425619156]],"means":[46.85563922991697,40.60825608090857,8.742362416292226,-0.6406786559069433,16.034046259966342,15.303717822401344,15.30371782240134,14.573389384836343,13.137254783560286,12.897611912511925,12.897611912511918,9.383041072199166],"medians":[55.05349562245894,48.30540175287156,5.739679716137948,-4.862817407194331,19.328275213078307,18.0515051918201,18.051505191820095,17.169401167345328,16.269430959580216,15.555017458018071,15.555017458018064,9.0669278654279],"all_cols":["EX_glc","EX_lac_in","EX_gln_in","EX_ser_in","PGI","PFK_FBA","GAP_3PG","PHGDH","EX_ser_out","PYK","LDH","LAC_TR","EX_lac_out","G6PD","NONOX_PPP","EX_nuc","MPC","PDH","PC","CS","IDH","GLS","GLUD","EX_glu_out","OGDH","SDH_FUM","MDH_m","ACLY","EX_lip","MAL_SH","ME1","CO2_TR","EX_co2"],"all_means":[9.9988,9.383,1.0272,5.147,4.2421,7.86,17.529,2.6263,7.7733,14.9027,-0.6407,9.383,8.7424,5.7567,1.809,0.3298,16.034,15.3037,0.7303,15.3037,13.1373,1.0272,-0.2396,1.2668,12.8976,12.8976,14.5734,2.1665,2.1665,1.6758,0.4907,40.6083,46.8556],"all_medians":[10.0216,9.0669,0.7724,5.0556,3.7476,7.7692,17.586,2.7864,7.9941,14.6852,-4.8628,9.0669,5.7397,6.1137,1.9048,0.2387,19.3283,18.0515,0.6724,18.0515,16.2694,0.7724,-0.2259,0.8854,15.555,15.555,17.1694,2.5662,2.5662,2.0226,0.4105,48.3054,55.0535],"cov_gains":{"LDH":[0.0099,0.0107,0.0343,-0.0237,0.1383,0.0526,0.0623,-0.0154,-0.0391,0.0777,1.0,0.0107,1.0107,-0.1284,-0.0429,0.0002,-0.9017,-0.8788,-0.0229,-0.8788,-0.7601,0.0343,0.0435,-0.0092,-0.7167,-0.7167,-0.8559,-0.1187,-0.1187,-0.1392,0.0206,-2.3327,-2.4406],"GLS":[-0.0678,0.6775,1.0,0.2878,0.1651,-0.0764,-0.2735,-0.0504,0.2375,-0.2231,1.4397,0.6775,2.1173,-0.2329,-0.1207,0.1293,-1.5416,-1.7675,0.2259,-1.7675,-1.145,1.0,-0.1046,1.1046,-1.2496,-1.2496,-1.9934,-0.6225,-0.6225,-0.7437,0.1212,-4.388,-4.4997],"PDH":[-0.0095,-0.0347,-0.0532,0.029,-0.1517,-0.0542,-0.0596,0.009,0.038,-0.0687,-1.1126,-0.0347,-1.1473,0.1422,0.0488,-0.004,1.0199,1.0,0.0199,1.0,0.8579,-0.0532,-0.0439,-0.0093,0.814,0.814,0.9801,0.1421,0.1421,0.1661,-0.024,2.6521,2.7703],"G6PD":[-0.0181,-0.4611,-0.2273,-0.1993,-1.0181,-0.3447,-0.3526,0.048,-0.1513,-0.4006,-5.2667,-0.4611,-5.7278,1.0,0.3367,-0.0101,4.7118,4.6072,0.1046,4.6072,3.8958,-0.2273,-0.2588,0.0316,3.637,3.637,4.5026,0.7114,0.7114,0.8657,-0.1542,12.0355,12.8812],"ACLY":[-0.0124,-0.3878,-0.511,-0.1233,-0.6109,-0.1891,-0.1674,-0.021,-0.1443,-0.1464,-4.0933,-0.3878,-4.4811,0.5985,0.2109,-0.0342,3.8781,3.8708,0.0073,3.8708,2.8708,-0.511,-0.0761,-0.4349,2.7948,2.7948,3.8636,1.0,1.0,1.0688,-0.0688,9.5292,10.0589],"PC":[-0.1502,0.9798,0.7936,0.3987,-0.5267,-0.32,-0.5367,0.0269,0.4256,-0.5636,-3.3824,0.9798,-2.4026,0.3766,0.1034,0.0665,3.3171,2.3171,1.0,2.3171,2.2859,0.7936,-0.5017,1.2953,1.7841,1.7841,1.3171,0.0312,0.0312,-0.467,0.4983,5.3871,6.2619],"PFK_FBA":[0.3077,-0.0954,-0.3423,-0.0596,1.8903,1.0,1.5549,0.2049,0.1452,1.35,9.9025,-0.0954,9.807,-1.5826,-0.4451,-0.2471,-8.4667,-8.0586,-0.4081,-8.0586,-7.0263,-0.3423,0.4939,-0.8361,-6.5324,-6.5324,-7.6505,-1.0323,-1.0323,-1.1181,0.0858,-21.2092,-22.706],"MPC":[-0.0102,-0.0251,-0.0443,0.0309,-0.149,-0.0543,-0.0613,0.0088,0.0398,-0.0701,-1.089,-0.0251,-1.1141,0.1388,0.0474,-0.0033,1.0,0.9729,0.0271,0.9729,0.8371,-0.0443,-0.046,0.0017,0.7911,0.7911,0.9457,0.1358,0.1358,0.1546,-0.0189,2.5739,2.6938]}},"ppc":null,"sbc":null,"profile":null,"model_cmp":[{"model":"M3: Scavenging + Dilution Pools","log_evidence":86.19135159172906,"map_ssr":82.27878601731243,"map_dof":24,"map_chi2_p_value":2.6264822476219764e-08,"ppc_coverage_90":0.8,"ppc_chi2":106.46556897994468,"n_samples":400,"delta_log_evidence":0.0,"bayes_factor_vs_best":1.0,"posterior_prob":1.0},{"model":"M2: Biosynthetic + Scavenging","log_evidence":-811.9324981121553,"map_ssr":1904.3712337001946,"map_dof":35,"map_chi2_p_value":0.0,"ppc_coverage_90":0.6363636363636364,"ppc_chi2":1924.5159201277784,"n_samples":400,"delta_log_evidence":-898.1238497038843,"bayes_factor_vs_best":9.85967654375977e-305,"posterior_prob":9.85967654375977e-305},{"model":"M1: Oxidative Cortical","log_evidence":-863.837235410653,"map_ssr":1946.3544878901373,"map_dof":35,"map_chi2_p_value":0.0,"ppc_coverage_90":0.5636363636363636,"ppc_chi2":2018.2163988234252,"n_samples":400,"delta_log_evidence":-950.028587002382,"bayes_factor_vs_best":9.85967654375977e-305,"posterior_prob":9.85967654375977e-305}],"oed":{"tracer_ids":["[U-13C]Glc","[1,2-13C]Glc","[U-13C]Gln","[U-13C]Lac"],"optimal_weights":[1.0,0.0,0.0,0.0],"d_optimality":323.1326138963954,"a_optimality":0.18021220499442653,"expected_info_gain_nats":161.5663069481977,"best_single_d_optimality":323.1326138963954,"gain_over_best_single":0.0,"per_flux_identifiability":[["theta_net_0",283944261844960.1],["theta_net_1",94554886933593.67],["theta_net_2",25680660026411.457],["theta_net_3",49.018822616785855],["theta_net_4",1.4164325948111235e+17],["theta_net_5",59.95743577782723],["theta_net_6",66.13928496223963],["theta_net_7",95.24643498507643],["theta_net_8",8719105183583465.0],["theta_net_9",2.0887486117898346e+17],["theta_net_10",2221945166280459.0],["PGI_xch",0.81424894335358],["LDH_xch",16.47360753242756],["LAC_TR_xch",0.0],["IDH_xch",7.837051392829574],["GLUD_xch",34.6031196342663],["SDH_FUM_xch",0.9382704819945324],["MDH_m_xch",0.369206816272277],["MAL_SH_xch",0.11184410549281609],["CO2_TR_xch",0.013919175341700285],["GAP_c_dil",230.24979556820477],["PG3_c_dil",229.75547469971093],["Ser_c_dil",42.122022854704916],["Pyr_c_dil",145.97124342799842],["Lac_c_dil",35.841236963940645],["R5P_c_dil",224.02792875150405],["Cit_m_dil",351.87922420577013],["AKG_m_dil",277.86017997699054],["Glu_c_dil",70.38006227968076],["Suc_m_dil",220.88051598195742],["Mal_m_dil",223.0520759686314]],"weights":{"[U-13C]Glc":1.0,"[1,2-13C]Glc":0.0,"[U-13C]Gln":0.0,"[U-13C]Lac":0.0}}}</script>
+<script>
+(function() {
+  window.fxTip = function(evt, htmlText) {
+    var el = document.getElementById('fx-tooltip');
+    if (!el) return;
+    el.innerHTML = htmlText;
+    el.style.display = 'block';
+    var pad = 14;
+    var x = evt.clientX + pad;
+    var y = evt.clientY + pad;
+    if (x + el.offsetWidth > window.innerWidth - 10) x = evt.clientX - el.offsetWidth - pad;
+    if (y + el.offsetHeight > window.innerHeight - 10) y = evt.clientY - el.offsetHeight - pad;
+    el.style.left = Math.max(8, x) + 'px';
+    el.style.top = Math.max(8, y) + 'px';
+  };
+  window.fxHideTip = function() {
+    var el = document.getElementById('fx-tooltip');
+    if (el) el.style.display = 'none';
+  };
+  window.fxEsc = function(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  };
+  window.fxFmt = function(v, digits) {
+    if (v == null || !isFinite(v)) return '—';
+    var d = digits == null ? 2 : digits;
+    var av = Math.abs(v);
+    if (av > 0 && av < 0.01) return v.toExponential(2);
+    return Number(v).toFixed(d);
+  };
+  window.fxDownloadSvg = function(svgId, filename) {
+    var svg = document.getElementById(svgId);
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    var src = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+    var blob = new Blob([src], {type: 'image/svg+xml;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename || (svgId + '.svg');
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+  };
+  window.fxDownloadJson = function(obj, filename) {
+    var blob = new Blob([JSON.stringify(obj, null, 2)], {type: 'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename || 'fluxxy_data.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+  };
+  window.fxBindTabs = function(selector, targetAttr, onSwitch) {
+    var btns = document.querySelectorAll(selector);
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var tgt = btn.getAttribute(targetAttr);
+        btns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+        if (onSwitch) onSwitch(tgt);
+      });
+    });
+  };
+})();
+
+
+    (function(){
+      var D = JSON.parse(document.getElementById('fx-data').textContent);
+      var pwMode = 'carbon', highlighted = new Set();
+
+      function showView(v) {
+        document.querySelectorAll('.fx-tab').forEach(function(b){ b.classList.toggle('active', b.dataset.view === v); });
+        document.querySelectorAll('.fx-panel-view').forEach(function(s){ s.classList.toggle('active', s.id === 'view-' + v); });
+      }
+      fxBindTabs('.fx-tab', 'data-view', function(v){ showView(v); });
+      fxBindTabs('.fx-subtab', 'data-sub', function(s){
+        document.querySelectorAll('.ex-pane').forEach(function(p){ p.style.display = p.id === 'ex-' + s ? 'block' : 'none'; });
+      });
+
+      // ---- Clinical: Bullet Charts ----
+      var idxBox = document.getElementById('clin-indices');
+      var idxs = (D.phenotype && D.phenotype.indices) || [];
+      if (!idxs.length) {
+        idxBox.innerHTML = '<div style="color:#6b7280;font-size:12.5px">No physiological ratios defined for this model. Attach a PhenotypeProfile to add clinical reference bands.</div>';
+      } else {
+        idxBox.innerHTML = idxs.map(function(x, i){
+          var bc = x.status==='high'?'fx-badge-high':(x.status==='low'?'fx-badge-low':(x.status==='uncertain'?'fx-badge-warn':'fx-badge-good'));
+          var vals = [x.ci_low, x.ci_high, x.median];
+          if (x.ref_low != null) vals.push(x.ref_low, x.ref_high);
+          if (x.baseline_median != null) vals.push(x.baseline_median);
+          var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+          var pad = (hi - lo || 1) * 0.18; lo -= pad; hi += pad;
+          var pct = function(v){ return Math.max(0, Math.min(100, (v - lo)/(hi - lo)*100)); };
+          var refBand = (x.ref_low != null && x.ref_high != null)
+            ? '<div style="position:absolute;left:'+pct(x.ref_low)+'%;width:'+Math.max(2, pct(x.ref_high)-pct(x.ref_low))+'%;top:3px;height:14px;background:#e2e8f0;border-radius:4px"></div>' : '';
+          var baseDot = x.baseline_median != null
+            ? '<div title="Baseline: '+fxFmt(x.baseline_median,2)+'" style="position:absolute;left:'+pct(x.baseline_median)+'%;top:2px;width:2px;height:16px;background:#94a3b8"></div>' : '';
+          var dotCol = x.status==='high'?'#B9382C':(x.status==='low'?'#1B435D':(x.status==='uncertain'?'#9A6B2F':'#2E6F68'));
+          var sub = x.narrative ? x.narrative : x.description;
+          return '<div class="fx-bullet-row clin-idx" data-i="'+i+'" style="cursor:pointer">'
+            + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'
+            + '<span style="font-weight:550;font-size:13px">'+fxEsc(x.name)+'</span>'
+            + '<span style="white-space:nowrap"><b>'+fxFmt(x.median,2)+'</b> <span style="font-size:11px;color:#6b7280">'+fxEsc(x.unit)+'</span> <span class="fx-badge '+bc+'">'+fxEsc(x.status_label)+'</span></span></div>'
+            + '<div style="position:relative;height:20px;margin:5px 0">'
+            + '<div style="position:absolute;left:0;right:0;top:9px;height:2px;background:#f1f5f9"></div>'
+            + refBand + baseDot
+            + '<div style="position:absolute;left:'+pct(x.ci_low)+'%;width:'+Math.max(1, pct(x.ci_high)-pct(x.ci_low))+'%;top:8.5px;height:3px;background:'+dotCol+';opacity:.45;border-radius:2px"></div>'
+            + '<div style="position:absolute;left:calc('+pct(x.median)+'% - 5px);top:5px;width:10px;height:10px;border-radius:999px;background:'+dotCol+';border:2px solid #fff"></div>'
+            + '</div><div style="font-size:11px;color:#6b7280">'+fxEsc(sub)+'</div></div>';
+        }).join('');
+        idxBox.querySelectorAll('.clin-idx').forEach(function(el){
+          el.addEventListener('click', function(){
+            var item = idxs[parseInt(el.dataset.i,10)];
+            highlighted = new Set(item.reactions || []);
+            document.getElementById('pw-clear-hl').style.display = highlighted.size ? '' : 'none';
+            showView('pathway'); renderPathway();
+          });
+        });
+      }
+
+      // ---- Clinical: Budgets ----
+      var budBox = document.getElementById('clin-budgets');
+      var buds = (D.phenotype && D.phenotype.budgets) || [];
+      if (!buds.length) {
+        budBox.innerHTML = '<div style="color:#6b7280;font-size:12.5px">No stacked functional budgets configured for this model.</div>';
+      } else {
+        budBox.innerHTML = buds.map(function(b){
+          var segs = b.branches.map(function(br){
+            return '<div class="fx-budget-seg" style="width:'+Math.max(0,br.pct_median)+'%;background:'+br.color+'" onmousemove="fxTip(event,\'<b>'+fxEsc(br.label)+'</b><br>'+br.pct_median.toFixed(1)+'% ['+br.pct_low.toFixed(0)+'–'+br.pct_high.toFixed(0)+'%]'+((br.baseline_pct!=null)?'<br>Baseline: '+br.baseline_pct.toFixed(1)+'%':'')+'\')" onmouseout="fxHideTip()"></div>';
+          }).join('');
+          var leg = b.branches.map(function(br){
+            var dt = br.baseline_pct != null ? ' <span style="color:#94a3b8">('+(br.pct_median>=br.baseline_pct?'+':'')+(br.pct_median-br.baseline_pct).toFixed(0)+'pp)</span>' : '';
+            return '<span><span class="fx-budget-swatch" style="background:'+br.color+'"></span>'+fxEsc(br.label)+' <b>'+br.pct_median.toFixed(0)+'%</b>'+dt+'</span>';
+          }).join('');
+          return '<div class="fx-bullet-row"><div style="display:flex;justify-content:space-between"><span style="font-weight:550;font-size:13px">'+fxEsc(b.name)+'</span><span style="font-size:11px;color:#6b7280">'+fxEsc(b.category)+'</span></div><div class="fx-budget-bar">'+segs+'</div><div class="fx-budget-leg">'+leg+'</div></div>';
+        }).join('');
+      }
+
+      // ---- Clinical: What-If Perturbation Sandbox ----
+      var wiCard = document.getElementById('whatif-card');
+      var gains = (D.corr && D.corr.cov_gains) || {};
+      var wiKeys = Object.keys(gains);
+      if (!wiKeys.length) {
+        wiCard.style.display = 'none';
+      } else {
+        var wiSel = document.getElementById('wi-rxn');
+        var wiSlider = document.getElementById('wi-slider');
+        var wiPct = document.getElementById('wi-pct');
+        var wiRes = document.getElementById('wi-results');
+        var rxnNames = {};
+        (D.graph.edges || []).forEach(function(e){ rxnNames[e.id] = e.name; });
+        wiSel.innerHTML = wiKeys.map(function(k){ return '<option value="'+fxEsc(k)+'">'+fxEsc(rxnNames[k]||k)+' ('+fxEsc(k)+')</option>'; }).join('');
+        function runWhatIf() {
+          var k = wiSel.value, frac = parseFloat(wiSlider.value) / 100.0;
+          wiPct.textContent = Math.round(frac * 100) + '%';
+          if (D.live_api_base) {
+            fetch(D.live_api_base + '/api/perturb', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({reaction_id:k, target_fraction:frac})})
+              .then(function(r){ return r.json(); })
+              .then(function(res){ renderWhatIfRows(res.rows || []); })
+              .catch(runOfflineWhatIf);
+          } else { runOfflineWhatIf(); }
+        }
+        function runOfflineWhatIf() {
+          var k = wiSel.value, frac = parseFloat(wiSlider.value) / 100.0;
+          var cols = D.corr.all_cols, means = D.corr.all_means, meds = D.corr.all_medians, g = gains[k];
+          var idx = cols.indexOf(k);
+          var dv = (frac * meds[idx]) - means[idx];
+          var rows = cols.map(function(c, i){
+            var b = means[i], p = b + g[i]*dv, d = p - b;
+            return {id:c, name:rxnNames[c]||c, baseline:b, perturbed:p, delta:d};
+          }).filter(function(r){ return Math.abs(r.delta) > 0.05; });
+          rows.sort(function(a,b){ return Math.abs(b.delta) - Math.abs(a.delta); });
+          renderWhatIfRows(rows.slice(0, 6));
+        }
+        function renderWhatIfRows(rows) {
+          if (!rows.length) { wiRes.innerHTML = '<div style="font-size:12px;color:#6b7280">Move the slider to simulate inhibiting (&lt;100%) or boosting (&gt;100%) the selected reaction.</div>'; return; }
+          wiRes.innerHTML = '<div class="fx-grid fx-grid-auto" style="margin-top:8px">' + rows.map(function(r){
+            var col = r.delta >= 0 ? '#2E6F68' : '#B9382C';
+            return '<div style="border-top:1px solid var(--border-subtle);padding:8px 0"><div style="font-size:12px;font-weight:550">'+fxEsc(r.name)+'</div><div style="display:flex;justify-content:space-between;font-size:12px;margin-top:2px"><span style="color:#57534e">'+fxFmt(r.baseline,2)+' &rarr; <b>'+fxFmt(r.perturbed,2)+'</b></span><span class="fx-mono" style="color:'+col+';font-weight:600">'+(r.delta>=0?'+':'')+fxFmt(r.delta,2)+'</span></div></div>';
+          }).join('') + '</div>';
+        }
+        wiSel.addEventListener('change', runWhatIf);
+        wiSlider.addEventListener('input', runWhatIf);
+        document.getElementById('wi-reset').addEventListener('click', function(){ wiSlider.value = 100; runWhatIf(); });
+        runWhatIf();
+      }
+
+      // ---- Clinical: Key Metabolic Forks (Before / After Switch Cards) ----
+      var forkCard = document.getElementById('forks-card');
+      var forkBox = document.getElementById('clin-forks');
+      var forks = (D.graph && D.graph.branch_points) || [];
+      if (forkCard && forkBox && forks.length) {
+        forkCard.style.display = '';
+        forkBox.innerHTML = forks.map(function(fp, fi){
+          var hasBase = fp.branches.some(function(b){ return b.baseline_pct != null; });
+          var baseBar = hasBase
+            ? '<div style="display:flex;height:4px;background:#efede8;margin:6px 0 3px;overflow:hidden;opacity:0.6">'
+              + fp.branches.map(function(b){ return '<div style="width:'+Math.max(0,b.baseline_pct||0)+'%;background:'+(b.color||'#8C877E')+'"></div>'; }).join('')
+              + '</div>'
+            : '';
+          var curBar = '<div style="display:flex;height:8px;background:#efede8;margin:'+(hasBase?'0':'6px')+' 0 7px;overflow:hidden">'
+            + fp.branches.map(function(b){ return '<div style="width:'+Math.max(0,b.pct||0)+'%;background:'+(b.color||'#1B435D')+'"></div>'; }).join('')
+            + '</div>';
+          var leg = fp.branches.map(function(b){
+            var dTxt = b.delta_pp != null
+              ? ' <span style="color:'+(b.delta_pp>=0?'#2E6F68':'#B9382C')+';font-family:var(--font-mono);font-size:10.5px">('+(b.delta_pp>=0?'+':'')+b.delta_pp.toFixed(0)+'pp)</span>'
+              : '';
+            var bTxt = b.baseline_pct != null ? b.baseline_pct.toFixed(0)+'%→' : '';
+            return '<span><span class="fx-budget-swatch" style="background:'+(b.color||'#1B435D')+'"></span>'+fxEsc(b.label)+' <b>'+bTxt+(b.pct||0).toFixed(0)+'%</b>'+dTxt+'</span>';
+          }).join('');
+          var revNote = fp.reductive ? '<span class="fx-badge fx-badge-warn" style="margin-left:6px">⇄ Reductive</span>' : '';
+          return '<div class="fx-fork-item" data-fi="'+fi+'" style="cursor:pointer;padding:6px 0;border-bottom:1px solid var(--border-subtle)">'
+            + '<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:600;font-size:12.5px">'+fxEsc(fp.label)+revNote+'</span><span class="fx-mono" style="color:var(--subtle);font-size:10px">'+fxEsc(fp.met_id)+'</span></div>'
+            + baseBar + curBar + '<div class="fx-budget-leg">'+leg+'</div></div>';
+        }).join('');
+        forkBox.querySelectorAll('.fx-fork-item').forEach(function(el){
+          el.addEventListener('click', function(){
+            var fp = forks[parseInt(el.dataset.fi,10)];
+            highlighted = new Set((fp.branches||[]).map(function(b){ return b.rxn_id; }));
+            document.getElementById('pw-clear-hl').style.display = highlighted.size ? '' : 'none';
+            showView('pathway'); renderPathway();
+          });
+        });
+      }
+
+      // ---- Pathway: Escher-Compatible Network Engine & 4-Stage Carbon-River Sankey ----
+      var pwZoom = {scale: 1, tx: 0, ty: 0};
+      function inspectEdge(e) {
+        var revTag = e.reversed ? ' <span class="fx-badge fx-badge-warn">⇄ Direction Flipped</span>' : '';
+        var bHtml = e.baseline_net != null ? '<div><b>Baseline:</b> '+fxFmt(e.baseline_net,3)+'</div>' : '';
+        var dHtml = e.diff ? '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #e4e2dc"><b>Condition &Delta;:</b> '+(e.diff.delta_median>=0?'+':'')+fxFmt(e.diff.delta_median,2)+' (P='+((e.diff.prob_direction||0.5)*100).toFixed(0)+'%)</div>' : '';
+        var cHtml = e.contraction_pct != null ? '<div><b>Contraction:</b> '+e.contraction_pct.toFixed(0)+'%</div>' : '';
+        document.getElementById('pw-inspector').innerHTML =
+          '<div style="font-weight:650;font-size:14px;color:#141413">'+fxEsc(e.name)+revTag+'</div>'
+          + '<div class="fx-mono" style="color:#57534e;margin-bottom:8px">'+fxEsc(e.id)+' &middot; '+fxEsc(e.pathway)+'</div>'
+          + '<div><b>Net flux:</b> '+fxFmt(e.net,3)+'</div>'
+          + bHtml
+          + '<div><b>95% CI:</b> ['+fxFmt(e.ci_low,3)+', '+fxFmt(e.ci_high,3)+']</div>'
+          + '<div><b>Carbon flow:</b> '+fxFmt(e.carbon_flux,2)+' C-units</div>'
+          + cHtml
+          + (e.reversible ? '<div><b>Exchange &rho;:</b> '+fxFmt(e.exchange_rho,2)+'</div>' : '')
+          + dHtml;
+      }
+
+      function attachSvgPanZoom(svgId) {
+        var svg = document.getElementById(svgId);
+        if (!svg) return;
+        var grp = svg.querySelector('#pw-pan-group');
+        if (!grp) return;
+        var apply = function(){ grp.setAttribute('transform', 'translate('+pwZoom.tx.toFixed(1)+' '+pwZoom.ty.toFixed(1)+') scale('+pwZoom.scale.toFixed(3)+')'); };
+        apply();
+        var dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+        svg.style.cursor = 'grab';
+        svg.onmousedown = function(ev){
+          if (ev.target && ev.target.classList && ev.target.classList.contains('pw-edge')) return;
+          dragging = true; sx = ev.clientX; sy = ev.clientY; ox = pwZoom.tx; oy = pwZoom.ty; svg.style.cursor = 'grabbing';
+        };
+        window.onmousemove = function(ev){
+          if (!dragging) return;
+          var rect = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          var k = vb.width / Math.max(rect.width, 1);
+          pwZoom.tx = ox + (ev.clientX - sx) * k;
+          pwZoom.ty = oy + (ev.clientY - sy) * k;
+          apply();
+        };
+        window.onmouseup = function(){ dragging = false; if (svg) svg.style.cursor = 'grab'; };
+      }
+
+      function renderPathway() {
+        var box = document.getElementById('pw-canvas');
+        var edges = D.graph.edges || [];
+        var showXch = document.getElementById('pw-xch').checked;
+        var showIds = document.getElementById('pw-ids').checked;
+        var showVals = document.getElementById('pw-vals') ? document.getElementById('pw-vals').checked : true;
+        var skWrap = document.getElementById('pw-sk-color-wrap');
+        if (skWrap) skWrap.style.display = (pwMode === 'sankey' && (D.graph.sankey || []).some(function(l){ return l.delta != null; })) ? '' : 'none';
+        if (pwMode === 'sankey') { renderSankey(box); return; }
+
+        var esc = D.graph.escher;
+        if (esc && esc.reactions && esc.reactions.length) {
+          var w = (esc.canvas && esc.canvas.width) || 960;
+          var h = (esc.canvas && esc.canvas.height) || 740;
+          var eMap = {}; edges.forEach(function(e){ eMap[e.id] = e; });
+          var nMap = {}; (D.graph.nodes || []).forEach(function(n){ nMap[n.id] = n; });
+          var maxC = 1;
+          edges.forEach(function(e){
+            maxC = Math.max(maxC, e.carbon_flux || 0, e.baseline_carbon_flux || 0);
+          });
+          var swOf = function(cf){ return 1.2 + Math.min(7.5, Math.sqrt(Math.max(cf, 0) / maxC) * 7.5); };
+
+          var parts = ['<svg id="pw-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+          parts.push('<defs>'
+            + '<marker id="arr-base" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.8 L9.2,5 L0,9.2 Z" fill="#1B435D"/></marker>'
+            + '<marker id="arr-up" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.8 L9.2,5 L0,9.2 Z" fill="#2E6F68"/></marker>'
+            + '<marker id="arr-dn" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.8 L9.2,5 L0,9.2 Z" fill="#B9382C"/></marker>'
+            + '<marker id="arr-mut" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.8 L9.2,5 L0,9.2 Z" fill="#9C978E"/></marker>'
+            + '</defs>');
+          parts.push('<g id="pw-pan-group">');
+
+          // Compartment frames (e.g. Mitochondria)
+          (esc.compartments || []).forEach(function(c){
+            parts.push('<rect x="'+c.x+'" y="'+c.y+'" width="'+c.width+'" height="'+c.height+'" rx="4" fill="#f3f1eb" fill-opacity="0.45" stroke="#c8c4bc" stroke-width="1.2" stroke-dasharray="6,4"/>');
+            parts.push('<text x="'+(c.x+12)+'" y="'+(c.y+c.height-10)+'" font-size="9.5" letter-spacing="1.5" font-weight="600" fill="#8c877e" font-family="SF Mono,Consolas,monospace">'+fxEsc(c.label)+'</text>');
+          });
+
+          // Pathway section labels
+          (esc.text_labels || []).forEach(function(t){
+            parts.push('<text x="'+t.x+'" y="'+t.y+'" font-size="9.5" letter-spacing="1.4" font-weight="600" fill="#8c877e" font-family="SF Mono,Consolas,monospace">'+fxEsc(t.text)+'</text>');
+          });
+
+          // Reaction segments (Escher Bezier hyperedges with baseline ghost + delta + reversal)
+          esc.reactions.forEach(function(rxn){
+            var e = eMap[rxn.rxn_id] || eMap[rxn.bigg_id] || null;
+            var sw = e ? swOf(e.carbon_flux || 0) : 1.5;
+            var baseSw = (e && e.baseline_carbon_flux != null) ? swOf(e.baseline_carbon_flux) : null;
+            var col = '#1B435D', mk = 'url(#arr-base)', op = 0.88, dash = '';
+            var isNeg = e ? (e.net < 0) : false;
+            if (e) {
+              if (pwMode === 'diff' && e.diff) {
+                if (!e.diff.significant) { col = '#9C978E'; mk = 'url(#arr-mut)'; op = 0.45; }
+                else if (e.diff.delta_median >= 0) { col = '#2E6F68'; mk = 'url(#arr-up)'; op = 0.48 + 0.50*(e.diff.prob_direction||0.5); }
+                else { col = '#B9382C'; mk = 'url(#arr-dn)'; op = 0.48 + 0.50*(e.diff.prob_direction||0.5); }
+              } else if (pwMode === 'fog') {
+                op = 0.96 - 0.72 * (e.fog_score || 0);
+                if ((e.fog_score || 0) > 0.55) { col = '#78716C'; mk = 'url(#arr-mut)'; dash = ' stroke-dasharray="5,4"'; }
+              } else if ((e.fog_score || 0) > 0.72) {
+                dash = ' stroke-dasharray="5,4"'; op = 0.55;
+              }
+              if (highlighted.size && !highlighted.has(e.id)) op *= 0.14;
+              else if (highlighted.size && highlighted.has(e.id)) sw += 1.8;
+            } else {
+              col = '#c8c4bc'; mk = ''; op = 0.5;
+            }
+
+            var tip = e
+              ? ('<b>'+fxEsc(e.name)+'</b> ('+fxEsc(e.id)+')'
+                 +'<br>Net: '+fxFmt(e.net,2)+' ['+fxFmt(e.ci_low,2)+', '+fxFmt(e.ci_high,2)+']'
+                 +(e.baseline_net!=null?'<br>Baseline: '+fxFmt(e.baseline_net,2):'')
+                 +(e.diff?'<br>&Delta;: '+(e.diff.delta_median>=0?'+':'')+fxFmt(e.diff.delta_median,2)+' (P='+(e.diff.prob_direction*100).toFixed(0)+'%)':'')
+                 +(e.reversed?'<br><b>Direction reversed</b>':''))
+              : ('<b>'+fxEsc(rxn.name)+'</b> ('+fxEsc(rxn.bigg_id)+')');
+
+            rxn.segments.forEach(function(seg){
+              var revSeg = isNeg;
+              var x1 = revSeg ? seg.x2 : seg.x1, y1 = revSeg ? seg.y2 : seg.y1;
+              var x2 = revSeg ? seg.x1 : seg.x2, y2 = revSeg ? seg.y1 : seg.y2;
+              var b1 = revSeg ? seg.b2 : seg.b1, b2 = revSeg ? seg.b1 : seg.b2;
+              var dPath;
+              if (b1 && b2) {
+                dPath = 'M'+x1+','+y1+' C'+b1[0]+','+b1[1]+' '+b2[0]+','+b2[1]+' '+x2+','+y2;
+              } else {
+                dPath = 'M'+x1+','+y1+' L'+x2+','+y2;
+              }
+              var segSw = seg.is_secondary ? Math.max(1.0, sw * 0.48) : sw;
+              var segOp = seg.is_secondary ? op * 0.62 : op;
+              var needsArr = revSeg ? seg.from_is_end : seg.to_is_end;
+              // Shorten line/Bezier end slightly so arrowhead sits cleanly outside metabolite circle
+              var dDraw = dPath;
+              if (needsArr) {
+                var trim = (revSeg ? seg.from_is_boundary : seg.to_is_boundary) ? 2 : (seg.is_secondary ? 8 : 13.5);
+                if (b1 && b2) {
+                  var estLen = Math.hypot(b1[0]-x1, b1[1]-y1) + Math.hypot(b2[0]-b1[0], b2[1]-b1[1]) + Math.hypot(x2-b2[0], y2-b2[1]);
+                  var tc = Math.max(0.25, Math.min(0.98, 1 - trim / Math.max(estLen, trim + 8)));
+                  var q0x = x1 + (b1[0]-x1)*tc, q0y = y1 + (b1[1]-y1)*tc;
+                  var q1x = b1[0] + (b2[0]-b1[0])*tc, q1y = b1[1] + (b2[1]-b1[1])*tc;
+                  var q2x = b2[0] + (x2-b2[0])*tc, q2y = b2[1] + (y2-b2[1])*tc;
+                  var r0x = q0x + (q1x-q0x)*tc, r0y = q0y + (q1y-q0y)*tc;
+                  var r1x = q1x + (q2x-q1x)*tc, r1y = q1y + (q2y-q1y)*tc;
+                  var ex = r0x + (r1x-r0x)*tc, ey = r0y + (r1y-r0y)*tc;
+                  dDraw = 'M'+x1+','+y1+' C'+q0x.toFixed(1)+','+q0y.toFixed(1)+' '+r0x.toFixed(1)+','+r0y.toFixed(1)+' '+ex.toFixed(1)+','+ey.toFixed(1);
+                } else {
+                  var dx = x2 - x1, dy = y2 - y1, dd = Math.sqrt(dx*dx + dy*dy) || 1;
+                  if (dd > trim + 4) dDraw = 'M'+x1+','+y1+' L'+(x2 - dx/dd*trim).toFixed(1)+','+(y2 - dy/dd*trim).toFixed(1);
+                }
+              }
+              if (e && pwMode === 'diff' && baseSw != null && !seg.is_secondary) {
+                parts.push('<path d="'+dPath+'" fill="none" stroke="#8C877E" stroke-width="'+(baseSw+1.5).toFixed(1)+'" stroke-opacity="0.22" stroke-dasharray="3,2" stroke-linecap="round"/>');
+              }
+              if (e && showXch && e.reversible && e.exchange_rho > 0.1 && !seg.is_secondary) {
+                parts.push('<path d="'+dPath+'" fill="none" stroke="#9A6B2F" stroke-width="'+(segSw+4.5*e.exchange_rho).toFixed(1)+'" stroke-opacity="0.18" stroke-linecap="round"/>');
+              }
+              var mkAttr = (needsArr && mk) ? (' marker-end="'+mk+'"') : '';
+              parts.push('<path class="pw-edge" data-id="'+fxEsc(e?e.id:rxn.rxn_id)+'" d="'+dDraw+'" fill="none" stroke="'+col+'" stroke-width="'+segSw.toFixed(1)+'" stroke-opacity="'+segOp.toFixed(2)+'"'+dash+' stroke-linecap="'+(needsArr?'butt':'round')+'"'+mkAttr+' style="cursor:pointer" onmousemove="fxTip(event,\''+tip.replace(/'/g,"\\'")+'\')" onmouseout="fxHideTip()"/>');
+            });
+
+            // Inline label (ID and/or flux value / delta)
+            if (e && (showVals || showIds || e.reversed)) {
+              var lParts = [];
+              if (showIds) lParts.push(e.id);
+              if (showVals) {
+                if (pwMode === 'diff' && e.diff) {
+                  var dVal = e.diff.delta_median;
+                  lParts.push((dVal >= 0 ? '+' : '') + fxFmt(dVal, Math.abs(dVal) >= 10 ? 0 : 1) + (e.diff.significant ? '★' : ''));
+                } else {
+                  lParts.push(fxFmt(e.net, Math.abs(e.net) >= 10 ? 0 : 1));
+                }
+              }
+              if (e.reversed) lParts.push('⇄');
+              var txt = lParts.join(' ');
+              if (txt) {
+                var tw = txt.length * 5.6 + 8;
+                var lCol = (pwMode === 'diff' && e.diff && e.diff.significant) ? (e.diff.delta_median >= 0 ? '#2E6F68' : '#B9382C') : '#57534e';
+                parts.push('<g class="pw-edge" data-id="'+fxEsc(e.id)+'" style="cursor:pointer;opacity:'+Math.max(0.25, op).toFixed(2)+'">'
+                  + '<rect x="'+(rxn.label_x - tw/2).toFixed(1)+'" y="'+(rxn.label_y - 9).toFixed(1)+'" width="'+tw.toFixed(1)+'" height="13" rx="2" fill="#fafaf7" fill-opacity="0.9"/>'
+                  + '<text x="'+rxn.label_x+'" y="'+(rxn.label_y + 1).toFixed(1)+'" text-anchor="middle" font-size="8.8" font-family="SF Mono,Consolas,monospace" font-weight="'+(e.reversed || (e.diff && e.diff.significant) ? '700' : '500')+'" fill="'+lCol+'">'+fxEsc(txt)+'</text></g>');
+              }
+            }
+          });
+
+          // Metabolite & boundary nodes
+          esc.nodes.forEach(function(n){
+            if (n.node_type === 'boundary') {
+              if (n.name) {
+                parts.push('<text x="'+n.x+'" y="'+(n.y-6)+'" text-anchor="middle" font-size="8.5" font-family="SF Mono,Consolas,monospace" fill="#8c877e">'+fxEsc(n.name)+'</text>');
+              }
+              return;
+            }
+            var gNode = nMap[n.bigg_id];
+            if (!n.primary) {
+              parts.push('<circle cx="'+n.x+'" cy="'+n.y+'" r="4.8" fill="#fafaf7" stroke="#8c877e" stroke-width="1"/>');
+              parts.push('<text x="'+n.label_x+'" y="'+n.label_y+'" font-size="8" fill="#8c877e">'+fxEsc(n.name)+'</text>');
+              return;
+            }
+            var r = (gNode && gNode.pool_size) ? (9 + Math.min(6, Math.sqrt(gNode.pool_size)*2.8)) : 10.5;
+            var lbl = showIds ? n.bigg_id : n.name;
+            parts.push('<circle cx="'+n.x+'" cy="'+n.y+'" r="'+r.toFixed(1)+'" fill="#ffffff" stroke="#1B435D" stroke-width="1.6"/>');
+            var ta = (n.label_x < n.x - 4) ? 'end' : (n.label_x > n.x + 4 ? 'start' : 'middle');
+            parts.push('<text x="'+n.label_x+'" y="'+n.label_y+'" text-anchor="'+ta+'" font-size="9.8" font-weight="600" fill="#141413">'+fxEsc(lbl)+'</text>');
+          });
+
+          parts.push('</g></svg>');
+          box.innerHTML = parts.join('');
+          attachSvgPanZoom('pw-svg');
+          box.querySelectorAll('.pw-edge').forEach(function(el){
+            el.addEventListener('click', function(){ var found = edges.find(function(x){return x.id===el.dataset.id;}); if (found) inspectEdge(found); });
+          });
+          return;
+        }
+
+        // Forest fallback when no Escher layout or topology exists
+        var top = edges.slice().sort(function(a,b){return Math.abs(b.net)-Math.abs(a.net);}).slice(0,24);
+        var w=700, rh=24, pl=150, pr=30, pt=20, pb=30, h=pt+pb+Math.max(top.length,1)*rh;
+        var lo=0, hi=1; top.forEach(function(e){ lo=Math.min(lo,e.ci_low); hi=Math.max(hi,e.ci_high); });
+        var sx=function(v){return pl+(v-lo)/(hi-lo||1)*(w-pl-pr);};
+        var sp=['<svg id="pw-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+        sp.push('<line x1="'+sx(0)+'" y1="'+pt+'" x2="'+sx(0)+'" y2="'+(h-pb)+'" stroke="#c8c4bc" stroke-dasharray="4,4"/>');
+        top.forEach(function(e,i){
+          var y=pt+(i+0.5)*rh, c=e.net>=0?'#1B435D':'#B9382C';
+          sp.push('<text x="'+(pl-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#141413">'+fxEsc(showIds?e.id:e.name)+'</text>');
+          sp.push('<line x1="'+sx(e.ci_low)+'" y1="'+y+'" x2="'+sx(e.ci_high)+'" y2="'+y+'" stroke="'+c+'" stroke-width="2.5" stroke-opacity="0.45"/>');
+          sp.push('<circle class="pw-edge" data-id="'+fxEsc(e.id)+'" cx="'+sx(e.net)+'" cy="'+y+'" r="4" fill="'+c+'" style="cursor:pointer"/>');
+        });
+        sp.push('</svg>'); box.innerHTML = sp.join('');
+        box.querySelectorAll('.pw-edge').forEach(function(el){ el.addEventListener('click', function(){ var found = edges.find(function(x){return x.id===el.dataset.id;}); if (found) inspectEdge(found); }); });
+      }
+
+      function renderSankey(box) {
+        var links = D.graph.sankey || [];
+        if (!links.length) { box.innerHTML = '<div style="padding:24px;color:#57534e">No boundary carbon flows available for Sankey view.</div>'; return; }
+        var colorByDelta = document.getElementById('pw-sk-delta') ? document.getElementById('pw-sk-delta').checked : false;
+        var stageLabels = D.graph.sankey_stages || [];
+        var maxCol = 0;
+        links.forEach(function(l){ maxCol = Math.max(maxCol, l.col_s || 0, l.col_t || 0); });
+        var nCols = maxCol + 1;
+        var w = 880, h = 440, padX = 128, padTop = 48, padBot = 28, nodeW = 14, gapY = 14;
+        var colX = function(c){ return padX + (nCols > 1 ? (c / (nCols - 1)) * (w - 2*padX - nodeW) : (w - nodeW)/2); };
+
+        // Aggregate node totals per column
+        var nodeMap = {}, cols = {};
+        for (var ci = 0; ci < nCols; ci++) cols[ci] = [];
+        links.forEach(function(l){
+          var ks = l.col_s + '::' + l.source;
+          var kt = l.col_t + '::' + l.target;
+          if (!nodeMap[ks]) { nodeMap[ks] = {key:ks, name:l.source, col:l.col_s, inV:0, outV:0, x:colX(l.col_s), y:0, h:0, inOff:0, outOff:0}; cols[l.col_s].push(nodeMap[ks]); }
+          if (!nodeMap[kt]) { nodeMap[kt] = {key:kt, name:l.target, col:l.col_t, inV:0, outV:0, x:colX(l.col_t), y:0, h:0, inOff:0, outOff:0}; cols[l.col_t].push(nodeMap[kt]); }
+          nodeMap[ks].outV += l.value;
+          nodeMap[kt].inV += l.value;
+        });
+
+        var maxColSum = 1;
+        Object.keys(cols).forEach(function(ck){
+          var s = cols[ck].reduce(function(a, n){ return a + Math.max(n.inV, n.outV); }, 0);
+          maxColSum = Math.max(maxColSum, s);
+        });
+        var availH = h - padTop - padBot;
+        var scale = (availH - 4*gapY) / maxColSum;
+        Object.keys(cols).forEach(function(ck){
+          var arr = cols[ck];
+          var totH = arr.reduce(function(a, n){ return a + Math.max(12, Math.max(n.inV, n.outV)*scale); }, 0) + Math.max(0, arr.length - 1)*gapY;
+          var yc = padTop + Math.max(0, (availH - totH) * 0.5);
+          arr.forEach(function(n){
+            n.h = Math.max(12, Math.max(n.inV, n.outV)*scale);
+            n.y = yc;
+            yc += n.h + gapY;
+          });
+        });
+
+        var p = ['<svg id="pw-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+        stageLabels.forEach(function(st, i){
+          if (i >= nCols) return;
+          var tx = colX(i) + nodeW/2;
+          p.push('<text x="'+tx.toFixed(1)+'" y="22" text-anchor="middle" font-size="9.5" letter-spacing="1.2" font-weight="600" fill="#8c877e" font-family="SF Mono,Consolas,monospace">'+fxEsc(st.toUpperCase())+'</text>');
+        });
+
+        // Ribbons
+        links.forEach(function(l){
+          var ns = nodeMap[l.col_s + '::' + l.source], nt = nodeMap[l.col_t + '::' + l.target];
+          var rh = Math.max(2, l.value * scale);
+          var y0 = ns.y + ns.outOff + rh/2;
+          var y1 = nt.y + nt.inOff + rh/2;
+          ns.outOff += rh; nt.inOff += rh;
+          var x0 = ns.x + nodeW, x1 = nt.x, xm = (x0 + x1) * 0.5;
+          var col = l.color || '#1B435D';
+          if (colorByDelta && l.delta != null) {
+            col = Math.abs(l.delta) < 0.5 ? '#9C978E' : (l.delta > 0 ? '#2E6F68' : '#B9382C');
+          }
+          var op = Math.max(0.24, 0.72 - 0.35*(l.fog||0));
+          var tip = '<b>'+fxEsc(l.source)+' &rarr; '+fxEsc(l.target)+'</b><br>Current: '+fxFmt(l.value,1)+' C-units'
+            +(l.baseline_value!=null?'<br>Baseline: '+fxFmt(l.baseline_value,1)+' C-units<br>&Delta;: '+(l.delta>=0?'+':'')+fxFmt(l.delta,1)+' C-units':'');
+          p.push('<path d="M'+x0.toFixed(1)+','+y0.toFixed(1)+' C'+xm.toFixed(1)+','+y0.toFixed(1)+' '+xm.toFixed(1)+','+y1.toFixed(1)+' '+x1.toFixed(1)+','+y1.toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="'+rh.toFixed(1)+'" stroke-opacity="'+op.toFixed(2)+'" style="cursor:pointer" onmousemove="fxTip(event,\''+tip.replace(/'/g,"\\'")+'\')" onmouseout="fxHideTip()"/>');
+        });
+
+        // Nodes + labels
+        Object.keys(nodeMap).forEach(function(k){
+          var n = nodeMap[k], v = Math.max(n.inV, n.outV);
+          p.push('<rect x="'+n.x.toFixed(1)+'" y="'+n.y.toFixed(1)+'" width="'+nodeW+'" height="'+n.h.toFixed(1)+'" rx="1" fill="#141413"/>');
+          var isLeft = (n.col === 0), isRight = (n.col === nCols - 1);
+          var lx = isLeft ? n.x - 8 : (isRight ? n.x + nodeW + 8 : n.x + nodeW/2);
+          var ly = (isLeft || isRight) ? (n.y + n.h/2 + 3.5) : (n.y - 6);
+          var ta = isLeft ? 'end' : (isRight ? 'start' : 'middle');
+          p.push('<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+ta+'" font-size="10.5" font-weight="600" fill="#141413">'+fxEsc(n.name)+' <tspan fill="#8c877e" font-weight="400" font-family="SF Mono,Consolas,monospace" font-size="9.5">('+fxFmt(v,0)+')</tspan></text>');
+        });
+        p.push('</svg>');
+        box.innerHTML = p.join('');
+      }
+
+      fxBindTabs('.pw-mode', 'data-mode', function(m){ pwMode = m; renderPathway(); });
+      document.getElementById('pw-xch').addEventListener('change', renderPathway);
+      document.getElementById('pw-ids').addEventListener('change', renderPathway);
+      if (document.getElementById('pw-vals')) document.getElementById('pw-vals').addEventListener('change', renderPathway);
+      if (document.getElementById('pw-sk-delta')) document.getElementById('pw-sk-delta').addEventListener('change', renderPathway);
+      if (document.getElementById('pw-zoom-in')) document.getElementById('pw-zoom-in').addEventListener('click', function(){ pwZoom.scale = Math.min(3.5, pwZoom.scale * 1.25); attachSvgPanZoom('pw-svg'); });
+      if (document.getElementById('pw-zoom-out')) document.getElementById('pw-zoom-out').addEventListener('click', function(){ pwZoom.scale = Math.max(0.45, pwZoom.scale / 1.25); attachSvgPanZoom('pw-svg'); });
+      if (document.getElementById('pw-zoom-rst')) document.getElementById('pw-zoom-rst').addEventListener('click', function(){ pwZoom = {scale:1, tx:0, ty:0}; attachSvgPanZoom('pw-svg'); });
+      document.getElementById('pw-clear-hl').addEventListener('click', function(){ highlighted.clear(); this.style.display='none'; renderPathway(); });
+
+      function renderEdgeTable(q) {
+        var ql = (q||'').toLowerCase();
+        var rows = (D.graph.edges || []).filter(function(e){ return !ql || e.id.toLowerCase().indexOf(ql)>=0 || e.name.toLowerCase().indexOf(ql)>=0 || e.pathway.toLowerCase().indexOf(ql)>=0; });
+        var trs = rows.map(function(e){
+          var cp = e.contraction_pct != null ? e.contraction_pct.toFixed(0)+'%' : '—';
+          var dTxt = e.diff ? ((e.diff.delta_median>=0?'+':'')+fxFmt(e.diff.delta_median,2)+' ('+(e.diff.prob_direction*100).toFixed(0)+'%)') : '—';
+          return '<tr><td><b>'+fxEsc(e.name)+'</b></td><td class="fx-mono">'+fxEsc(e.id)+'</td><td>'+fxEsc(e.pathway)+'</td><td>'+fxFmt(e.net,3)+'</td><td class="fx-mono">['+fxFmt(e.ci_low,2)+', '+fxFmt(e.ci_high,2)+']</td><td>'+cp+'</td><td>'+dTxt+'</td></tr>';
+        }).join('');
+        document.getElementById('pw-table-wrap').innerHTML = '<table class="fx-table"><thead><tr><th>Name</th><th>ID</th><th>Pathway</th><th>Net Flux</th><th>95% CI</th><th>Contraction</th><th>&Delta; vs. Base</th></tr></thead><tbody>'+trs+'</tbody></table>';
+      }
+      document.getElementById('pw-search').addEventListener('input', function(e){ renderEdgeTable(e.target.value); });
+      renderEdgeTable('');
+
+      // ---- Kinetics View ----
+      if (document.getElementById('rep-quad')) {
+        var tItems = D.turnover || [];
+        if (tItems.length) {
+          var pts = tItems.filter(function(d){ return d.pool_size > 0 && d.turnover_rate > 0; });
+          if (pts.length) {
+            var w=800,h=360,pl=60,pr=28,pt=24,pb=42;
+            var lx=pts.map(function(d){return Math.log10(d.pool_size);}), ly=pts.map(function(d){return Math.log10(d.turnover_rate);});
+            var xmin=Math.min.apply(null,lx)-0.35,xmax=Math.max.apply(null,lx)+0.35,ymin=Math.min.apply(null,ly)-0.35,ymax=Math.max.apply(null,ly)+0.35;
+            var sx=function(v){return pl+(Math.log10(v)-xmin)/(xmax-xmin)*(w-pl-pr);};
+            var sy=function(v){return h-pb-(Math.log10(v)-ymin)/(ymax-ymin)*(h-pt-pb);};
+            var xc=sx(D.turnover_cuts.pool), yc=sy(D.turnover_cuts.rate);
+            var qc={'Overdrive':'#2E6F68','Bottleneck':'#B9382C','Rapid Depletion':'#9A6B2F','Quiescent':'#78716C'};
+            var qp=['<svg id="rep-quad-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+            qp.push('<rect x="'+pl+'" y="'+pt+'" width="'+(w-pl-pr)+'" height="'+(h-pt-pb)+'" fill="#fafaf7" stroke="#e4e2dc"/>');
+            qp.push('<line x1="'+xc+'" y1="'+pt+'" x2="'+xc+'" y2="'+(h-pb)+'" stroke="#c8c4bc" stroke-dasharray="4,4"/><line x1="'+pl+'" y1="'+yc+'" x2="'+(w-pr)+'" y2="'+yc+'" stroke="#c8c4bc" stroke-dasharray="4,4"/>');
+            qp.push('<text x="'+(pl+10)+'" y="'+(pt+16)+'" font-size="9.5" letter-spacing="0.08em" font-weight="600" fill="#9A6B2F">RAPID DEPLETION</text><text x="'+(w-pr-10)+'" y="'+(pt+16)+'" text-anchor="end" font-size="9.5" letter-spacing="0.08em" font-weight="600" fill="#2E6F68">OVERDRIVE</text><text x="'+(w-pr-10)+'" y="'+(h-pb-10)+'" text-anchor="end" font-size="9.5" letter-spacing="0.08em" font-weight="600" fill="#B9382C">BOTTLENECK</text>');
+            pts.forEach(function(d){
+              var cx=sx(d.pool_size), cy=sy(d.turnover_rate);
+              var tip='<b>'+fxEsc(d.label)+'</b> ('+fxEsc(d.quadrant)+')<br>Pool: '+fxFmt(d.pool_size,2)+'<br>Half-life: '+fxFmt(d.half_life,2);
+              qp.push('<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="5.5" fill="'+(qc[d.quadrant]||'#1B435D')+'" stroke="#fff" stroke-width="1.3" onmousemove="fxTip(event,\''+tip.replace(/'/g,"\\'")+'\')" onmouseout="fxHideTip()"/>');
+              qp.push('<text x="'+(cx+8).toFixed(1)+'" y="'+(cy+3.5).toFixed(1)+'" font-size="10" fill="#141413">'+fxEsc(d.label)+'</text>');
+            });
+            qp.push('<text x="'+((pl+w-pr)/2)+'" y="'+(h-10)+'" text-anchor="middle" font-size="11" fill="#57534e">Pool Size (log scale)</text><text x="15" y="'+((pt+h-pb)/2)+'" text-anchor="middle" font-size="11" fill="#57534e" transform="rotate(-90 15 '+((pt+h-pb)/2)+')">Turnover Rate 1/&tau; (log scale)</text></svg>');
+            document.getElementById('rep-quad').innerHTML = qp.join('');
+          }
+          var dilItems = tItems.filter(function(d){ return d.dilution_frac > 0.005; });
+          if (dilItems.length) {
+            document.getElementById('rep-dil-card').style.display = '';
+            document.getElementById('rep-dil-bars').innerHTML = dilItems.map(function(d){
+              var a = Math.max(0, (1 - d.dilution_frac)*100);
+              return '<div class="fx-bullet-row"><div style="display:flex;justify-content:space-between"><b>'+fxEsc(d.label)+'</b><span style="font-size:12px;color:#57534e">'+a.toFixed(0)+'% active / '+(d.dilution_frac*100).toFixed(0)+'% unlabeled</span></div><div class="fx-dil-bar"><div style="width:'+a+'%;background:#2E6F68"></div></div></div>';
+            }).join('');
+          }
+        }
+        var ips = D.inst_panels || [];
+        if (ips.length) {
+          document.getElementById('rep-inst-card').style.display = '';
+          function renderMiniInst(q) {
+            var ql = (q||'').toLowerCase();
+            var filtered = ips.filter(function(p){ return !ql || p.fragment.toLowerCase().indexOf(ql)>=0; });
+            document.getElementById('rep-inst-grid').innerHTML = filtered.slice(0,18).map(function(p){
+              var w=300,h=170,pl=32,pr=10,pt=14,pb=24, ts=[];
+              Object.keys(p.shifts).forEach(function(k){ p.shifts[k].forEach(function(pt2){ ts.push(pt2.t); }); });
+              var t0=Math.min.apply(null,ts), t1=Math.max.apply(null,ts); if (t1<=t0) t1=t0+1;
+              var sx=function(t){return pl+(t-t0)/(t1-t0)*(w-pl-pr);}, sy=function(y){return h-pb-Math.max(0,Math.min(1,y))*(h-pt-pb);};
+              var pal=['#1B435D','#2E6F68','#9A6B2F','#B9382C','#78716C'];
+              var sp=['<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'"><rect x="'+pl+'" y="'+pt+'" width="'+(w-pl-pr)+'" height="'+(h-pt-pb)+'" fill="#fafaf7" stroke="#e4e2dc"/>'];
+              Object.keys(p.shifts).forEach(function(k,si){
+                var col=pal[si%pal.length], pts=p.shifts[k];
+                var line=pts.filter(function(z){return z.pred!=null;}).map(function(z){return sx(z.t).toFixed(1)+','+sy(z.pred).toFixed(1);}).join(' ');
+                if (line) sp.push('<polyline fill="none" stroke="'+col+'" stroke-width="1.8" points="'+line+'"/>');
+                pts.forEach(function(z){ if(z.obs!=null) sp.push('<circle cx="'+sx(z.t).toFixed(1)+'" cy="'+sy(z.obs).toFixed(1)+'" r="2.8" fill="'+col+'"/>'); });
+              });
+              sp.push('</svg>');
+              return '<div class="fx-card" style="padding:12px"><div style="font-size:12px;margin-bottom:4px"><b>'+fxEsc(p.fragment)+'</b> <span style="color:#94a3b8">'+fxEsc(p.tracer)+'</span></div><div class="fx-svg-box">'+sp.join('')+'</div></div>';
+            }).join('');
+          }
+          document.getElementById('rep-inst-q').addEventListener('input', function(e){ renderMiniInst(e.target.value); });
+          renderMiniInst('');
+        }
+      }
+
+      // ---- Expert Sub-Tabs ----
+      // Contraction
+      var cRows = D.contraction || [];
+      document.getElementById('ex-contraction').innerHTML = cRows.length ? (
+        '<div class="fx-card"><div class="fx-card-head"><h3 class="fx-card-title">Prior-to-Posterior Uncertainty Contraction</h3><p class="fx-card-desc">Higher contraction = stronger resolution by ¹³C tracer data (&lt;30% shown foggy on map).</p></div>'
+        + cRows.map(function(r){
+          var col = r.contraction_pct >= 60 ? '#2E6F68' : (r.contraction_pct >= 30 ? '#1B435D' : '#9A6B2F');
+          return '<div class="fx-bullet-row" style="padding:8px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><span><b>'+fxEsc(r.id)+'</b> <span style="color:#57534e">'+fxEsc(r.name)+'</span></span><span class="fx-mono">'+r.contraction_pct.toFixed(0)+'% (σ '+fxFmt(r.prior_std,2)+' &rarr; '+fxFmt(r.posterior_std,2)+')</span></div><div style="height:4px;background:#efede8;margin-top:5px"><div style="width:'+Math.max(1,r.contraction_pct)+'%;height:100%;background:'+col+'"></div></div></div>';
+        }).join('') + '</div>'
+      ) : '<div class="fx-card" style="color:#6b7280">Attach <code>prior_samples</code> to FluxResult to compute contraction rankings.</div>';
+
+      // Correlation matrix + clickable 2D scatter
+      var cd = D.corr || {};
+      if (cd.cols && cd.cols.length >= 2) {
+        var hdr = '<th></th>' + cd.cols.map(function(c){ return '<th style="text-align:center;font-size:10px">'+fxEsc(c)+'</th>'; }).join('');
+        var mtrs = cd.matrix.map(function(row, i){
+          var tds = row.map(function(v, j){
+            var a = Math.abs(v), bg = v >= 0 ? 'rgba(27,67,93,'+(a*0.72).toFixed(2)+')' : 'rgba(185,56,44,'+(a*0.72).toFixed(2)+')';
+            var tc = a > 0.55 ? '#fff' : '#141413';
+            return '<td class="corr-cell" data-i="'+i+'" data-j="'+j+'" style="background:'+bg+';color:'+tc+';text-align:center;cursor:pointer;font-size:10.5px">'+v.toFixed(2)+'</td>';
+          }).join('');
+          return '<tr><th style="font-size:10.5px">'+fxEsc(cd.cols[i])+'</th>'+tds+'</tr>';
+        }).join('');
+        document.getElementById('ex-corr').innerHTML =
+          '<div class="fx-grid fx-grid-2"><div class="fx-card"><div class="fx-card-head"><h3 class="fx-card-title">Posterior Correlation Matrix</h3><p class="fx-card-desc">Click any cell to inspect trade-off ridges.</p></div><div class="fx-table-wrap"><table class="fx-table"><thead><tr>'+hdr+'</tr></thead><tbody>'+mtrs+'</tbody></table></div></div>'
+          + '<div class="fx-card"><div class="fx-card-head"><h3 class="fx-card-title" id="corr-sc-title">Joint Posterior Scatter</h3></div><div id="corr-sc" class="fx-svg-box"></div></div></div>';
+        function showScatter(i, j) {
+          var cx = cd.cols[i], cy = cd.cols[j], pts = cd.samples || [];
+          document.getElementById('corr-sc-title').textContent = cx + ' vs. ' + cy + ' (r = ' + cd.matrix[i][j].toFixed(2) + ')';
+          var xs = pts.map(function(r){return r[i];}), ys = pts.map(function(r){return r[j];});
+          var x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs); if(x1<=x0)x1=x0+1;
+          var y0=Math.min.apply(null,ys), y1=Math.max.apply(null,ys); if(y1<=y0)y1=y0+1;
+          var w=380,h=280,pl=46,pr=18,pt=18,pb=36;
+          var sx=function(v){return pl+(v-x0)/(x1-x0)*(w-pl-pr);}, sy=function(v){return h-pb-(v-y0)/(y1-y0)*(h-pt-pb);};
+          var sp=['<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'"><rect x="'+pl+'" y="'+pt+'" width="'+(w-pl-pr)+'" height="'+(h-pt-pb)+'" fill="#fafaf7" stroke="#e4e2dc"/>'];
+          pts.forEach(function(r){ sp.push('<circle cx="'+sx(r[i]).toFixed(1)+'" cy="'+sy(r[j]).toFixed(1)+'" r="3.2" fill="#1B435D" fill-opacity="0.58"/>'); });
+          sp.push('<text x="'+((pl+w-pr)/2)+'" y="'+(h-10)+'" text-anchor="middle" font-size="11" fill="#6b7280">'+fxEsc(cx)+'</text><text x="14" y="'+((pt+h-pb)/2)+'" text-anchor="middle" font-size="11" fill="#6b7280" transform="rotate(-90 14 '+((pt+h-pb)/2)+')">'+fxEsc(cy)+'</text></svg>');
+          document.getElementById('corr-sc').innerHTML = sp.join('');
+        }
+        document.querySelectorAll('.corr-cell').forEach(function(td){
+          td.addEventListener('click', function(){ showScatter(parseInt(td.dataset.i,10), parseInt(td.dataset.j,10)); });
+        });
+        showScatter(0, 1);
+      } else {
+        document.getElementById('ex-corr').innerHTML = '<div class="fx-card" style="color:#6b7280">Insufficient posterior draws for correlation analysis.</div>';
+      }
+
+      // Profile Likelihood
+      var prof = D.profile && D.profile.profiles ? D.profile.profiles : [];
+      document.getElementById('ex-profile').innerHTML = prof.length ? '<div class="fx-grid fx-grid-auto">' + prof.map(function(pr){
+        return '<div class="fx-card" style="padding:14px"><b class="fx-mono">'+fxEsc(pr.param_id)+'</b> <span class="fx-badge fx-badge-muted">'+fxEsc(pr.low_status)+'/'+fxEsc(pr.high_status)+'</span><div style="font-size:12px;color:#6b7280;margin-top:4px">MAP '+fxFmt(pr.map_value,3)+' &middot; PL ['+fxFmt(pr.ci_low,3)+', '+fxFmt(pr.ci_high,3)+']</div></div>';
+      }).join('') + '</div>' : '<div class="fx-card" style="color:#6b7280">Pass <code>profile_report=problem.profile_likelihood(...)</code> to display profile-likelihood Δχ² curves.</div>';
+
+      // PPC & SBC
+      var ppcHtml = D.ppc ? '<div class="fx-card"><h3 class="fx-card-title">Posterior Predictive Check</h3><div style="font-size:13px;margin-top:6px">90% Coverage: <b>'+(D.ppc.coverage_90*100).toFixed(1)+'%</b> &middot; PPC &chi;&sup2;: <b>'+fxFmt(D.ppc.ppc_chi2,2)+'</b> &middot; Outliers: <b>'+((D.ppc.flagged_features||[]).length)+'</b></div></div>' : '<div class="fx-card" style="color:#6b7280">No PPC report attached.</div>';
+      var sbcHtml = D.sbc ? '<div class="fx-card"><h3 class="fx-card-title">Simulation-Based Calibration</h3><div style="font-size:13px;margin-top:6px">Cov 50/90/95: <b>'+(D.sbc.coverage_50*100).toFixed(0)+'/'+(D.sbc.coverage_90*100).toFixed(0)+'/'+(D.sbc.coverage_95*100).toFixed(0)+'%</b> &middot; Max Rank Dev: <b>'+fxFmt(D.sbc.max_rank_deviation,3)+'</b></div></div>' : '<div class="fx-card" style="color:#6b7280">No SBC calibration report attached.</div>';
+      document.getElementById('ex-ppc').innerHTML = '<div class="fx-grid fx-grid-2">' + ppcHtml + sbcHtml + '</div>';
+
+      // Models & OED
+      var mHtml = D.model_cmp ? '<div class="fx-card"><h3 class="fx-card-title">Model Comparison</h3><div class="fx-table-wrap"><table class="fx-table"><thead><tr><th>Model</th><th>Prob.</th><th>log Z</th><th>MAP SSR</th></tr></thead><tbody>'+D.model_cmp.map(function(m){return '<tr><td class="fx-mono">'+fxEsc(m.model)+'</td><td>'+((m.posterior_prob||0)*100).toFixed(1)+'%</td><td>'+fxFmt(m.log_evidence,2)+'</td><td>'+fxFmt(m.map_ssr,2)+'</td></tr>';}).join('')+'</tbody></table></div></div>' : '<div class="fx-card" style="color:#6b7280">No Bayesian model comparison attached.</div>';
+      var oHtml = D.oed ? '<div class="fx-card"><h3 class="fx-card-title">Experimental Design (OED)</h3><pre class="fx-mono" style="margin:8px 0 0;white-space:pre-wrap;color:#374151">'+fxEsc(JSON.stringify(D.oed, null, 2))+'</pre></div>' : '<div class="fx-card" style="color:#6b7280">No OED recommendation attached.</div>';
+      document.getElementById('ex-models').innerHTML = '<div class="fx-grid fx-grid-2">' + mHtml + oHtml + '</div>';
+
+      // Boot default view
+      renderPathway();
+      showView(D.default_view || 'clinical');
+    })();
+    </script>
+</body>
+</html>

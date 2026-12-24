@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breast Cell Lines × High-Lactate Cohort (Brodsky et al. 2019)</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --tint: #f7f6f2;
+  --border: #e4e2dc;
+  --border-subtle: #efede8;
+  --ink: #141413;
+  --muted: #57534e;
+  --subtle: #8c877e;
+  --cobalt: #1b435d;
+  --teal: #2e6f68;
+  --teal-soft: #f7f6f2;
+  --vermilion: #b9382c;
+  --vermilion-soft: #f7f6f2;
+  --amber: #9a6b2f;
+  --amber-soft: #f7f6f2;
+  --blue-soft: #f7f6f2;
+  --radius: 2px;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.fx-wrap { max-width: 1080px; margin: 0 auto; padding: 32px 28px 72px; }
+.fx-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap;
+  border-top: 2px solid var(--ink);
+  padding-top: 18px;
+  margin-bottom: 24px;
+}
+.fx-brand {
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 500; color: var(--muted); margin-bottom: 8px;
+}
+.fx-title {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 400; letter-spacing: -0.015em;
+  line-height: 1.2; margin: 0; color: var(--ink);
+}
+.fx-subtitle { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.fx-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fx-btn {
+  appearance: none; border: 1px solid var(--border); background: transparent;
+  color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 500;
+  letter-spacing: 0.02em; padding: 5px 11px; border-radius: 2px; cursor: pointer;
+  text-decoration: none; transition: border-color 0.12s, background 0.12s;
+}
+.fx-btn:hover { background: var(--tint); border-color: var(--ink); }
+.fx-btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.fx-btn-primary:hover { background: var(--cobalt); border-color: var(--cobalt); }
+.fx-btn-sm { padding: 3px 8px; font-size: 11px; }
+.fx-tabs {
+  display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px; padding: 0;
+}
+.fx-tab {
+  appearance: none; border: none; border-bottom: 2px solid transparent;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12.5px; font-weight: 500;
+  letter-spacing: 0.03em; padding: 8px 0 10px; margin-bottom: -1px;
+  cursor: pointer; transition: color 0.12s, border-color 0.12s;
+}
+.fx-tab:hover { color: var(--ink); }
+.fx-tab.active {
+  color: var(--ink); font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+.fx-subtabs {
+  display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-subtle); padding: 0;
+}
+.fx-subtab {
+  appearance: none; border: none; border-bottom: 1.5px solid transparent;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.02em; padding: 6px 0 8px; margin-bottom: -1px; cursor: pointer;
+}
+.fx-subtab:hover { color: var(--ink); }
+.fx-subtab.active { color: var(--cobalt); border-bottom-color: var(--cobalt); font-weight: 600; }
+.fx-panel-view { display: none; }
+.fx-panel-view.active { display: block; }
+.fx-grid { display: grid; gap: 36px; }
+.fx-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fx-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.fx-grid-auto { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .fx-grid-2, .fx-grid-4 { grid-template-columns: 1fr; gap: 24px; } }
+.fx-card {
+  background: transparent; border: none; border-top: 1px solid var(--border);
+  border-radius: 0; padding: 20px 0 8px;
+}
+.fx-card-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+}
+.fx-card-title {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink); margin: 0;
+}
+.fx-sec-num {
+  font-family: var(--font-mono); font-size: 11px; color: var(--subtle);
+  margin-right: 8px; font-weight: 400; letter-spacing: 0.04em;
+}
+.fx-card-desc { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+.fx-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.fx-strip-cell { padding: 16px 20px 16px 0; }
+.fx-strip-cell + .fx-strip-cell {
+  border-left: 1px solid var(--border-subtle); padding-left: 20px;
+}
+@media (max-width: 780px) {
+  .fx-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fx-strip-cell:nth-child(3) { border-left: none; padding-left: 0; }
+  .fx-strip-cell:nth-child(n+3) { border-top: 1px solid var(--border-subtle); }
+}
+.fx-kpi-label {
+  font-family: var(--font-mono);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--subtle); font-weight: 500; margin-bottom: 5px;
+}
+.fx-kpi-val {
+  font-family: var(--font-serif);
+  font-size: 23px; font-weight: 400; letter-spacing: -0.015em;
+  color: var(--ink); line-height: 1.2;
+}
+.fx-kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.fx-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0; border-radius: 0;
+  background: transparent; color: var(--muted); white-space: nowrap;
+}
+.fx-badge::before {
+  content: ""; display: inline-block; width: 5px; height: 5px;
+  background: currentColor; flex-shrink: 0;
+}
+.fx-badge-good { color: var(--teal); }
+.fx-badge-high { color: var(--vermilion); }
+.fx-badge-low { color: var(--cobalt); }
+.fx-badge-warn { color: var(--amber); }
+.fx-badge-muted { color: var(--subtle); }
+.fx-badge-muted::before { display: none; }
+.fx-mono { font-family: var(--font-mono); font-size: 11.5px; }
+.fx-bullets { display: grid; gap: 12px; }
+.fx-bullet {
+  border-left: 2px solid var(--border);
+  padding: 2px 0 2px 14px;
+  background: transparent; border-radius: 0;
+}
+.fx-bullet-headline {
+  font-family: var(--font-serif);
+  font-weight: 400; font-size: 15.5px; color: var(--ink); line-height: 1.35;
+}
+.fx-bullet-detail { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.fx-fold {
+  border-top: 1px solid var(--border);
+  margin-top: 28px; padding-top: 14px;
+}
+.fx-fold > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); padding: 4px 0;
+  user-select: none;
+}
+.fx-fold > summary::-webkit-details-marker { display: none; }
+.fx-fold > summary:hover { color: var(--ink); }
+.fx-fold > summary::after {
+  content: "+"; font-family: var(--font-mono); font-size: 15px;
+  font-weight: 400; color: var(--subtle);
+}
+.fx-fold[open] > summary::after { content: "−"; color: var(--ink); }
+.fx-fold[open] > summary { color: var(--ink); margin-bottom: 14px; }
+.fx-toolbar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.fx-pill-group {
+  display: inline-flex; border: 1px solid var(--border); border-radius: 2px;
+  overflow: hidden; background: transparent;
+}
+.fx-pill {
+  appearance: none; border: none; border-right: 1px solid var(--border);
+  background: transparent; color: var(--muted); font-family: inherit;
+  font-size: 11.5px; font-weight: 500; padding: 5px 11px; cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.fx-pill:last-child { border-right: none; }
+.fx-pill:hover { color: var(--ink); background: var(--tint); }
+.fx-pill.active { background: var(--ink); color: #fff; }
+.fx-input {
+  border: 1px solid var(--border); border-radius: 2px; padding: 5px 9px;
+  font-family: inherit; font-size: 12px; color: var(--ink); background: var(--surface);
+}
+.fx-input:focus { outline: none; border-color: var(--ink); }
+.fx-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
+.fx-bullet-row { padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }
+.fx-bullet-row:last-child { border-bottom: none; }
+.fx-budget-bar {
+  display: flex; height: 8px; border-radius: 1px; overflow: hidden;
+  background: var(--border-subtle); margin: 8px 0 8px;
+}
+.fx-budget-seg { height: 100%; transition: opacity 0.12s; cursor: pointer; }
+.fx-budget-seg:hover { opacity: 0.78; }
+.fx-budget-leg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+.fx-budget-swatch {
+  display: inline-block; width: 7px; height: 7px; border-radius: 0; margin-right: 5px; vertical-align: middle;
+}
+.fx-table-wrap { overflow-x: auto; max-height: 440px; overflow-y: auto; }
+table.fx-table {
+  width: 100%; border-collapse: collapse; font-size: 12.5px;
+}
+table.fx-table th {
+  position: sticky; top: 0; background: var(--bg); text-align: left;
+  padding: 8px 10px 8px 0; border-bottom: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); font-weight: 600; cursor: pointer; user-select: none;
+}
+table.fx-table td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--border-subtle); }
+table.fx-table tr:hover td { background: var(--tint); }
+.fx-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; }
+@media (max-width: 920px) { .fx-map-layout { grid-template-columns: 1fr; } }
+.fx-drawer {
+  background: transparent; border-left: 1px solid var(--border);
+  border-radius: 0; padding: 0 0 0 20px; font-size: 12.5px;
+}
+@media (max-width: 920px) {
+  .fx-drawer { border-left: none; border-top: 1px solid var(--border); padding: 14px 0 0; }
+}
+.fx-tooltip {
+  position: fixed; z-index: 9999; pointer-events: none; display: none;
+  background: var(--ink); color: #fff; padding: 7px 10px;
+  border-radius: 2px; font-size: 11.5px; line-height: 1.45; max-width: 280px;
+}
+.fx-slider-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; flex-wrap: wrap; }
+.fx-slider-row input[type=range] { flex: 1; min-width: 180px; accent-color: var(--ink); }
+.fx-dil-bar {
+  display: flex; height: 6px; border-radius: 1px; overflow: hidden;
+  background: var(--border-subtle); margin-top: 6px;
+}
+.fx-foot {
+  margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em;
+  color: var(--subtle); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.fx-svg-box svg { width: 100%; height: auto; display: block; }
+@media print {
+  body { background: #fff; }
+  .fx-tabs, .fx-subtabs, .fx-actions, .fx-toolbar, .no-print { display: none !important; }
+  .fx-card { break-inside: avoid; }
+  .fx-wrap { padding: 0; max-width: none; }
+  .fx-panel-view.print-include { display: block !important; }
+}
+</style>
+</head>
+<body>
+<!-- FLUXXY_UNIFIED_PORT_NAV_START -->
+<style>.fxp-bar{position:sticky;top:0;z-index:9999;background:rgba(255,255,255,0.98);border-bottom:1px solid #dcdad4;font-family:'Helvetica Neue',Arial,sans-serif;}.fxp-in{max-width:1180px;margin:0 auto;padding:0 24px;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}.fxp-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}.fxp-mark{font-family:'SF Mono',Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:0.15em;color:#161615;text-decoration:none;}.fxp-sep{color:#b5b2aa;font-size:12px;}.fxp-back{font-size:12.5px;color:#1b435d;text-decoration:none;font-weight:500;}.fxp-back:hover{text-decoration:underline;}.fxp-unit{font-family:'SF Mono',Consolas,monospace;font-size:11px;color:#615e57;white-space:nowrap;}.fxp-nav{display:flex;gap:14px;flex-wrap:wrap;}.fxp-a{font-size:12.5px;color:#615e57;text-decoration:none;padding:12px 0;border-bottom:2px solid transparent;white-space:nowrap;}.fxp-a:hover{color:#161615;}.fxp-act{color:#161615;font-weight:600;border-bottom-color:#161615;}@media print{.fxp-bar{display:none!important;}}</style><nav class="fxp-bar" aria-label="FLUXXY"><div class="fxp-in"><div class="fxp-left"><a class="fxp-mark" href="../index.html">FLUXXY</a><span class="fxp-sep">&middot;</span><a class="fxp-back" href="../cancer-models.html">&larr; Cancer</a><span class="fxp-sep">&middot;</span><span class="fxp-unit">Units: nmol / (10⁶ cells · h)</span></div><div class="fxp-nav"><a href="../index.html" class="fxp-a">Overview</a><a href="../benchmarks.html" class="fxp-a">Benchmarks</a><a href="../cancer-models.html" class="fxp-a fxp-act">Cancer</a><a href="../lipid-homeostasis.html" class="fxp-a">Lipids</a><a href="../instationary.html" class="fxp-a">Instationary</a><a href="../spatial.html" class="fxp-a">Spatial</a><a href="../human-infusion.html" class="fxp-a">Human</a><a href="../downloads.html" class="fxp-a">Archive</a></div></div></nav>
+<!-- FLUXXY_UNIFIED_PORT_NAV_END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="fx-wrap">
+  <header class="fx-header">
+    <div>
+      <div class="fx-brand">FLUXXY &middot; METABOLIC DOSSIER</div>
+      <h1 class="fx-title">Breast Cell Lines × High-Lactate Cohort (Brodsky et al. 2019)</h1>
+      <p class="fx-subtitle">Interactive metabolic cohort explorer · 6 samples × 7 axes</p>
+    </div>
+    <div class="fx-actions no-print">
+      
+      <button class="fx-btn" onclick="window.print()">Print / PDF</button>
+    </div>
+  </header>
+  
+    <div class="fx-grid fx-grid-2" style="margin-bottom:16px">
+      <div class="fx-card">
+        <div class="fx-card-head">
+          <h3 class="fx-card-title">Cohort Phenotype PCA (6 samples)</h3>
+          <div class="fx-actions">
+            <select id="coh-color" class="fx-input"><option value="">No group color</option><option value="cell_line">Color: cell_line</option><option value="lactate">Color: lactate</option></select>
+            <button class="fx-btn fx-btn-sm" onclick="fxDownloadSvg('coh-pca-svg','cohort_pca.svg')">&darr; SVG</button>
+          </div>
+        </div>
+        <div id="coh-pca" class="fx-svg-box"></div>
+      </div>
+      <div class="fx-card" id="coh-drawer">
+        <div class="fx-card-head"><h3 class="fx-card-title">Selected Sample Metabolic Report</h3></div>
+        <div id="coh-detail" style="color:var(--muted);font-size:12.5px">Click any sample dot or heatmap row to open its individual Metabolic Lab Report.</div>
+      </div>
+    </div>
+    <div class="fx-card">
+      <div class="fx-card-head"><h3 class="fx-card-title">Samples &times; Metabolic Axes (Z-scored)</h3><p class="fx-card-desc">Red = higher than cohort average &middot; Blue = lower than cohort average</p></div>
+      <div id="coh-heatmap" class="fx-table-wrap"></div>
+    </div>
+    
+  <footer class="fx-foot">
+    <span>Offline monograph &middot; zero external dependencies</span>
+    <span>Zamboni Lab &middot; ETH Zurich</span>
+  </footer>
+</div>
+<div id="fx-tooltip" class="fx-tooltip"></div>
+<script id="fx-data" type="application/json">{"samples":[{"id":"MCF10A_Control","indices":[{"id":"warburg_ratio","name":"Lactate-to-Glucose Yield","category":"Glycolytic Phenotype","unit":"mol/mol","description":"Moles of lactate secreted per mole of glucose consumed (max 2.0 for pure glycolysis).","median":1.6511220360941317,"mean":1.653172977148189,"ci_low":1.1178286368431498,"ci_high":2.180961922184404,"ci_width":1.063133285341254,"ref_low":0.1,"ref_high":0.7,"status":"high","status_label":"Warburg Shift","reactions":["EX_glc","EX_lac"]},{"id":"glucose_ox_pct","name":"Glucose Entering Mitochondria","category":"Fuel Selection","unit":"%","description":"Share of glucose-derived 3-carbon units oxidized through pyruvate dehydrogenase.","median":14.140128331896559,"mean":14.185927706556285,"ci_low":10.7632505808043,"ci_high":17.76156517430597,"ci_width":6.9983145935016715,"ref_low":60.0,"ref_high":95.0,"status":"low","status_label":"Diverted to Lactate","reactions":["EX_glc","PDH"]},{"id":"gln_dependence","name":"Glutamine Fuel Share","category":"Fuel Selection","unit":"%","description":"Fraction of total carbon uptake supplied by glutamine rather than glucose.","median":13.204638863084167,"mean":13.366240098569326,"ci_low":10.688342144169809,"ci_high":16.69204984315016,"ci_width":6.0037076989803495,"ref_low":8.0,"ref_high":22.0,"status":"normal","status_label":"Within range","reactions":["EX_glc","EX_gln","GLS"]},{"id":"ppp_fraction","name":"Pentose Phosphate Diversion","category":"Redox & Growth","unit":"%","description":"Share of imported glucose routed through oxidative PPP for NADPH and nucleotide precursors.","median":32.3518855738199,"mean":32.177446642039385,"ci_low":21.0040886806442,"ci_high":44.57677415980291,"ci_width":23.572685479158707,"ref_low":8.0,"ref_high":20.0,"status":"high","status_label":"Elevated Antioxidant/RNA","reactions":["EX_glc","G6PD"]},{"id":"mitochondrial_atp_pct","name":"Mitochondrial ATP Share","category":"Energy Supply","unit":"%","description":"Estimated share of cellular ATP generated by mitochondrial respiration vs. glycolysis.","median":62.18674595166066,"mean":62.35099510306431,"ci_low":57.23283356606441,"ci_high":68.24036864504151,"ci_width":11.007535078977106,"ref_low":82.0,"ref_high":96.0,"status":"low","status_label":"Glycolysis-Reliant","reactions":["GAPD_PYK","IDH","MDH_m","OGDH","PDH","SDH_FUM"]},{"id":"reductive_carboxylation","name":"Citrate Direction (IDH / CS)","category":"Mitochondrial Mode","unit":"ratio","description":"Positive near 1.0 means forward oxidative TCA; negative indicates hypoxic reductive carboxylation.","median":0.7155488475909073,"mean":0.7204117409489553,"ci_low":0.5477288719671645,"ci_high":0.9467365142484406,"ci_width":0.39900764228127616,"ref_low":0.7,"ref_high":1.0,"status":"normal","status_label":"Within range","reactions":["CS","IDH"]},{"id":"lipogenesis_rate","name":"Lipogenic Citrate Export","category":"Redox & Growth","unit":"flux","description":"Rate of mitochondrial citrate export powering cytosolic fatty acid and membrane synthesis.","median":18.048,"mean":18.226405938934434,"ci_low":14.901796051135875,"ci_high":21.923664523241722,"ci_width":7.021868472105847,"ref_low":0.6,"ref_high":2.0,"status":"high","status_label":"High Lipid Build","reactions":["ACLY"]}],"budgets":[{"id":"glucose_fate","name":"Glucose Carbon Fate","category":"Fuel Routing","total_median":1365.0218952625664,"unit":"C-flux","branches":[{"label":"Lactate","color":"#B9382C","pct_median":81.73733123399668,"pct_low":72.061483679118,"pct_high":89.28196079719285,"abs_median":1121.952,"reactions":["EX_lac"]},{"label":"Oxidative TCA (PDH)","color":"#1B435D","pct_median":9.322894051257137,"pct_low":7.321035428242368,"pct_high":12.52710211527668,"abs_median":128.67399999999998,"reactions":["PDH"]},{"label":"PPP (NADPH / RNA)","color":"#2E6F68","pct_median":6.50178914720026,"pct_low":0.0,"pct_high":15.449103193940973,"abs_median":84.06131275752625,"reactions":["EX_nuc","G6PD"]},{"label":"Lipogenesis (ACLY)","color":"#9A6B2F","pct_median":2.645918157189814,"pct_low":1.8857603785562769,"pct_high":3.5046822204901606,"abs_median":36.096,"reactions":["EX_lip"]}]},{"id":"tca_fuel_mix","name":"TCA Cycle Fuel Mix","category":"Fuel Routing","total_median":448.4783722578534,"unit":"C-flux","branches":[{"label":"Glucose (PDH)","color":"#1B435D","pct_median":28.763719195361347,"pct_low":24.83293796329342,"pct_high":33.62256905546334,"abs_median":128.67399999999998,"reactions":["PDH"]},{"label":"Glutamine (GLS)","color":"#2E6F68","pct_median":47.59392165862644,"pct_low":40.85645466191533,"pct_high":53.5420922042761,"abs_median":211.45,"reactions":["GLS"]},{"label":"Anaplerosis (PC)","color":"#9A6B2F","pct_median":24.03928749212438,"pct_low":18.283171950888473,"pct_high":29.486854132594615,"abs_median":106.5,"reactions":["PC"]}]},{"id":"atp_budget","name":"Estimated ATP Supply","category":"Bioenergetics","total_median":1106.4311395615441,"unit":"ATP eq.","branches":[{"label":"Glycolysis","color":"#B9382C","pct_median":37.81325404833933,"pct_low":31.759631354958497,"pct_high":42.76716643393559,"abs_median":419.28499999999997,"reactions":["GAPD_PYK"]},{"label":"Mito. Respiration","color":"#1B435D","pct_median":62.18674595166067,"pct_low":57.23283356606441,"pct_high":68.24036864504151,"abs_median":691.5361575862592,"reactions":["IDH","MDH_m","OGDH","PDH","SDH_FUM"]}]},{"id":"nadph_budget","name":"Cytosolic NADPH Supply","category":"Redox","total_median":202.24118568143194,"unit":"NADPH eq.","branches":[{"label":"Oxidative PPP (G6PD)","color":"#2E6F68","pct_median":72.88785318387886,"pct_low":61.147453624218045,"pct_high":79.85704353847974,"abs_median":146.852,"reactions":["G6PD"]},{"label":"Malic Enzyme (ME1)","color":"#9A6B2F","pct_median":27.112146816121147,"pct_low":20.142956461520257,"pct_high":38.852546375781955,"abs_median":54.759,"reactions":["ME1"]}]}],"meta":{"cell_line":"MCF10A","lactate":"Control"}},{"id":"MCF10A_HighLac","indices":[{"id":"warburg_ratio","name":"Lactate-to-Glucose Yield","category":"Glycolytic Phenotype","unit":"mol/mol","description":"Moles of lactate secreted per mole of glucose consumed (max 2.0 for pure glycolysis).","median":1.6965037425803269,"mean":1.7375205100839424,"ci_low":1.2178651047713505,"ci_high":2.450245707366226,"ci_width":1.2323806025948754,"ref_low":0.1,"ref_high":0.7,"status":"high","status_label":"Warburg Shift","reactions":["EX_glc","EX_lac"]},{"id":"glucose_ox_pct","name":"Glucose Entering Mitochondria","category":"Fuel Selection","unit":"%","description":"Share of glucose-derived 3-carbon units oxidized through pyruvate dehydrogenase.","median":14.991583284376551,"mean":15.294317121399121,"ci_low":11.733652196559277,"ci_high":19.54373410489531,"ci_width":7.810081908336034,"ref_low":60.0,"ref_high":95.0,"status":"low","status_label":"Diverted to Lactate","reactions":["EX_glc","PDH"]},{"id":"gln_dependence","name":"Glutamine Fuel Share","category":"Fuel Selection","unit":"%","description":"Fraction of total carbon uptake supplied by glutamine rather than glucose.","median":15.678836034241298,"mean":15.76076923831591,"ci_low":12.273420768416907,"ci_high":20.24354487250074,"ci_width":7.9701241040838315,"ref_low":8.0,"ref_high":22.0,"status":"normal","status_label":"Within range","reactions":["EX_glc","EX_gln","GLS"]},{"id":"ppp_fraction","name":"Pentose Phosphate Diversion","category":"Redox & Growth","unit":"%","description":"Share of imported glucose routed through oxidative PPP for NADPH and nucleotide precursors.","median":20.859121223645896,"mean":21.083606913546845,"ci_low":12.218624555926848,"ci_high":29.30968711121615,"ci_width":17.0910625552893,"ref_low":8.0,"ref_high":20.0,"status":"normal","status_label":"Within range","reactions":["EX_glc","G6PD"]},{"id":"mitochondrial_atp_pct","name":"Mitochondrial ATP Share","category":"Energy Supply","unit":"%","description":"Estimated share of cellular ATP generated by mitochondrial respiration vs. glycolysis.","median":65.20681052973755,"mean":65.44179612195379,"ci_low":60.54740390249768,"ci_high":70.46471557611966,"ci_width":9.917311673621981,"ref_low":82.0,"ref_high":96.0,"status":"low","status_label":"Glycolysis-Reliant","reactions":["GAPD_PYK","IDH","MDH_m","OGDH","PDH","SDH_FUM"]},{"id":"reductive_carboxylation","name":"Citrate Direction (IDH / CS)","category":"Mitochondrial Mode","unit":"ratio","description":"Positive near 1.0 means forward oxidative TCA; negative indicates hypoxic reductive carboxylation.","median":0.756030055366758,"mean":0.7678930084586326,"ci_low":0.6009445446714691,"ci_high":0.9957488026871218,"ci_width":0.3948042580156528,"ref_low":0.7,"ref_high":1.0,"status":"normal","status_label":"Within range","reactions":["CS","IDH"]},{"id":"lipogenesis_rate","name":"Lipogenic Citrate Export","category":"Redox & Growth","unit":"flux","description":"Rate of mitochondrial citrate export powering cytosolic fatty acid and membrane synthesis.","median":14.626999999999999,"mean":14.587241619849987,"ci_low":10.981490464003132,"ci_high":17.62887522173761,"ci_width":6.647384757734477,"ref_low":0.6,"ref_high":2.0,"status":"high","status_label":"High Lipid Build","reactions":["ACLY"]}],"budgets":[{"id":"glucose_fate","name":"Glucose Carbon Fate","category":"Fuel Routing","total_median":1249.6864247454673,"unit":"C-flux","branches":[{"label":"Lactate","color":"#B9382C","pct_median":83.4949872054086,"pct_low":76.18212973869656,"pct_high":89.15524288843899,"abs_median":1030.35,"reactions":["EX_lac"]},{"label":"Oxidative TCA (PDH)","color":"#1B435D","pct_median":9.716909735940801,"pct_low":7.690787744950216,"pct_high":13.21328329636419,"abs_median":122.712,"reactions":["PDH"]},{"label":"PPP (NADPH / RNA)","color":"#2E6F68","pct_median":3.9252823956788685,"pct_low":0.0,"pct_high":11.431939280350484,"abs_median":50.20859236654053,"reactions":["EX_nuc","G6PD"]},{"label":"Lipogenesis (ACLY)","color":"#9A6B2F","pct_median":2.277095199855476,"pct_low":1.7134628869480981,"pct_high":3.1725575183120425,"abs_median":29.253999999999998,"reactions":["EX_lip"]}]},{"id":"tca_fuel_mix","name":"TCA Cycle Fuel Mix","category":"Fuel Routing","total_median":447.89761061228154,"unit":"C-flux","branches":[{"label":"Glucose (PDH)","color":"#1B435D","pct_median":27.389082815720833,"pct_low":22.912850960735586,"pct_high":32.133337257659065,"abs_median":122.712,"reactions":["PDH"]},{"label":"Glutamine (GLS)","color":"#2E6F68","pct_median":50.95817297110351,"pct_low":45.37126499389214,"pct_high":56.69867699653517,"abs_median":226.60500000000002,"reactions":["GLS"]},{"label":"Anaplerosis (PC)","color":"#9A6B2F","pct_median":21.936892409542395,"pct_low":17.580563675543182,"pct_high":26.564751184539467,"abs_median":97.34100000000001,"reactions":["PC"]}]},{"id":"atp_budget","name":"Estimated ATP Supply","category":"Bioenergetics","total_median":1089.2808408033736,"unit":"ATP eq.","branches":[{"label":"Glycolysis","color":"#B9382C","pct_median":34.79318947026243,"pct_low":29.535284423880338,"pct_high":39.452596097502344,"abs_median":379.981,"reactions":["GAPD_PYK"]},{"label":"Mito. Respiration","color":"#1B435D","pct_median":65.20681052973755,"pct_low":60.54740390249767,"pct_high":70.46471557611966,"abs_median":716.4540711940449,"reactions":["IDH","MDH_m","OGDH","PDH","SDH_FUM"]}]},{"id":"nadph_budget","name":"Cytosolic NADPH Supply","category":"Redox","total_median":141.52765887079985,"unit":"NADPH eq.","branches":[{"label":"Oxidative PPP (G6PD)","color":"#2E6F68","pct_median":59.49214206995796,"pct_low":47.46169664444465,"pct_high":68.90102663658256,"abs_median":84.79600000000002,"reactions":["G6PD"]},{"label":"Malic Enzyme (ME1)","color":"#9A6B2F","pct_median":40.507857930042036,"pct_low":31.098973363417464,"pct_high":52.53830335555536,"abs_median":57.206999999999994,"reactions":["ME1"]}]}],"meta":{"cell_line":"MCF10A","lactate":"HighLac"}},{"id":"MCF7_Control","indices":[{"id":"warburg_ratio","name":"Lactate-to-Glucose Yield","category":"Glycolytic Phenotype","unit":"mol/mol","description":"Moles of lactate secreted per mole of glucose consumed (max 2.0 for pure glycolysis).","median":1.6017383171915682,"mean":1.6301397795364962,"ci_low":1.1520586741688978,"ci_high":2.2103222211472255,"ci_width":1.0582635469783277,"ref_low":0.1,"ref_high":0.7,"status":"high","status_label":"Warburg Shift","reactions":["EX_glc","EX_lac"]},{"id":"glucose_ox_pct","name":"Glucose Entering Mitochondria","category":"Fuel Selection","unit":"%","description":"Share of glucose-derived 3-carbon units oxidized through pyruvate dehydrogenase.","median":16.57297455263811,"mean":16.84598579439032,"ci_low":12.43188411103684,"ci_high":22.98416181397209,"ci_width":10.55227770293525,"ref_low":60.0,"ref_high":95.0,"status":"low","status_label":"Diverted to Lactate","reactions":["EX_glc","PDH"]},{"id":"gln_dependence","name":"Glutamine Fuel Share","category":"Fuel Selection","unit":"%","description":"Fraction of total carbon uptake supplied by glutamine rather than glucose.","median":14.477357207970538,"mean":14.574316221458748,"ci_low":9.788487965583474,"ci_high":20.01584741767023,"ci_width":10.227359452086755,"ref_low":8.0,"ref_high":22.0,"status":"normal","status_label":"Within range","reactions":["EX_glc","EX_gln","GLS"]},{"id":"ppp_fraction","name":"Pentose Phosphate Diversion","category":"Redox & Growth","unit":"%","description":"Share of imported glucose routed through oxidative PPP for NADPH and nucleotide precursors.","median":22.815084882825147,"mean":23.683354007171243,"ci_low":12.142299043355543,"ci_high":36.943335682777544,"ci_width":24.801036639422,"ref_low":8.0,"ref_high":20.0,"status":"normal","status_label":"Within range","reactions":["EX_glc","G6PD"]},{"id":"mitochondrial_atp_pct","name":"Mitochondrial ATP Share","category":"Energy Supply","unit":"%","description":"Estimated share of cellular ATP generated by mitochondrial respiration vs. glycolysis.","median":64.74786670402267,"mean":64.85080443150616,"ci_low":58.70479273820522,"ci_high":72.26398680067,"ci_width":13.559194062464776,"ref_low":82.0,"ref_high":96.0,"status":"low","status_label":"Glycolysis-Reliant","reactions":["GAPD_PYK","IDH","MDH_m","OGDH","PDH","SDH_FUM"]},{"id":"reductive_carboxylation","name":"Citrate Direction (IDH / CS)","category":"Mitochondrial Mode","unit":"ratio","description":"Positive near 1.0 means forward oxidative TCA; negative indicates hypoxic reductive carboxylation.","median":0.7133058360356852,"mean":0.7157608019259795,"ci_low":0.47540080570962023,"ci_high":0.9536364181034127,"ci_width":0.4782356123937925,"ref_low":0.7,"ref_high":1.0,"status":"normal","status_label":"Within range","reactions":["CS","IDH"]},{"id":"lipogenesis_rate","name":"Lipogenic Citrate Export","category":"Redox & Growth","unit":"flux","description":"Rate of mitochondrial citrate export powering cytosolic fatty acid and membrane synthesis.","median":19.277,"mean":19.3118577563705,"ci_low":15.821185297399337,"ci_high":22.616008137184405,"ci_width":6.794822839785068,"ref_low":0.6,"ref_high":2.0,"status":"high","status_label":"High Lipid Build","reactions":["ACLY"]}],"budgets":[{"id":"glucose_fate","name":"Glucose Carbon Fate","category":"Fuel Routing","total_median":1178.756428724046,"unit":"C-flux","branches":[{"label":"Lactate","color":"#B9382C","pct_median":80.95147659688627,"pct_low":70.14786106122953,"pct_high":86.69484037013326,"abs_median":959.799,"reactions":["EX_lac"]},{"label":"Oxidative TCA (PDH)","color":"#1B435D","pct_median":11.12412718425265,"pct_low":8.227081584788996,"pct_high":14.43408711271971,"abs_median":130.324,"reactions":["PDH"]},{"label":"PPP (NADPH / RNA)","color":"#2E6F68","pct_median":4.8768116709327165,"pct_low":0.0,"pct_high":15.83428044154333,"abs_median":54.66424927712238,"reactions":["EX_nuc","G6PD"]},{"label":"Lipogenesis (ACLY)","color":"#9A6B2F","pct_median":3.2673368690262525,"pct_low":2.556135885984801,"pct_high":4.244960763854929,"abs_median":38.554,"reactions":["EX_lip"]}]},{"id":"tca_fuel_mix","name":"TCA Cycle Fuel Mix","category":"Fuel Routing","total_median":453.84726519875574,"unit":"C-flux","branches":[{"label":"Glucose (PDH)","color":"#1B435D","pct_median":28.53606161523676,"pct_low":23.98654493801297,"pct_high":37.253340968184524,"abs_median":130.324,"reactions":["PDH"]},{"label":"Glutamine (GLS)","color":"#2E6F68","pct_median":44.10228009392322,"pct_low":35.60531017797175,"pct_high":53.93969244760759,"abs_median":203.745,"reactions":["GLS"]},{"label":"Anaplerosis (PC)","color":"#9A6B2F","pct_median":27.079467912773737,"pct_low":16.466687934914972,"pct_high":35.23332191186879,"abs_median":122.049,"reactions":["PC"]}]},{"id":"atp_budget","name":"Estimated ATP Supply","category":"Bioenergetics","total_median":1037.2698164350534,"unit":"ATP eq.","branches":[{"label":"Glycolysis","color":"#B9382C","pct_median":35.25213329597733,"pct_low":27.73601319933001,"pct_high":41.2952072617948,"abs_median":371.116,"reactions":["GAPD_PYK"]},{"label":"Mito. Respiration","color":"#1B435D","pct_median":64.74786670402267,"pct_low":58.70479273820519,"pct_high":72.26398680067,"abs_median":680.2443569809573,"reactions":["IDH","MDH_m","OGDH","PDH","SDH_FUM"]}]},{"id":"nadph_budget","name":"Cytosolic NADPH Supply","category":"Redox","total_median":150.32851281333467,"unit":"NADPH eq.","branches":[{"label":"Oxidative PPP (G6PD)","color":"#2E6F68","pct_median":61.89316520747807,"pct_low":46.33842871503759,"pct_high":76.56755577267586,"abs_median":91.22999999999999,"reactions":["G6PD"]},{"label":"Malic Enzyme (ME1)","color":"#9A6B2F","pct_median":38.10683479252192,"pct_low":23.432444227324137,"pct_high":53.66157128496241,"abs_median":57.414,"reactions":["ME1"]}]}],"meta":{"cell_line":"MCF7","lactate":"Control"}},{"id":"MCF7_HighLac","indices":[{"id":"warburg_ratio","name":"Lactate-to-Glucose Yield","category":"Glycolytic Phenotype","unit":"mol/mol","description":"Moles of lactate secreted per mole of glucose consumed (max 2.0 for pure glycolysis).","median":1.6011911980380245,"mean":1.6253230184712877,"ci_low":1.0665171534537257,"ci_high":2.262372158093242,"ci_width":1.1958550046395164,"ref_low":0.1,"ref_high":0.7,"status":"high","status_label":"Warburg Shift","reactions":["EX_glc","EX_lac"]},{"id":"glucose_ox_pct","name":"Glucose Entering Mitochondria","category":"Fuel Selection","unit":"%","description":"Share of glucose-derived 3-carbon units oxidized through pyruvate dehydrogenase.","median":15.37894108691641,"mean":15.624494359702847,"ci_low":11.22628522106812,"ci_high":21.652425005373743,"ci_width":10.426139784305624,"ref_low":60.0,"ref_high":95.0,"status":"low","status_label":"Diverted to Lactate","reactions":["EX_glc","PDH"]},{"id":"gln_dependence","name":"Glutamine Fuel Share","category":"Fuel Selection","unit":"%","description":"Fraction of total carbon uptake supplied by glutamine rather than glucose.","median":15.88669920785184,"mean":16.071410440930105,"ci_low":12.026640876190637,"ci_high":21.14135397121395,"ci_width":9.114713095023312,"ref_low":8.0,"ref_high":22.0,"status":"normal","status_label":"Within range","reactions":["EX_glc","EX_gln","GLS"]},{"id":"ppp_fraction","name":"Pentose Phosphate Diversion","category":"Redox & Growth","unit":"%","description":"Share of imported glucose routed through oxidative PPP for NADPH and nucleotide precursors.","median":22.759052669133958,"mean":23.272407104909377,"ci_low":13.867907727259656,"ci_high":35.113218742929334,"ci_width":21.245311015669678,"ref_low":8.0,"ref_high":20.0,"status":"normal","status_label":"Within range","reactions":["EX_glc","G6PD"]},{"id":"mitochondrial_atp_pct","name":"Mitochondrial ATP Share","category":"Energy Supply","unit":"%","description":"Estimated share of cellular ATP generated by mitochondrial respiration vs. glycolysis.","median":64.70264335340833,"mean":64.87670911718847,"ci_low":59.03476243424046,"ci_high":71.04986469781106,"ci_width":12.015102263570597,"ref_low":82.0,"ref_high":96.0,"status":"low","status_label":"Glycolysis-Reliant","reactions":["GAPD_PYK","IDH","MDH_m","OGDH","PDH","SDH_FUM"]},{"id":"reductive_carboxylation","name":"Citrate Direction (IDH / CS)","category":"Mitochondrial Mode","unit":"ratio","description":"Positive near 1.0 means forward oxidative TCA; negative indicates hypoxic reductive carboxylation.","median":0.7427935052215742,"mean":0.7496218541453883,"ci_low":0.5753659652911712,"ci_high":0.9749420710372112,"ci_width":0.39957610574603997,"ref_low":0.7,"ref_high":1.0,"status":"normal","status_label":"Within range","reactions":["CS","IDH"]},{"id":"lipogenesis_rate","name":"Lipogenic Citrate Export","category":"Redox & Growth","unit":"flux","description":"Rate of mitochondrial citrate export powering cytosolic fatty acid and membrane synthesis.","median":12.751,"mean":12.615231161361937,"ci_low":9.058066310660921,"ci_high":15.713125281161725,"ci_width":6.655058970500804,"ref_low":0.6,"ref_high":2.0,"status":"high","status_label":"High Lipid Build","reactions":["ACLY"]}],"budgets":[{"id":"glucose_fate","name":"Glucose Carbon Fate","category":"Fuel Routing","total_median":934.8741519179762,"unit":"C-flux","branches":[{"label":"Lactate","color":"#B9382C","pct_median":81.54628005506876,"pct_low":72.06676193737312,"pct_high":87.62436524738882,"abs_median":760.329,"reactions":["EX_lac"]},{"label":"Oxidative TCA (PDH)","color":"#1B435D","pct_median":10.370089349977711,"pct_low":8.15680899656447,"pct_high":14.31519350261129,"abs_median":96.476,"reactions":["PDH"]},{"label":"PPP (NADPH / RNA)","color":"#2E6F68","pct_median":4.990930051939283,"pct_low":0.0,"pct_high":15.010868700295184,"abs_median":45.38306903950327,"reactions":["EX_nuc","G6PD"]},{"label":"Lipogenesis (ACLY)","color":"#9A6B2F","pct_median":2.8610814282488004,"pct_low":1.8896342793421763,"pct_high":4.1756203766751,"abs_median":25.502,"reactions":["EX_lip"]}]},{"id":"tca_fuel_mix","name":"TCA Cycle Fuel Mix","category":"Fuel Routing","total_median":341.27324605930437,"unit":"C-flux","branches":[{"label":"Glucose (PDH)","color":"#1B435D","pct_median":28.223122293793004,"pct_low":24.14232964414923,"pct_high":32.22108295728852,"abs_median":96.476,"reactions":["PDH"]},{"label":"Glutamine (GLS)","color":"#2E6F68","pct_median":52.868378745701605,"pct_low":47.8849948143212,"pct_high":57.714916175800624,"abs_median":181.23000000000002,"reactions":["GLS"]},{"label":"Anaplerosis (PC)","color":"#9A6B2F","pct_median":19.084635526937575,"pct_low":15.230470656369251,"pct_high":22.351348124050382,"abs_median":65.292,"reactions":["PC"]}]},{"id":"atp_budget","name":"Estimated ATP Supply","category":"Bioenergetics","total_median":829.6538781676486,"unit":"ATP eq.","branches":[{"label":"Glycolysis","color":"#B9382C","pct_median":35.29735664659168,"pct_low":28.95013530218894,"pct_high":40.965237565759544,"abs_median":294.3589999999999,"reactions":["GAPD_PYK"]},{"label":"Mito. Respiration","color":"#1B435D","pct_median":64.70264335340832,"pct_low":59.03476243424046,"pct_high":71.04986469781106,"abs_median":539.496743615766,"reactions":["IDH","MDH_m","OGDH","PDH","SDH_FUM"]}]},{"id":"nadph_budget","name":"Cytosolic NADPH Supply","category":"Redox","total_median":103.99658601923954,"unit":"NADPH eq.","branches":[{"label":"Oxidative PPP (G6PD)","color":"#2E6F68","pct_median":70.5539945474911,"pct_low":56.98947727386418,"pct_high":79.05816568335202,"abs_median":73.368,"reactions":["G6PD"]},{"label":"Malic Enzyme (ME1)","color":"#9A6B2F","pct_median":29.4460054525089,"pct_low":20.94183431664798,"pct_high":43.01052272613581,"abs_median":31.078,"reactions":["ME1"]}]}],"meta":{"cell_line":"MCF7","lactate":"HighLac"}},{"id":"MDAMB231_Control","indices":[{"id":"warburg_ratio","name":"Lactate-to-Glucose Yield","category":"Glycolytic Phenotype","unit":"mol/mol","description":"Moles of lactate secreted per mole of glucose consumed (max 2.0 for pure glycolysis).","median":1.758419354540592,"mean":1.7781125764468897,"ci_low":1.3116829300106305,"ci_high":2.36821218700256,"ci_width":1.0565292569919293,"ref_low":0.1,"ref_high":0.7,"status":"high","status_label":"Warburg Shift","reactions":["EX_glc","EX_lac"]},{"id":"glucose_ox_pct","name":"Glucose Entering Mitochondria","category":"Fuel Selection","unit":"%","description":"Share of glucose-derived 3-carbon units oxidized through pyruvate dehydrogenase.","median":8.04526213611304,"mean":8.116794000660171,"ci_low":5.686714773824875,"ci_high":11.306977547757834,"ci_width":5.620262773932959,"ref_low":60.0,"ref_high":95.0,"status":"low","status_label":"Diverted to Lactate","reactions":["EX_glc","PDH"]},{"id":"gln_dependence","name":"Glutamine Fuel Share","category":"Fuel Selection","unit":"%","description":"Fraction of total carbon uptake supplied by glutamine rather than glucose.","median":7.120990183971452,"mean":7.315996662575006,"ci_low":4.464834564487706,"ci_high":10.629385798491894,"ci_width":6.164551234004188,"ref_low":8.0,"ref_high":22.0,"status":"normal","status_label":"Within range","reactions":["EX_glc","EX_gln","GLS"]},{"id":"ppp_fraction","name":"Pentose Phosphate Diversion","category":"Redox & Growth","unit":"%","description":"Share of imported glucose routed through oxidative PPP for NADPH and nucleotide precursors.","median":25.35703089282282,"mean":25.878561198448985,"ci_low":15.386349093548107,"ci_high":37.48375025131976,"ci_width":22.097401157771657,"ref_low":8.0,"ref_high":20.0,"status":"normal","status_label":"Within range","reactions":["EX_glc","G6PD"]},{"id":"mitochondrial_atp_pct","name":"Mitochondrial ATP Share","category":"Energy Supply","unit":"%","description":"Estimated share of cellular ATP generated by mitochondrial respiration vs. glycolysis.","median":43.30479335111326,"mean":43.22972815326167,"ci_low":34.89978111784883,"ci_high":51.82144201510913,"ci_width":16.921660897260296,"ref_low":82.0,"ref_high":96.0,"status":"low","status_label":"Glycolysis-Reliant","reactions":["GAPD_PYK","IDH","MDH_m","OGDH","PDH","SDH_FUM"]},{"id":"reductive_carboxylation","name":"Citrate Direction (IDH / CS)","category":"Mitochondrial Mode","unit":"ratio","description":"Positive near 1.0 means forward oxidative TCA; negative indicates hypoxic reductive carboxylation.","median":0.5568031806211237,"mean":0.5541495888863657,"ci_low":0.28087567662861046,"ci_high":0.885920468601924,"ci_width":0.6050447919733135,"ref_low":0.7,"ref_high":1.0,"status":"low","status_label":"Reductive / Export","reactions":["CS","IDH"]},{"id":"lipogenesis_rate","name":"Lipogenic Citrate Export","category":"Redox & Growth","unit":"flux","description":"Rate of mitochondrial citrate export powering cytosolic fatty acid and membrane synthesis.","median":23.131,"mean":23.139511024671897,"ci_low":19.289039328098326,"ci_high":26.786718642210435,"ci_width":7.4976793141121085,"ref_low":0.6,"ref_high":2.0,"status":"high","status_label":"High Lipid Build","reactions":["ACLY"]}],"budgets":[{"id":"glucose_fate","name":"Glucose Carbon Fate","category":"Fuel Routing","total_median":1961.8415065494382,"unit":"C-flux","branches":[{"label":"Lactate","color":"#B9382C","pct_median":87.60010550444706,"pct_low":77.35397208301248,"pct_high":92.81693124078288,"abs_median":1691.304,"reactions":["EX_lac"]},{"label":"Oxidative TCA (PDH)","color":"#1B435D","pct_median":5.22796958614054,"pct_low":3.80513318642422,"pct_high":7.242674322448193,"abs_median":103.894,"reactions":["PDH"]},{"label":"PPP (NADPH / RNA)","color":"#2E6F68","pct_median":4.86847003713305,"pct_low":0.0,"pct_high":16.182779447657225,"abs_median":91.52186132441963,"reactions":["EX_nuc","G6PD"]},{"label":"Lipogenesis (ACLY)","color":"#9A6B2F","pct_median":2.355526166207428,"pct_low":1.786018042629372,"pct_high":3.4565337437811476,"abs_median":46.262,"reactions":["EX_lip"]}]},{"id":"tca_fuel_mix","name":"TCA Cycle Fuel Mix","category":"Fuel Routing","total_median":324.27330333146875,"unit":"C-flux","branches":[{"label":"Glucose (PDH)","color":"#1B435D","pct_median":31.969594192268346,"pct_low":24.51031393048535,"pct_high":43.07449116572989,"abs_median":103.894,"reactions":["PDH"]},{"label":"Glutamine (GLS)","color":"#2E6F68","pct_median":46.947745642302365,"pct_low":33.8185419457669,"pct_high":57.894992464076545,"abs_median":150.815,"reactions":["GLS"]},{"label":"Anaplerosis (PC)","color":"#9A6B2F","pct_median":21.648301558024126,"pct_low":11.531701102195907,"pct_high":30.71568149962545,"abs_median":69.96300000000001,"reactions":["PC"]}]},{"id":"atp_budget","name":"Estimated ATP Supply","category":"Bioenergetics","total_median":1071.6153423408946,"unit":"ATP eq.","branches":[{"label":"Glycolysis","color":"#B9382C","pct_median":56.69520664888674,"pct_low":48.17855798489088,"pct_high":65.10021888215118,"abs_median":609.1570000000002,"reactions":["GAPD_PYK"]},{"label":"Mito. Respiration","color":"#1B435D","pct_median":43.30479335111326,"pct_low":34.89978111784884,"pct_high":51.82144201510913,"abs_median":457.32109730443767,"reactions":["IDH","MDH_m","OGDH","PDH","SDH_FUM"]}]},{"id":"nadph_budget","name":"Cytosolic NADPH Supply","category":"Redox","total_median":196.3267956440804,"unit":"NADPH eq.","branches":[{"label":"Oxidative PPP (G6PD)","color":"#2E6F68","pct_median":83.3510313659759,"pct_low":69.37237186065093,"pct_high":93.11869883748348,"abs_median":164.24,"reactions":["G6PD"]},{"label":"Malic Enzyme (ME1)","color":"#9A6B2F","pct_median":16.648968634024094,"pct_low":6.881301162516535,"pct_high":30.62762813934908,"abs_median":33.92400000000001,"reactions":["ME1"]}]}],"meta":{"cell_line":"MDAMB231","lactate":"Control"}},{"id":"MDAMB231_HighLac","indices":[{"id":"warburg_ratio","name":"Lactate-to-Glucose Yield","category":"Glycolytic Phenotype","unit":"mol/mol","description":"Moles of lactate secreted per mole of glucose consumed (max 2.0 for pure glycolysis).","median":1.7363755295323298,"mean":1.7474745393497333,"ci_low":1.2346949753588776,"ci_high":2.3631698980673717,"ci_width":1.128474922708494,"ref_low":0.1,"ref_high":0.7,"status":"high","status_label":"Warburg Shift","reactions":["EX_glc","EX_lac"]},{"id":"glucose_ox_pct","name":"Glucose Entering Mitochondria","category":"Fuel Selection","unit":"%","description":"Share of glucose-derived 3-carbon units oxidized through pyruvate dehydrogenase.","median":15.685828306004499,"mean":16.00739593383539,"ci_low":11.687842756540528,"ci_high":21.958276062916898,"ci_width":10.27043330637637,"ref_low":60.0,"ref_high":95.0,"status":"low","status_label":"Diverted to Lactate","reactions":["EX_glc","PDH"]},{"id":"gln_dependence","name":"Glutamine Fuel Share","category":"Fuel Selection","unit":"%","description":"Fraction of total carbon uptake supplied by glutamine rather than glucose.","median":14.32948383803641,"mean":14.445304871908727,"ci_low":10.487000942051345,"ci_high":18.929353127456647,"ci_width":8.442352185405301,"ref_low":8.0,"ref_high":22.0,"status":"normal","status_label":"Within range","reactions":["EX_glc","EX_gln","GLS"]},{"id":"ppp_fraction","name":"Pentose Phosphate Diversion","category":"Redox & Growth","unit":"%","description":"Share of imported glucose routed through oxidative PPP for NADPH and nucleotide precursors.","median":20.22943862871502,"mean":20.1548050776271,"ci_low":11.762492545632002,"ci_high":28.535628745676895,"ci_width":16.773136200044895,"ref_low":8.0,"ref_high":20.0,"status":"normal","status_label":"Within range","reactions":["EX_glc","G6PD"]},{"id":"mitochondrial_atp_pct","name":"Mitochondrial ATP Share","category":"Energy Supply","unit":"%","description":"Estimated share of cellular ATP generated by mitochondrial respiration vs. glycolysis.","median":65.00720040484354,"mean":65.25345987825663,"ci_low":60.06380947441826,"ci_high":71.35072628758347,"ci_width":11.286916813165213,"ref_low":82.0,"ref_high":96.0,"status":"low","status_label":"Glycolysis-Reliant","reactions":["GAPD_PYK","IDH","MDH_m","OGDH","PDH","SDH_FUM"]},{"id":"reductive_carboxylation","name":"Citrate Direction (IDH / CS)","category":"Mitochondrial Mode","unit":"ratio","description":"Positive near 1.0 means forward oxidative TCA; negative indicates hypoxic reductive carboxylation.","median":0.7663397803841842,"mean":0.7843728849840426,"ci_low":0.5716860700687674,"ci_high":1.056908204628854,"ci_width":0.48522213456008667,"ref_low":0.7,"ref_high":1.0,"status":"normal","status_label":"Within range","reactions":["CS","IDH"]},{"id":"lipogenesis_rate","name":"Lipogenic Citrate Export","category":"Redox & Growth","unit":"flux","description":"Rate of mitochondrial citrate export powering cytosolic fatty acid and membrane synthesis.","median":19.83,"mean":19.784334759352937,"ci_low":16.14924596434194,"ci_high":24.00217911593767,"ci_width":7.852933151595728,"ref_low":0.6,"ref_high":2.0,"status":"high","status_label":"High Lipid Build","reactions":["ACLY"]}],"budgets":[{"id":"glucose_fate","name":"Glucose Carbon Fate","category":"Fuel Routing","total_median":1692.5303933381483,"unit":"C-flux","branches":[{"label":"Lactate","color":"#B9382C","pct_median":83.56657793810416,"pct_low":73.790379606787,"pct_high":88.73113063957025,"abs_median":1377.96,"reactions":["EX_lac"]},{"label":"Oxidative TCA (PDH)","color":"#1B435D","pct_median":10.079710455096915,"pct_low":7.800385986143151,"pct_high":13.687069650391807,"abs_median":168.532,"reactions":["PDH"]},{"label":"PPP (NADPH / RNA)","color":"#2E6F68","pct_median":3.5095558407102003,"pct_low":0.0,"pct_high":13.507180135894888,"abs_median":64.73473460897875,"reactions":["EX_nuc","G6PD"]},{"label":"Lipogenesis (ACLY)","color":"#9A6B2F","pct_median":2.3634486263361776,"pct_low":1.7735174668015954,"pct_high":3.1305424465071856,"abs_median":39.66,"reactions":["EX_lip"]}]},{"id":"tca_fuel_mix","name":"TCA Cycle Fuel Mix","category":"Fuel Routing","total_median":582.6439892456167,"unit":"C-flux","branches":[{"label":"Glucose (PDH)","color":"#1B435D","pct_median":29.088832604741498,"pct_low":24.18297921442209,"pct_high":34.99774474221158,"abs_median":168.532,"reactions":["PDH"]},{"label":"Glutamine (GLS)","color":"#2E6F68","pct_median":46.79593473471864,"pct_low":39.04910629268748,"pct_high":53.399489562041985,"abs_median":272.22,"reactions":["GLS"]},{"label":"Anaplerosis (PC)","color":"#9A6B2F","pct_median":23.89752943616277,"pct_low":17.028401340943198,"pct_high":30.821850022579763,"abs_median":140.907,"reactions":["PC"]}]},{"id":"atp_budget","name":"Estimated ATP Supply","category":"Bioenergetics","total_median":1470.0196514404784,"unit":"ATP eq.","branches":[{"label":"Glycolysis","color":"#B9382C","pct_median":34.99279959515645,"pct_low":28.649273712416534,"pct_high":39.93619052558175,"abs_median":510.774,"reactions":["GAPD_PYK"]},{"label":"Mito. Respiration","color":"#1B435D","pct_median":65.00720040484354,"pct_low":60.06380947441826,"pct_high":71.35072628758347,"abs_median":957.7139451056621,"reactions":["IDH","MDH_m","OGDH","PDH","SDH_FUM"]}]},{"id":"nadph_budget","name":"Cytosolic NADPH Supply","category":"Redox","total_median":188.26081849050283,"unit":"NADPH eq.","branches":[{"label":"Oxidative PPP (G6PD)","color":"#2E6F68","pct_median":57.3953507050924,"pct_low":46.38938032784764,"pct_high":67.45847371532388,"abs_median":106.94,"reactions":["G6PD"]},{"label":"Malic Enzyme (ME1)","color":"#9A6B2F","pct_median":42.6046492949076,"pct_low":32.541526284676124,"pct_high":53.61061967215236,"abs_median":78.738,"reactions":["ME1"]}]}],"meta":{"cell_line":"MDAMB231","lactate":"HighLac"}}],"features":["Lactate-to-Glucose Yield","Glucose Entering Mitochondria","Glutamine Fuel Share","Pentose Phosphate Diversion","Mitochondrial ATP Share","Citrate Direction (IDH / CS)","Lipogenic Citrate Export"],"z_matrix":[[-0.3766871227318749,0.0015397265141187137,-0.08255950015065518,2.0449931559889802,0.16769881597749567,0.10033269424543946,0.03040047592527438],[0.36324748315008654,0.3034727066312059,0.7510917731407218,-0.790081198109147,0.5492418878925287,0.6741130794829889,-0.9695997946551528],[-1.1818732960254963,0.8642471515582532,0.34626779022232984,-0.30757740365841807,0.49126073134017506,0.06854026252319773,0.38965225392683767],[-1.190793903613733,0.44083299251810243,0.8211287941877442,-0.3213996214642527,0.4855473912212457,0.4864983007053037,-1.5179776103841447],[1.372762274042653,-2.1597503200677113,-2.1323724765464753,0.31947851803872834,-2.2177727568040453,-2.1497273942050708,1.5162237367730715],[1.0133445651783755,0.5496577428460296,0.296443619146336,-0.945413450795896,0.5240239303725938,0.8202430572481505,0.5513009384141144]],"raw_matrix":[[1.6511220360941317,14.140128331896559,13.204638863084167,32.3518855738199,62.18674595166066,0.7155488475909073,18.048],[1.6965037425803269,14.991583284376551,15.678836034241298,20.859121223645896,65.20681052973755,0.756030055366758,14.626999999999999],[1.6017383171915682,16.57297455263811,14.477357207970538,22.815084882825147,64.74786670402267,0.7133058360356852,19.277],[1.6011911980380245,15.37894108691641,15.88669920785184,22.759052669133958,64.70264335340833,0.7427935052215742,12.751],[1.758419354540592,8.04526213611304,7.120990183971452,25.35703089282282,43.30479335111326,0.5568031806211237,23.131],[1.7363755295323298,15.685828306004499,14.32948383803641,20.22943862871502,65.00720040484354,0.7663397803841842,19.83]],"pca":[[0.11394012232059085,-1.853768091404291],[-1.3497190418270335,0.8552411196468075],[-1.0298737703237326,-0.2940682275380855],[-1.9300580002916645,-0.4686522050877154],[4.77586444470166,0.2203071285630932],[-0.5801537545798185,1.5409402758202033]],"evr":[70.87130305655745,16.421515918487998],"meta_cols":["cell_line","lactate"]}</script>
+<script>
+(function() {
+  window.fxTip = function(evt, htmlText) {
+    var el = document.getElementById('fx-tooltip');
+    if (!el) return;
+    el.innerHTML = htmlText;
+    el.style.display = 'block';
+    var pad = 14;
+    var x = evt.clientX + pad;
+    var y = evt.clientY + pad;
+    if (x + el.offsetWidth > window.innerWidth - 10) x = evt.clientX - el.offsetWidth - pad;
+    if (y + el.offsetHeight > window.innerHeight - 10) y = evt.clientY - el.offsetHeight - pad;
+    el.style.left = Math.max(8, x) + 'px';
+    el.style.top = Math.max(8, y) + 'px';
+  };
+  window.fxHideTip = function() {
+    var el = document.getElementById('fx-tooltip');
+    if (el) el.style.display = 'none';
+  };
+  window.fxEsc = function(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  };
+  window.fxFmt = function(v, digits) {
+    if (v == null || !isFinite(v)) return '—';
+    var d = digits == null ? 2 : digits;
+    var av = Math.abs(v);
+    if (av > 0 && av < 0.01) return v.toExponential(2);
+    return Number(v).toFixed(d);
+  };
+  window.fxDownloadSvg = function(svgId, filename) {
+    var svg = document.getElementById(svgId);
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    var src = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+    var blob = new Blob([src], {type: 'image/svg+xml;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename || (svgId + '.svg');
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+  };
+  window.fxDownloadJson = function(obj, filename) {
+    var blob = new Blob([JSON.stringify(obj, null, 2)], {type: 'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename || 'fluxxy_data.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+  };
+  window.fxBindTabs = function(selector, targetAttr, onSwitch) {
+    var btns = document.querySelectorAll(selector);
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var tgt = btn.getAttribute(targetAttr);
+        btns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+        if (onSwitch) onSwitch(tgt);
+      });
+    });
+  };
+})();
+
+
+    (function(){
+      var data = JSON.parse(document.getElementById('fx-data').textContent);
+      var pal = ['#1B435D','#2E6F68','#B9382C','#9A6B2F','#475569','#3B6E8C','#78716C'];
+      function selectSample(i){
+        var s = data.samples[i];
+        if (!s) return;
+        var metaStr = Object.keys(s.meta || {}).map(function(k){ return '<span class="fx-badge fx-badge-muted">'+fxEsc(k)+': '+fxEsc(s.meta[k])+'</span>'; }).join(' ');
+        var idxHtml = (s.indices && s.indices.length) ? s.indices.map(function(x){
+          var bc = x.status==='high'?'fx-badge-high':(x.status==='low'?'fx-badge-low':(x.status==='uncertain'?'fx-badge-warn':'fx-badge-good'));
+          return '<div class="fx-bullet-row" style="padding:7px 0"><div style="display:flex;justify-content:space-between"><span>'+fxEsc(x.name)+'</span><span><b>'+fxFmt(x.median,2)+' '+fxEsc(x.unit)+'</b> <span class="fx-badge '+bc+'">'+fxEsc(x.status_label)+'</span></span></div></div>';
+        }).join('') : data.features.map(function(fn, j){ return '<div class="fx-bullet-row" style="padding:6px 0"><div style="display:flex;justify-content:space-between"><span>'+fxEsc(fn)+'</span><b>'+fxFmt(data.raw_matrix[i][j],2)+'</b></div></div>'; }).join('');
+        document.getElementById('coh-detail').innerHTML = '<div style="margin-bottom:8px"><b style="font-size:15px">'+fxEsc(s.id)+'</b> '+metaStr+'</div>'+idxHtml;
+      }
+      function renderPca(colKey){
+        var w=460,h=300,pl=44,pr=20,pt=20,pb=36;
+        var xs=data.pca.map(function(p){return p[0];}), ys=data.pca.map(function(p){return p[1];});
+        var xmin=Math.min.apply(null,xs), xmax=Math.max.apply(null,xs); if (xmax<=xmin){xmin-=1;xmax+=1;}
+        var ymin=Math.min.apply(null,ys), ymax=Math.max.apply(null,ys); if (ymax<=ymin){ymin-=1;ymax+=1;}
+        var dx=(xmax-xmin)*0.12, dy=(ymax-ymin)*0.12; xmin-=dx; xmax+=dx; ymin-=dy; ymax+=dy;
+        var sx=function(v){return pl+(v-xmin)/(xmax-xmin)*(w-pl-pr);};
+        var sy=function(v){return h-pb-(v-ymin)/(ymax-ymin)*(h-pt-pb);};
+        var gmap = {}, gi = 0;
+        var p = ['<svg id="coh-pca-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+        p.push('<rect x="'+pl+'" y="'+pt+'" width="'+(w-pl-pr)+'" height="'+(h-pt-pb)+'" fill="#fafaf7" stroke="#e4e2dc"/>');
+        data.samples.forEach(function(s, i){
+          var gv = colKey && s.meta ? String(s.meta[colKey] || 'n/a') : 'all';
+          if (!(gv in gmap)) gmap[gv] = pal[gi++ % pal.length];
+          var c = gmap[gv];
+          p.push('<circle class="coh-pt" data-i="'+i+'" cx="'+sx(data.pca[i][0]).toFixed(1)+'" cy="'+sy(data.pca[i][1]).toFixed(1)+'" r="6.5" fill="'+c+'" fill-opacity="0.86" stroke="#fff" stroke-width="1.5" style="cursor:pointer" onmousemove="fxTip(event,\'<b>'+fxEsc(s.id)+'</b><br>'+fxEsc(colKey ? colKey+': '+gv : '')+'\')" onmouseout="fxHideTip()"/>');
+        });
+        p.push('<text x="'+((pl+w-pr)/2)+'" y="'+(h-10)+'" text-anchor="middle" font-size="11" fill="#6b7280">PC1 ('+(data.evr[0]||0).toFixed(0)+'%)</text>');
+        p.push('<text x="14" y="'+((pt+h-pb)/2)+'" text-anchor="middle" font-size="11" fill="#6b7280" transform="rotate(-90 14 '+((pt+h-pb)/2)+')">PC2 ('+(data.evr[1]||0).toFixed(0)+'%)</text></svg>');
+        document.getElementById('coh-pca').innerHTML = p.join('');
+        document.querySelectorAll('.coh-pt').forEach(function(el){ el.addEventListener('click', function(){ selectSample(parseInt(el.dataset.i,10)); }); });
+      }
+      function zColor(z){
+        var c = Math.max(-2.5, Math.min(2.5, z)) / 2.5;
+        if (c >= 0) { var a = 0.08 + 0.68*c; return 'rgba(185,56,44,'+a.toFixed(2)+')'; }
+        var a2 = 0.08 + 0.68*(-c); return 'rgba(27,67,93,'+a2.toFixed(2)+')';
+      }
+      var ths = '<th>Sample</th>' + data.features.map(function(f){ return '<th>'+fxEsc(f)+'</th>'; }).join('');
+      var trs = data.samples.map(function(s, i){
+        var tds = data.z_matrix[i].map(function(z, j){
+          var tc = Math.abs(z) > 1.3 ? '#fff' : '#111827';
+          return '<td style="background:'+zColor(z)+';color:'+tc+';text-align:center">'+fxFmt(data.raw_matrix[i][j],2)+'</td>';
+        }).join('');
+        return '<tr class="coh-row" data-i="'+i+'" style="cursor:pointer"><td><b>'+fxEsc(s.id)+'</b></td>'+tds+'</tr>';
+      }).join('');
+      document.getElementById('coh-heatmap').innerHTML = '<table class="fx-table"><thead><tr>'+ths+'</tr></thead><tbody>'+trs+'</tbody></table>';
+      document.querySelectorAll('.coh-row').forEach(function(tr){ tr.addEventListener('click', function(){ selectSample(parseInt(tr.dataset.i,10)); }); });
+      var sel = document.getElementById('coh-color');
+      if (sel) sel.addEventListener('change', function(){ renderPca(sel.value); });
+      renderPca(sel && data.meta_cols.length ? data.meta_cols[0] : '');
+      if (sel && data.meta_cols.length) sel.value = data.meta_cols[0];
+      if (data.samples.length) selectSample(0);
+    })();
+    </script>
+</body>
+</html>

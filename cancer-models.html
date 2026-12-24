@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cancer — FLUXXY</title>
+<link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">FLUXXY</a>
+    <nav class="nav-links" aria-label="Primary"><a href="index.html" class="">Overview</a>
+<a href="benchmarks.html" class="">Benchmarks</a>
+<a href="cancer-models.html" class="active">Cancer</a>
+<a href="lipid-homeostasis.html" class="">Lipids</a>
+<a href="instationary.html" class="">Instationary</a>
+<a href="spatial.html" class="">Spatial</a>
+<a href="human-infusion.html" class="">Human</a>
+<a href="downloads.html" class="">Archive</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="hero hero-sm">
+  <h1>Mammalian Cancer Cell Studies</h1>
+  <p class="lead">Five landmark compartmentalized cancer <sup>13</sup>C-MFA studies harmonized into one uniform quantitative format, with exact published confidence intervals and interactive cohort reports. Four studies report absolute rates in <code>nmol / (10<sup>6</sup> cells &middot; h)</code>; MCF-7 paclitaxel reports fluxes anchored to <code>100 mol Glc uptake</code>.</p>
+</section>
+
+<section class="sec" id="kras">
+  <div class="sec-head"><h2>Oncogenic K-Ras Decouples Glucose &amp; Glutamine</h2></div>
+  <p><a href="https://pubmed.ncbi.nlm.nih.gov/21847114/" target="_blank" rel="noopener">Gaglio, Metallo &amp; Stephanopoulos (2011)</a> compared normal fibroblasts against oncogenic K-Ras<sup>G12V</sup>-transformed cells using parallel <code>[U-<sup>13</sup>C<sub>5</sub>]glutamine</code> and <code>1:1 [U/1-<sup>13</sup>C]glucose</code> tracers (Tables S2–S4, <code>nmol / (10<sup>6</sup> cells &middot; h)</code>). Harmonizing both tracer tables quantifies the coordinated shift in the lactate-to-glucose ratio from <strong>0.95</strong> to <strong>1.58</strong> alongside reduced mitochondrial pyruvate oxidation.</p>
+  <figure class="fig"><img src="assets/figures/fig04_kras_metallo_2011.png" alt="fig04_kras_metallo_2011.png" loading="lazy"><figcaption><strong>Normal vs. K-Ras-transformed fluxes across two independent tracers.</strong> Both <code>[U-<sup>13</sup>C<sub>5</sub>]glutamine</code> (Panel A) and <code>1:1 [U-<sup>13</sup>C<sub>6</sub>]/[1-<sup>13</sup>C]glucose</code> (Panel B) independently confirm elevated glycolysis and lactate export (<code>R1</code>–<code>R8</code>, red) coupled with suppressed mitochondrial entry (<code>R18</code>–<code>R35</code>) in K-Ras cells relative to normal controls (blue), with exact published 95% CIs in <code>nmol / (10<sup>6</sup> cells &middot; h)</code>.</figcaption></figure>
+  <div class="dos-group-lbl">Interactive Reports</div>
+  <a class="dos-row" href="dossiers/kras_metallo_clinical_report.html"><div><div class="dos-title">K-Ras Clinical Monograph</div><div class="dos-desc">Fuel budgets, Warburg index, and pathway diagram.</div></div><div class="dos-stat">0.95 → 1.58<span>Lac/Glc ratio</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/kras_metallo_diff.html"><div><div class="dos-title">K-Ras Differential Plot</div><div class="dos-desc">Side-by-side comparison across all 25 reactions.</div></div><div class="dos-stat">25 rxns<span>nmol/(10⁶·h)</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/kras_decoupling_clinical_report.html"><div><div class="dos-title">K-Ras Reference Dossier</div><div class="dos-desc">Direct workbook mapping with reaction-level inspection.</div></div><div class="dos-stat">Tables S2–S4<span>Reference</span></div><div class="dos-open">Open &rarr;</div></a>
+</section>
+
+<section class="sec" id="huh7">
+  <div class="sec-head"><h2>Hepatocellular Carcinoma (Huh-7): HK2 Knockdown</h2></div>
+  <p><a href="https://pubmed.ncbi.nlm.nih.gov/29386513/" target="_blank" rel="noopener">DeWaal, Antoniewicz &amp; Hay (2018)</a> used doxycycline-inducible shRNA knockdown to target hexokinase-2 (<i>HK2</i>) in Huh-7 liver cancer cells (<code>antoniewicz_2018_hcc_mfa.xlsx</code>, <code>nmol / (10<sup>6</sup> cells &middot; h)</code>). Plotting all four arms together separates true <i>HK2</i> depletion from doxycycline vehicle effects, quantifying the <strong>&minus;39% drop in glucose uptake</strong> (<code>394.8 &rarr; 240.7 nmol / (10<sup>6</sup> cells &middot; h)</code>).</p>
+  <figure class="fig"><img src="assets/figures/fig05_huh7_hk2_antoniewicz_2018.png" alt="fig05_huh7_hk2_antoniewicz_2018.png" loading="lazy"><figcaption><strong>Inducible <i>HK2</i> knockdown across all four experimental arms.</strong> Panel A shows absolute fluxes with LB95–UB95 intervals across non-targeting controls (gray) and <code>HK2&minus;Dox</code> vs. <code>HK2+Dox</code> (blue vs. red). Panel B expresses the percent change caused by <code>HK2+Dox</code> relative to <code>HK2&minus;Dox</code>, isolating broad glycolytic suppression across upper and lower glycolysis.</figcaption></figure>
+  <div class="dos-group-lbl">Interactive Reports</div>
+  <a class="dos-row" href="dossiers/huh7_hk2_clinical_report.html"><div><div class="dos-title">Huh-7 HK2 Clinical Monograph</div><div class="dos-desc">Translational overview of glycolytic shutdown and mitochondrial rerouting.</div></div><div class="dos-stat">395 → 241<span>nmol/(10⁶·h)</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/huh7_hk2_cohort.html"><div><div class="dos-title">Huh-7 Cohort Explorer</div><div class="dos-desc">PCA and heatmap separating HK2 depletion from doxycycline controls.</div></div><div class="dos-stat">4 conditions<span>Cohort</span></div><div class="dos-open">Open &rarr;</div></a>
+</section>
+
+<section class="sec" id="yap">
+  <div class="sec-head"><h2>YAP-5SA Prevents Quiescent Metabolic Collapse</h2></div>
+  <p><a href="https://pubmed.ncbi.nlm.nih.gov/39117624/" target="_blank" rel="noopener">Kang, Antoniewicz &amp; Hay (2024)</a> measured central-carbon fluxes across proliferating (<code>P</code>) and contact-inhibited quiescent (<code>Q</code>) fibroblasts expressing control (<code>Mef</code>), wild-type YAP (<code>WT</code>), or constitutively active <code>YAP-5SA</code> (<code>nmol / (10<sup>6</sup> cells &middot; h)</code> &plusmn; SE). Contrasting <code>Q-5SA</code> directly against <code>Q-WT</code> exposes how oncogenic YAP sustains <strong>2.38&times; higher glucose uptake</strong> (<code>179 &rarr; 426 nmol / (10<sup>6</sup> cells &middot; h)</code>) and <strong>3.8&times; higher lactate secretion</strong> despite cell crowding.</p>
+  <figure class="fig"><img src="assets/figures/fig06_yap_quiescence_2024.png" alt="fig06_yap_quiescence_2024.png" loading="lazy"><figcaption><strong>Proliferating versus quiescent metabolic fluxes under YAP-5SA activation.</strong> Panel A shows the top 10 YAP-5SA-responsive reactions across all six conditions (<code>nmol / (10<sup>6</sup> cells &middot; h)</code>, &plusmn;SE), where divergence erupts specifically under quiescence (<code>Q-5SA</code>, red). Panel B plots the quiescent fold ratio (<code>Q-5SA / Q-WT</code>) relative to unity (dashed line), highlighting persistent glycolytic overflow.</figcaption></figure>
+  <div class="dos-group-lbl">Interactive Reports</div>
+  <a class="dos-row" href="dossiers/yap_quiescence_clinical_report.html"><div><div class="dos-title">YAP-5SA Quiescence Monograph</div><div class="dos-desc">Comparison of contact-inhibited escape between Q-WT and Q-5SA.</div></div><div class="dos-stat">179 → 426<span>nmol/(10⁶·h)</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/yap_quiescence_cohort.html"><div><div class="dos-title">YAP-5SA Cohort Explorer</div><div class="dos-desc">Interactive PCA and heatmap across all six conditions.</div></div><div class="dos-stat">6 conditions<span>Cohort</span></div><div class="dos-open">Open &rarr;</div></a>
+</section>
+
+<section class="sec" id="brodsky">
+  <div class="sec-head"><h2>Breast Cancer Subtypes Under High-Lactate Stress</h2></div>
+  <p><a href="https://pubmed.ncbi.nlm.nih.gov/31181081/" target="_blank" rel="noopener">Brodsky et al. (2019)</a> exposed non-malignant (<code>MCF-10A</code>), luminal (<code>MCF-7</code>), and triple-negative (<code>MDA-MB-231</code>) breast epithelial lines to high extracellular lactate (<code>nmol / (10<sup>6</sup> cells &middot; h)</code>). Consolidating six separate workbook sheets into one clean CSV and heatmap highlights distinct metabolic plasticity across subtypes when lactate export is constrained.</p>
+  <figure class="fig"><img src="assets/figures/fig07_breast_lactate_brodsky_2019.png" alt="fig07_breast_lactate_brodsky_2019.png" loading="lazy"><figcaption><strong>Subtype-specific flux adaptation to extracellular lactate accumulation.</strong> Panel A pairs Control (light) and High-Lactate (dark) fluxes (<code>nmol / (10<sup>6</sup> cells &middot; h)</code>) across the top 10 divergent reactions for each subtype. Panel B displays the signed difference (High-Lactate minus Control, <code>nmol / (10<sup>6</sup> cells &middot; h)</code>), contrasting glycolytic slowing against compensatory CO<sub>2</sub> and lactate-handling responses.</figcaption></figure>
+  <div class="dos-group-lbl">Interactive Reports</div>
+  <a class="dos-row" href="dossiers/breast_mdamb231_lactate_report.html"><div><div class="dos-title">MDA-MB-231 High-Lactate Report</div><div class="dos-desc">Metabolic shift in triple-negative breast cancer under lactate stress.</div></div><div class="dos-stat">TNBC<span>nmol/(10⁶·h)</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/breast_lactate_cohort.html"><div><div class="dos-title">Breast Subtype Cohort Explorer</div><div class="dos-desc">Interactive comparison across all six subtype and media conditions.</div></div><div class="dos-stat">6 conditions<span>Cohort</span></div><div class="dos-open">Open &rarr;</div></a>
+</section>
+
+<section class="sec" id="mcf7">
+  <div class="sec-head"><h2>MCF-7 Chemotherapy Redirection After Paclitaxel</h2></div>
+  <p><a href="https://pubmed.ncbi.nlm.nih.gov/29922569/" target="_blank" rel="noopener">Araki, Okahashi &amp; Matsuda (2018)</a> quantified central-carbon flux changes in MCF-7 breast carcinoma cells after 24 hours of 10 nM paclitaxel using multi-start ensembles anchored to <code>r1_SubsGlc = 100 mol / 100 mol Glc uptake</code>. Multiplying by measured absolute glucose uptake (<code>858</code> Control vs. <code>697</code> Paclitaxel <code>nmol / (10<sup>6</sup> cells &middot; h)</code>) converts every reaction to absolute cellular units.</p>
+  <figure class="fig"><img src="assets/figures/fig08_mcf7_paclitaxel_matsuda_2018.png" alt="fig08_mcf7_paclitaxel_matsuda_2018.png" loading="lazy"><figcaption><strong>Early flux rewiring after 24 h of 10 nM paclitaxel in MCF-7 cells.</strong> Panel A shows the top 12 redirected reactions (median &plusmn; SD across 10 fits per arm, <code>mol / 100 mol Glc uptake</code>). Panel B projects all 20 multi-start fits onto PC1–PC2, confirming complete separation between Control and Paclitaxel ensembles prior to widespread cell death.</figcaption></figure>
+  <div class="dos-group-lbl">Interactive Reports</div>
+  <a class="dos-row" href="dossiers/mcf7_paclitaxel_clinical_report.html"><div><div class="dos-title">MCF-7 Paclitaxel Monograph</div><div class="dos-desc">Pathway map, fuel budgets, and carbon-flow Sankey.</div></div><div class="dos-stat">1.47 → 1.28<span>mol/100 mol Glc</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/mcf7_paclitaxel_diff.html"><div><div class="dos-title">MCF-7 Differential Plot</div><div class="dos-desc">All 25 reactions grouped by pathway with 95% intervals.</div></div><div class="dos-stat">25 rxns<span>Comparison</span></div><div class="dos-open">Open &rarr;</div></a>
+  <a class="dos-row" href="dossiers/mcf7_replicates_cohort.html"><div><div class="dos-title">MCF-7 Replicate Cohort</div><div class="dos-desc">Inspect individual multi-start fits across both treatment arms.</div></div><div class="dos-stat">n = 20 fits<span>Cohort</span></div><div class="dos-open">Open &rarr;</div></a>
+  <div class="next-ch"><a href="benchmarks.html">&larr; Benchmarks</a><a href="lipid-homeostasis.html">Lipids &rarr;</a></div>
+</section>
+
+<footer class="foot">
+  <strong>FLUXXY</strong> &middot; Zamboni Lab, Institute of Molecular Systems Biology, ETH Zurich.
+</footer>
+</main>
+
+<div id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="Expanded figure"></div>
+<script>
+document.querySelectorAll('.fig img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb').classList.add('open');
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lb').classList.remove('open');
+});
+</script>
+
+
+</body>
+</html>

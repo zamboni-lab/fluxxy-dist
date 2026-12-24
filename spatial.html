@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spatial — FLUXXY</title>
+<link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">FLUXXY</a>
+    <nav class="nav-links" aria-label="Primary"><a href="index.html" class="">Overview</a>
+<a href="benchmarks.html" class="">Benchmarks</a>
+<a href="cancer-models.html" class="">Cancer</a>
+<a href="lipid-homeostasis.html" class="">Lipids</a>
+<a href="instationary.html" class="">Instationary</a>
+<a href="spatial.html" class="active">Spatial</a>
+<a href="human-infusion.html" class="">Human</a>
+<a href="downloads.html" class="">Archive</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="hero hero-sm">
+  <h1>Spatial Tissue Fluxomics</h1>
+  <p class="lead">MALDI mass-spectrometry imaging resolves isotope enrichment across intact organs instead of homogenized tissue extracts. FLUXXY integrates multiple parallel tracers simultaneously, propagates missing pixel channels into posterior uncertainty, and flags out-of-distribution tissue anomalies automatically.</p>
+</section>
+
+<section class="sec" id="kidney">
+  <div class="sec-head"><h2>Multi-Tracer Kidney Zonation (<i>IsoScope</i>)</h2></div>
+  <p>Using published Source Data from <a href="https://pubmed.ncbi.nlm.nih.gov/35132243/" target="_blank" rel="noopener">Wang &amp; Rabinowitz (<i>IsoScope</i>, <i>Nature Methods</i> 2022)</a>, FLUXXY fuses <strong>six parallel <i>in vivo</i> tracers simultaneously</strong> into one stoichiometric model anchored to citrate synthase (<code>CS = 12.0 mol / 12 mol TCA turn</code>; all three zones fit to SSR&nbsp;=&nbsp;0.00). Unlike viewing single tracers one by one, joint inference reveals that the Outer Stripe is not an intermediate gradient between cortex and medulla: it peaks sharply in oleate &beta;-oxidation (<code>3.99</code> vs. <code>2.07</code> cortex and <code>2.62</code> medulla <code>mol / 12 mol CS</code>) while dropping PDH sharply (<code>2.81</code>). Supplying an external renal O<sub>2</sub>/CS rate rescales all values linearly to <code>nmol / (mg &middot; min)</code>.</p>
+  <figure class="fig"><img src="assets/figures/fig_spatial_kidney_zonation.png" alt="fig_spatial_kidney_zonation.png" loading="lazy"><figcaption><strong>Joint six-tracer Bayesian fuel budgets across renal anatomical zones.</strong> Panel A reports posterior molar fluxes (mean &amp; 95% CI, <code>mol / 12 mol TCA (CS)</code>) for cortex, outer stripe, and medulla. Panel B tests nonlinearity directly as Outer Stripe minus the linear Cortex–Medulla midpoint (<code>mol / 12 mol CS</code>), showing strong oleate, lactate, and PEPCK enrichment alongside steep PDH suppression.</figcaption></figure>
+  <div class="dos-group-lbl">Interactive Report</div>
+  <a class="dos-row" href="dossiers/spatial_kidney_cortex_vs_medulla_diff.html"><div><div class="dos-title">Cortex vs. Medulla Multi-Fuel Diff</div><div class="dos-desc">Paired Bayesian forest plot comparing outer and inner kidney fuel preference.</div></div><div class="dos-stat">6 tracers<span>mol/12 mol CS</span></div><div class="dos-open">Open &rarr;</div></a>
+</section>
+
+<section class="sec" id="pixel-atlas">
+  <div class="sec-head"><h2>Pixel-Level Flux, Uncertainty &amp; Anomaly Mapping</h2></div>
+  <p>To benchmark pixel-by-pixel inference under realistic MALDI-MSI artifacts, we generated a 2,207-pixel kidney cross-section grounded in the empirical <i>IsoScope</i> zone distributions, adding 20% random ion dropout (<code>NaN</code> values) and a focal synthetic ischemic lesion. FLUXXY estimates a full posterior distribution at every pixel, widening uncertainty automatically where ion dropout removes informative tracers and flagging <strong>100% of abnormal lesion pixels</strong> as out-of-distribution (OOD).</p>
+  <figure class="fig"><img src="assets/figures/fig_spatial_kidney_pixel_atlas.png" alt="fig_spatial_kidney_pixel_atlas.png" loading="lazy"><figcaption><strong>Spatial posterior atlas across 2,207 tissue pixels under 20% MALDI ion dropout.</strong> Panel A maps inferred oleate &beta;-oxidation (<code>EX_ole</code>, <code>mol / 12 mol CS</code>). Panel B maps the posterior coefficient of variation (SD / mean), revealing higher uncertainty in pixels lacking informative ions. Panel C maps the OOD anomaly score (RMS <i>z</i>-score), cleanly isolating every pixel of the focal ischemic lesion.</figcaption></figure>
+  <div class="dos-group-lbl">Interactive Atlas</div>
+  <a class="dos-row" href="dossiers/spatial_kidney_atlas_interactive.html"><div><div class="dos-title">Interactive 2D Spatial Kidney Flux Atlas</div><div class="dos-desc">Switch between 6 flux, uncertainty, and OOD layers; hover or click any pixel to read its posterior.</div></div><div class="dos-stat">2,207 pixels<span>mol/12 mol CS</span></div><div class="dos-open">Open &rarr;</div></a>
+</section>
+
+<section class="sec" id="brain">
+  <div class="sec-head"><h2>Ten-Region Brain Ketogenic Switch &amp; Atlas Scaling</h2></div>
+  <p>Applying the same comparative framework to published <a href="https://pubmed.ncbi.nlm.nih.gov/35132243/" target="_blank" rel="noopener"><i>IsoScope</i> (Wang &amp; Rabinowitz, 2022)</a> mouse brain data (Normal Diet vs. Ketogenic Diet across 10 regions) quantifies regional substitution from glucose toward &beta;-hydroxybutyrate (3HB). White-matter internal capsule (<code>ic</code>) shifts furthest toward ketones (<strong>+22.8 pp</strong>), whereas midbrain and subventricular zone progenitor tissue stay most glucose-buffered. For the 2,207-pixel kidney atlas, both measured pure-Rust CPU SMC (<code>12.1 ms/px</code>) and measured GPU <code>FMPE</code> (<code>15.7 ms/px</code>, trained in <code>1.34 s</code>) run <strong>&gt;160&times; faster</strong> than classical per-pixel nonlinear least squares (~1.53 hr).</p>
+  <figure class="fig"><img src="assets/figures/fig_spatial_brain_ketogenic.png" alt="fig_spatial_brain_ketogenic.png" loading="lazy"><figcaption><strong>Regional brain ketone substitution and measured spatial atlas compute scaling.</strong> Panel A shows the 3HB share of [Glc&nbsp;+&nbsp;3HB] glutamate labeling (%) under Normal Diet (blue) and Ketogenic Diet (red) across 10 brain regions. Panel B compares total wall-clock runtime (log seconds) for 2,207 pixels across estimated classical NLS, measured CPU SMC, and measured GPU <code>FMPE</code>.</figcaption></figure>
+  <div class="dos-group-lbl">Interactive Explorer</div>
+  <a class="dos-row" href="dossiers/spatial_brain_10region_atlas.html"><div><div class="dos-title">10-Region Brain Ketogenic Explorer</div><div class="dos-desc">Rank white matter, gray matter, and progenitor regions by diet shift or 3HB fold change.</div></div><div class="dos-stat">10 regions<span>% 3HB share</span></div><div class="dos-open">Open &rarr;</div></a>
+</section>
+
+<section class="sec" id="spatial-tables">
+  <div class="sec-head"><h2>Spatial Summary Tables</h2></div>
+  <details class="data-fold">
+    <summary>Show Kidney Outer-Stripe table (mol / 12 mol CS) and all 10 Brain regions</summary>
+    <div class="fold-inner"><div class="tbl-wrap">
+      <table class="data"><thead><tr><th>Kidney Reaction</th><th class="num">Cortex<br><small>mol/12 CS</small></th><th class="num">OS<br><small>mol/12 CS</small></th><th class="num">Medulla<br><small>mol/12 CS</small></th><th class="num">Midpoint<br><small>mol/12 CS</small></th><th class="num">OS &minus; Mid<br><small>mol/12 CS</small></th></tr></thead><tbody><tr><td><code>EX_ole</code></td><td class='num'>2.07</td><td class='num'><strong>3.99</strong></td><td class='num'>2.62</td><td class='num'>2.35</td><td class='num' style='color:var(--teal)'><strong>+1.64</strong></td></tr>
+<tr><td><code>PDH</code></td><td class='num'>9.65</td><td class='num'><strong>2.81</strong></td><td class='num'>2.34</td><td class='num'>6.00</td><td class='num' style='color:var(--vermilion)'><strong>-3.18</strong></td></tr>
+<tr><td><code>EX_lac</code></td><td class='num'>13.85</td><td class='num'><strong>13.06</strong></td><td class='num'>9.78</td><td class='num'>11.82</td><td class='num' style='color:var(--teal)'><strong>+1.24</strong></td></tr>
+<tr><td><code>EX_gln</code></td><td class='num'>1.80</td><td class='num'><strong>1.33</strong></td><td class='num'>0.88</td><td class='num'>1.34</td><td class='num' style='color:var(--vermilion)'><strong>-0.01</strong></td></tr>
+<tr><td><code>EX_bhb</code></td><td class='num'>2.52</td><td class='num'><strong>1.33</strong></td><td class='num'>1.24</td><td class='num'>1.88</td><td class='num' style='color:var(--vermilion)'><strong>-0.55</strong></td></tr>
+<tr><td><code>EX_ac</code></td><td class='num'>2.88</td><td class='num'><strong>1.44</strong></td><td class='num'>1.02</td><td class='num'>1.95</td><td class='num' style='color:var(--vermilion)'><strong>-0.52</strong></td></tr>
+<tr><td><code>PEPCK</code></td><td class='num'>8.38</td><td class='num'><strong>8.76</strong></td><td class='num'>6.39</td><td class='num'>7.38</td><td class='num' style='color:var(--teal)'><strong>+1.38</strong></td></tr></tbody></table>
+      <table class="data" style="margin-top:24px"><thead><tr><th>Brain Region</th><th>Class</th><th class="num">ND 3HB</th><th class="num">KD 3HB</th><th class="num">&Delta; Shift (pp)</th><th class="num">3HB Fold &times;</th></tr></thead><tbody><tr><td><strong>ic</strong></td><td>White matter</td><td class='num'>10.0%</td><td class='num'>32.8%</td><td class='num'><strong>+22.8 pp</strong></td><td class='num'>3.21&times;</td></tr>
+<tr><td><strong>hippocampus</strong></td><td>Gray matter</td><td class='num'>9.8%</td><td class='num'>31.6%</td><td class='num'><strong>+21.8 pp</strong></td><td class='num'>2.99&times;</td></tr>
+<tr><td><strong>septum</strong></td><td>Gray matter</td><td class='num'>9.0%</td><td class='num'>29.9%</td><td class='num'><strong>+21.0 pp</strong></td><td class='num'>3.03&times;</td></tr>
+<tr><td><strong>cc</strong></td><td>White matter</td><td class='num'>8.8%</td><td class='num'>28.6%</td><td class='num'><strong>+19.8 pp</strong></td><td class='num'>3.11&times;</td></tr>
+<tr><td><strong>cerebellum</strong></td><td>Gray matter</td><td class='num'>8.1%</td><td class='num'>27.2%</td><td class='num'><strong>+19.1 pp</strong></td><td class='num'>3.31&times;</td></tr>
+<tr><td><strong>striatum</strong></td><td>Gray matter</td><td class='num'>7.6%</td><td class='num'>26.7%</td><td class='num'><strong>+19.0 pp</strong></td><td class='num'>3.19&times;</td></tr>
+<tr><td><strong>thalamus</strong></td><td>Gray matter</td><td class='num'>8.0%</td><td class='num'>27.0%</td><td class='num'><strong>+19.0 pp</strong></td><td class='num'>3.19&times;</td></tr>
+<tr><td><strong>cortex</strong></td><td>Gray matter</td><td class='num'>8.6%</td><td class='num'>26.4%</td><td class='num'><strong>+17.8 pp</strong></td><td class='num'>3.09&times;</td></tr>
+<tr><td><strong>svz</strong></td><td>Progenitor</td><td class='num'>8.6%</td><td class='num'>25.4%</td><td class='num'><strong>+16.8 pp</strong></td><td class='num'>2.87&times;</td></tr>
+<tr><td><strong>midbrain</strong></td><td>Gray matter</td><td class='num'>7.2%</td><td class='num'>21.8%</td><td class='num'><strong>+14.6 pp</strong></td><td class='num'>2.96&times;</td></tr></tbody></table>
+    </div></div>
+  </details>
+  <div class="next-ch"><a href="instationary.html">&larr; Instationary</a><a href="human-infusion.html">Human &rarr;</a></div>
+</section>
+
+<footer class="foot">
+  <strong>FLUXXY</strong> &middot; Zamboni Lab, Institute of Molecular Systems Biology, ETH Zurich.
+</footer>
+</main>
+
+<div id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="Expanded figure"></div>
+<script>
+document.querySelectorAll('.fig img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb').classList.add('open');
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lb').classList.remove('open');
+});
+</script>
+
+
+</body>
+</html>

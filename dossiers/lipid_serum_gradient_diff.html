@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sphingolipid Flux Shift: A549 1% vs. 20% FBS (De Novo vs. Salvage)</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --tint: #f7f6f2;
+  --border: #e4e2dc;
+  --border-subtle: #efede8;
+  --ink: #141413;
+  --muted: #57534e;
+  --subtle: #8c877e;
+  --cobalt: #1b435d;
+  --teal: #2e6f68;
+  --teal-soft: #f7f6f2;
+  --vermilion: #b9382c;
+  --vermilion-soft: #f7f6f2;
+  --amber: #9a6b2f;
+  --amber-soft: #f7f6f2;
+  --blue-soft: #f7f6f2;
+  --radius: 2px;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.fx-wrap { max-width: 1080px; margin: 0 auto; padding: 32px 28px 72px; }
+.fx-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap;
+  border-top: 2px solid var(--ink);
+  padding-top: 18px;
+  margin-bottom: 24px;
+}
+.fx-brand {
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 500; color: var(--muted); margin-bottom: 8px;
+}
+.fx-title {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 400; letter-spacing: -0.015em;
+  line-height: 1.2; margin: 0; color: var(--ink);
+}
+.fx-subtitle { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.fx-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fx-btn {
+  appearance: none; border: 1px solid var(--border); background: transparent;
+  color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 500;
+  letter-spacing: 0.02em; padding: 5px 11px; border-radius: 2px; cursor: pointer;
+  text-decoration: none; transition: border-color 0.12s, background 0.12s;
+}
+.fx-btn:hover { background: var(--tint); border-color: var(--ink); }
+.fx-btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.fx-btn-primary:hover { background: var(--cobalt); border-color: var(--cobalt); }
+.fx-btn-sm { padding: 3px 8px; font-size: 11px; }
+.fx-tabs {
+  display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px; padding: 0;
+}
+.fx-tab {
+  appearance: none; border: none; border-bottom: 2px solid transparent;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12.5px; font-weight: 500;
+  letter-spacing: 0.03em; padding: 8px 0 10px; margin-bottom: -1px;
+  cursor: pointer; transition: color 0.12s, border-color 0.12s;
+}
+.fx-tab:hover { color: var(--ink); }
+.fx-tab.active {
+  color: var(--ink); font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+.fx-subtabs {
+  display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-subtle); padding: 0;
+}
+.fx-subtab {
+  appearance: none; border: none; border-bottom: 1.5px solid transparent;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.02em; padding: 6px 0 8px; margin-bottom: -1px; cursor: pointer;
+}
+.fx-subtab:hover { color: var(--ink); }
+.fx-subtab.active { color: var(--cobalt); border-bottom-color: var(--cobalt); font-weight: 600; }
+.fx-panel-view { display: none; }
+.fx-panel-view.active { display: block; }
+.fx-grid { display: grid; gap: 36px; }
+.fx-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fx-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.fx-grid-auto { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .fx-grid-2, .fx-grid-4 { grid-template-columns: 1fr; gap: 24px; } }
+.fx-card {
+  background: transparent; border: none; border-top: 1px solid var(--border);
+  border-radius: 0; padding: 20px 0 8px;
+}
+.fx-card-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+}
+.fx-card-title {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink); margin: 0;
+}
+.fx-sec-num {
+  font-family: var(--font-mono); font-size: 11px; color: var(--subtle);
+  margin-right: 8px; font-weight: 400; letter-spacing: 0.04em;
+}
+.fx-card-desc { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+.fx-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.fx-strip-cell { padding: 16px 20px 16px 0; }
+.fx-strip-cell + .fx-strip-cell {
+  border-left: 1px solid var(--border-subtle); padding-left: 20px;
+}
+@media (max-width: 780px) {
+  .fx-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fx-strip-cell:nth-child(3) { border-left: none; padding-left: 0; }
+  .fx-strip-cell:nth-child(n+3) { border-top: 1px solid var(--border-subtle); }
+}
+.fx-kpi-label {
+  font-family: var(--font-mono);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--subtle); font-weight: 500; margin-bottom: 5px;
+}
+.fx-kpi-val {
+  font-family: var(--font-serif);
+  font-size: 23px; font-weight: 400; letter-spacing: -0.015em;
+  color: var(--ink); line-height: 1.2;
+}
+.fx-kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.fx-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0; border-radius: 0;
+  background: transparent; color: var(--muted); white-space: nowrap;
+}
+.fx-badge::before {
+  content: ""; display: inline-block; width: 5px; height: 5px;
+  background: currentColor; flex-shrink: 0;
+}
+.fx-badge-good { color: var(--teal); }
+.fx-badge-high { color: var(--vermilion); }
+.fx-badge-low { color: var(--cobalt); }
+.fx-badge-warn { color: var(--amber); }
+.fx-badge-muted { color: var(--subtle); }
+.fx-badge-muted::before { display: none; }
+.fx-mono { font-family: var(--font-mono); font-size: 11.5px; }
+.fx-bullets { display: grid; gap: 12px; }
+.fx-bullet {
+  border-left: 2px solid var(--border);
+  padding: 2px 0 2px 14px;
+  background: transparent; border-radius: 0;
+}
+.fx-bullet-headline {
+  font-family: var(--font-serif);
+  font-weight: 400; font-size: 15.5px; color: var(--ink); line-height: 1.35;
+}
+.fx-bullet-detail { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.fx-fold {
+  border-top: 1px solid var(--border);
+  margin-top: 28px; padding-top: 14px;
+}
+.fx-fold > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); padding: 4px 0;
+  user-select: none;
+}
+.fx-fold > summary::-webkit-details-marker { display: none; }
+.fx-fold > summary:hover { color: var(--ink); }
+.fx-fold > summary::after {
+  content: "+"; font-family: var(--font-mono); font-size: 15px;
+  font-weight: 400; color: var(--subtle);
+}
+.fx-fold[open] > summary::after { content: "−"; color: var(--ink); }
+.fx-fold[open] > summary { color: var(--ink); margin-bottom: 14px; }
+.fx-toolbar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.fx-pill-group {
+  display: inline-flex; border: 1px solid var(--border); border-radius: 2px;
+  overflow: hidden; background: transparent;
+}
+.fx-pill {
+  appearance: none; border: none; border-right: 1px solid var(--border);
+  background: transparent; color: var(--muted); font-family: inherit;
+  font-size: 11.5px; font-weight: 500; padding: 5px 11px; cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.fx-pill:last-child { border-right: none; }
+.fx-pill:hover { color: var(--ink); background: var(--tint); }
+.fx-pill.active { background: var(--ink); color: #fff; }
+.fx-input {
+  border: 1px solid var(--border); border-radius: 2px; padding: 5px 9px;
+  font-family: inherit; font-size: 12px; color: var(--ink); background: var(--surface);
+}
+.fx-input:focus { outline: none; border-color: var(--ink); }
+.fx-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
+.fx-bullet-row { padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }
+.fx-bullet-row:last-child { border-bottom: none; }
+.fx-budget-bar {
+  display: flex; height: 8px; border-radius: 1px; overflow: hidden;
+  background: var(--border-subtle); margin: 8px 0 8px;
+}
+.fx-budget-seg { height: 100%; transition: opacity 0.12s; cursor: pointer; }
+.fx-budget-seg:hover { opacity: 0.78; }
+.fx-budget-leg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+.fx-budget-swatch {
+  display: inline-block; width: 7px; height: 7px; border-radius: 0; margin-right: 5px; vertical-align: middle;
+}
+.fx-table-wrap { overflow-x: auto; max-height: 440px; overflow-y: auto; }
+table.fx-table {
+  width: 100%; border-collapse: collapse; font-size: 12.5px;
+}
+table.fx-table th {
+  position: sticky; top: 0; background: var(--bg); text-align: left;
+  padding: 8px 10px 8px 0; border-bottom: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); font-weight: 600; cursor: pointer; user-select: none;
+}
+table.fx-table td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--border-subtle); }
+table.fx-table tr:hover td { background: var(--tint); }
+.fx-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; }
+@media (max-width: 920px) { .fx-map-layout { grid-template-columns: 1fr; } }
+.fx-drawer {
+  background: transparent; border-left: 1px solid var(--border);
+  border-radius: 0; padding: 0 0 0 20px; font-size: 12.5px;
+}
+@media (max-width: 920px) {
+  .fx-drawer { border-left: none; border-top: 1px solid var(--border); padding: 14px 0 0; }
+}
+.fx-tooltip {
+  position: fixed; z-index: 9999; pointer-events: none; display: none;
+  background: var(--ink); color: #fff; padding: 7px 10px;
+  border-radius: 2px; font-size: 11.5px; line-height: 1.45; max-width: 280px;
+}
+.fx-slider-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; flex-wrap: wrap; }
+.fx-slider-row input[type=range] { flex: 1; min-width: 180px; accent-color: var(--ink); }
+.fx-dil-bar {
+  display: flex; height: 6px; border-radius: 1px; overflow: hidden;
+  background: var(--border-subtle); margin-top: 6px;
+}
+.fx-foot {
+  margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em;
+  color: var(--subtle); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.fx-svg-box svg { width: 100%; height: auto; display: block; }
+@media print {
+  body { background: #fff; }
+  .fx-tabs, .fx-subtabs, .fx-actions, .fx-toolbar, .no-print { display: none !important; }
+  .fx-card { break-inside: avoid; }
+  .fx-wrap { padding: 0; max-width: none; }
+  .fx-panel-view.print-include { display: block !important; }
+}
+</style>
+</head>
+<body>
+<!-- FLUXXY_UNIFIED_PORT_NAV_START -->
+<style>.fxp-bar{position:sticky;top:0;z-index:9999;background:rgba(255,255,255,0.98);border-bottom:1px solid #dcdad4;font-family:'Helvetica Neue',Arial,sans-serif;}.fxp-in{max-width:1180px;margin:0 auto;padding:0 24px;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}.fxp-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}.fxp-mark{font-family:'SF Mono',Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:0.15em;color:#161615;text-decoration:none;}.fxp-sep{color:#b5b2aa;font-size:12px;}.fxp-back{font-size:12.5px;color:#1b435d;text-decoration:none;font-weight:500;}.fxp-back:hover{text-decoration:underline;}.fxp-unit{font-family:'SF Mono',Consolas,monospace;font-size:11px;color:#615e57;white-space:nowrap;}.fxp-nav{display:flex;gap:14px;flex-wrap:wrap;}.fxp-a{font-size:12.5px;color:#615e57;text-decoration:none;padding:12px 0;border-bottom:2px solid transparent;white-space:nowrap;}.fxp-a:hover{color:#161615;}.fxp-act{color:#161615;font-weight:600;border-bottom-color:#161615;}@media print{.fxp-bar{display:none!important;}}</style><nav class="fxp-bar" aria-label="FLUXXY"><div class="fxp-in"><div class="fxp-left"><a class="fxp-mark" href="../index.html">FLUXXY</a><span class="fxp-sep">&middot;</span><a class="fxp-back" href="../lipid-homeostasis.html">&larr; Lipids</a><span class="fxp-sep">&middot;</span><span class="fxp-unit">Units: mol / 100 mol SM 42:1</span></div><div class="fxp-nav"><a href="../index.html" class="fxp-a">Overview</a><a href="../benchmarks.html" class="fxp-a">Benchmarks</a><a href="../cancer-models.html" class="fxp-a">Cancer</a><a href="../lipid-homeostasis.html" class="fxp-a fxp-act">Lipids</a><a href="../instationary.html" class="fxp-a">Instationary</a><a href="../spatial.html" class="fxp-a">Spatial</a><a href="../human-infusion.html" class="fxp-a">Human</a><a href="../downloads.html" class="fxp-a">Archive</a></div></div></nav>
+<!-- FLUXXY_UNIFIED_PORT_NAV_END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="fx-wrap">
+  <header class="fx-header">
+    <div>
+      <div class="fx-brand">FLUXXY &middot; METABOLIC DOSSIER</div>
+      <h1 class="fx-title">Sphingolipid Flux Shift: A549 1% vs. 20% FBS (De Novo vs. Salvage)</h1>
+      <p class="fx-subtitle">Posterior comparison across 37 parameters</p>
+    </div>
+    <div class="fx-actions no-print">
+      
+      <button class="fx-btn" onclick="window.print()">Print / PDF</button>
+    </div>
+  </header>
+  
+    <div class="fx-card">
+      <div class="fx-card-head">
+        <div>
+          <h3 class="fx-card-title">A549 20% FBS vs. A549 1% FBS &mdash; 32 / 37 shifted (&ge;95% credible)</h3>
+          <p class="fx-card-desc">Hollow circle = A549 1% FBS &middot; Filled circle = A549 20% FBS (Sage = increased, Vermilion = decreased, Stone = inconclusive)</p>
+        </div>
+        <div class="fx-actions">
+          <div class="fx-pill-group">
+            <button class="fx-pill diff-mode active" data-mode="dumbbell">Pathway Dumbbell</button>
+            <button class="fx-pill diff-mode " data-mode="forest">Forest</button>
+            <button class="fx-pill diff-mode" data-mode="volcano">Effect vs. Certainty</button>
+          </div>
+          <label class="fx-toggle"><input type="checkbox" id="diff-sig-only"> Significant only</label>
+          <select id="diff-kind" class="fx-input">
+            <option value="all">Fluxes &amp; Pools</option>
+            <option value="flux">Fluxes only</option>
+            <option value="pool">Pools only</option>
+          </select>
+          <button class="fx-btn fx-btn-sm" onclick="fxDownloadSvg('diff-svg','condition_diff.svg')">&darr; SVG</button>
+        </div>
+      </div>
+      <div id="diff-chart" class="fx-svg-box"></div>
+    </div>
+    
+  <footer class="fx-foot">
+    <span>Offline monograph &middot; zero external dependencies</span>
+    <span>Zamboni Lab &middot; ETH Zurich</span>
+  </footer>
+</div>
+<div id="fx-tooltip" class="fx-tooltip"></div>
+<script id="fx-data" type="application/json">[{"id":"R1","label":"R1","pathway":"Other","kind":"flux","median_a":349.7299730138463,"median_b":150.28339726685823,"ci_low_a":342.7734935485386,"ci_high_a":355.9881155101971,"ci_low_b":148.55719245409753,"ci_high_b":152.37146434222882,"reversed":false,"delta_median":-199.37258057107698,"ci_low":-206.05623957070574,"ci_high":-192.21654786239438,"log2_fc":-1.2185654504389396,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R2","label":"R2","pathway":"Other","kind":"flux","median_a":101.43496262123185,"median_b":209.56223252674124,"ci_low_a":95.65713179714139,"ci_high_a":105.9259110374846,"ci_low_b":207.40574679233558,"ci_high_b":211.67917064596944,"reversed":false,"delta_median":107.98254715470823,"ci_low":102.88255191042089,"ci_high":114.4871068204091,"log2_fc":1.0489371020185503,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R3","label":"R3","pathway":"Other","kind":"flux","median_a":451.70922552805234,"median_b":359.80917693759227,"ci_low_a":442.7613643819337,"ci_high_a":460.8315556205438,"ci_low_b":356.57083539451884,"ci_high_b":363.0351916296417,"reversed":false,"delta_median":-91.83269348930162,"ci_low":-100.94769621566442,"ci_high":-82.3877924281378,"log2_fc":-0.328362686570754,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R4","label":"R4","pathway":"Other","kind":"flux","median_a":109.52604046124264,"median_b":140.5805792990614,"ci_low_a":105.60383221826503,"ci_high_a":113.35818486268718,"ci_low_b":139.42696123717508,"ci_high_b":141.73703762913934,"reversed":false,"delta_median":31.11900315419617,"ci_low":27.031780492831995,"ci_high":35.07184789271557,"log2_fc":0.35998075009799524,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R5","label":"R5","pathway":"Other","kind":"flux","median_a":109.75291867132181,"median_b":140.65648638867629,"ci_low_a":105.46750370310518,"ci_high_a":113.09240604502382,"ci_low_b":139.3954060144256,"ci_high_b":141.9005667092131,"reversed":false,"delta_median":30.91845829077299,"ci_low":27.32399633374005,"ci_high":35.25469010561574,"log2_fc":0.36004926145753724,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R6","label":"R6","pathway":"Other","kind":"flux","median_a":39.76084117593406,"median_b":36.27172660081708,"ci_low_a":36.15864083964389,"ci_high_a":43.42138313812496,"ci_low_b":35.319241171649004,"ci_high_b":37.42457931808409,"reversed":false,"delta_median":-3.528015874758445,"ci_low":-7.368005295312082,"ci_high":0.24326728096120984,"log2_fc":-0.1332949819344063,"p_gt":0.04,"p_dir":0.96,"sig":false},{"id":"R7","label":"R7","pathway":"Other","kind":"flux","median_a":149.39639189745282,"median_b":176.91694247191163,"ci_low_a":146.5402859014789,"ci_high_a":152.66140032636906,"ci_low_b":176.06837067820905,"ci_high_b":177.68252263418955,"reversed":false,"delta_median":27.52844502323468,"ci_low":23.900751495415943,"ci_high":30.397934912912277,"log2_fc":0.24302395942415125,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R8","label":"R8","pathway":"Other","kind":"flux","median_a":42.703187639475495,"median_b":27.410820323565673,"ci_low_a":41.83277440064856,"ci_high_a":43.62719928881686,"ci_low_b":27.117090490495528,"ci_high_b":27.740605627463466,"reversed":false,"delta_median":-15.301331836234155,"ci_low":-16.28647673541343,"ci_high":-14.284821883881206,"log2_fc":-0.6394291706816163,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R9","label":"R9","pathway":"Other","kind":"flux","median_a":42.665179561397025,"median_b":27.403670744070133,"ci_low_a":41.64683981254623,"ci_high_a":43.677584738143494,"ci_low_b":27.1281303409731,"ci_high_b":27.725088034624182,"reversed":false,"delta_median":-15.221942778693212,"ci_low":-16.279320493061615,"ci_high":-14.289989547410423,"log2_fc":-0.6379935008663334,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R10","label":"R10","pathway":"Other","kind":"flux","median_a":29.279233995583883,"median_b":52.58637341126368,"ci_low_a":28.333838173697917,"ci_high_a":30.156901287741466,"ci_low_b":52.349628972338614,"ci_high_b":52.84289504248552,"reversed":false,"delta_median":23.308955085282136,"ci_low":22.391514278368927,"ci_high":24.28255607465581,"log2_fc":0.8443499405989952,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R11","label":"R11","pathway":"Other","kind":"flux","median_a":37.303444801060095,"median_b":44.227541017443684,"ci_low_a":36.56883002370075,"ci_high_a":38.03916323168329,"ci_low_b":43.931487568419385,"ci_high_b":44.447612530543644,"reversed":false,"delta_median":6.899944257706601,"ci_low":6.144717801600518,"ci_high":7.732002917135961,"log2_fc":0.2453114324238755,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R12","label":"R12","pathway":"Other","kind":"flux","median_a":37.27620567676841,"median_b":44.21199496874009,"ci_low_a":36.60997405818112,"ci_high_a":37.981566427153545,"ci_low_b":43.996246010950955,"ci_high_b":44.436158757997795,"reversed":false,"delta_median":6.932264037237079,"ci_low":6.242356725919419,"ci_high":7.629442665060791,"log2_fc":0.24593285495021797,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R13","label":"R13","pathway":"Other","kind":"flux","median_a":8.342482235217524,"median_b":0.24034073819934987,"ci_low_a":7.212231812040445,"ci_high_a":9.63110895753042,"ci_low_b":-0.18412419561663934,"ci_high_b":0.6711792602442215,"reversed":false,"delta_median":-8.107406368102353,"ci_low":-9.4672552072953,"ci_high":-6.91607356539058,"log2_fc":-5.232774225335203,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R14","label":"R14","pathway":"Other","kind":"flux","median_a":3.8622410677903902,"median_b":2.182689982119425,"ci_low_a":3.5364483957853814,"ci_high_a":4.199657416477107,"ci_low_b":2.1226504863065156,"ci_high_b":2.23778901773252,"reversed":false,"delta_median":-1.6867091994685892,"ci_low":-2.0317539259522728,"ci_high":-1.3505370078086345,"log2_fc":-0.8267792474413298,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R15","label":"R15","pathway":"Other","kind":"flux","median_a":17.404268411241848,"median_b":18.583184998578812,"ci_low_a":16.76211249099863,"ci_high_a":18.055603211258788,"ci_low_b":18.467155987840172,"ci_high_b":18.709836147688,"reversed":false,"delta_median":1.1703923566610843,"ci_low":0.5147523180413573,"ci_high":1.8594876711177613,"log2_fc":0.09490602471767211,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R16","label":"R16","pathway":"Other","kind":"flux","median_a":6.128279303043371,"median_b":5.866434643169207,"ci_low_a":4.9448352206151736,"ci_high_a":7.287916480683182,"ci_low_b":5.657800991304894,"ci_high_b":6.12385311848288,"reversed":false,"delta_median":-0.26338368896571174,"ci_low":-1.4552233401465633,"ci_high":1.0720806679837682,"log2_fc":-0.06027048368914872,"p_gt":0.3466666666666667,"p_dir":0.6533333333333333,"sig":false},{"id":"R17","label":"R17","pathway":"Other","kind":"flux","median_a":111.615609469915,"median_b":96.65182076372693,"ci_low_a":110.51705182274317,"ci_high_a":112.6056390478885,"ci_low_b":96.32688225542933,"ci_high_b":96.9346077397446,"reversed":false,"delta_median":-14.955595891743812,"ci_low":-16.065855332854262,"ci_high":-13.86133449523457,"log2_fc":-0.2073521012491285,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R18","label":"R18","pathway":"Other","kind":"flux","median_a":14.796735694255116,"median_b":28.892860866003844,"ci_low_a":13.749850113429504,"ci_high_a":15.849088153674257,"ci_low_b":28.668764143348206,"ci_high_b":29.125578871372394,"reversed":false,"delta_median":14.102168635970365,"ci_low":13.019782750035818,"ci_high":15.169332047972071,"log2_fc":0.9637057983225025,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R19","label":"R19","pathway":"Other","kind":"flux","median_a":149.99999999999997,"median_b":150.30119811146506,"ci_low_a":149.99999999999991,"ci_high_a":150.00000000000003,"ci_low_b":141.5488112759001,"ci_high_b":158.1474605296695,"reversed":false,"delta_median":0.3011981114650979,"ci_low":-8.451188724099858,"ci_high":8.147460529669523,"log2_fc":0.00033068391432834277,"p_gt":0.5133333333333333,"p_dir":0.5133333333333333,"sig":false},{"id":"R20","label":"R20","pathway":"Other","kind":"flux","median_a":115.3152059075507,"median_b":114.22208016895712,"ci_low_a":114.67905230851612,"ci_high_a":115.95739815848651,"ci_low_b":114.03598068036042,"ci_high_b":114.40781600017024,"reversed":false,"delta_median":-1.09206122195355,"ci_low":-1.745049915583423,"ci_high":-0.4727015682319705,"log2_fc":-0.013899000349129689,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R21","label":"R21","pathway":"Other","kind":"flux","median_a":34.661325522871806,"median_b":35.76621925216695,"ci_low_a":34.008923091344236,"ci_high_a":35.193970392149296,"ci_low_b":35.57542855689507,"ci_high_b":35.957313380723264,"reversed":false,"delta_median":1.0936856476598003,"ci_low":0.5345673702194879,"ci_high":1.7953074656751455,"log2_fc":0.04618462464795969,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R22","label":"R22","pathway":"Other","kind":"flux","median_a":34.68931194280724,"median_b":35.78893855935464,"ci_low_a":34.11312194745122,"ci_high_a":35.342856475212,"ci_low_b":35.607662798246835,"ci_high_b":35.9650102504741,"reversed":false,"delta_median":1.0932360974714967,"ci_low":0.46097388012798646,"ci_high":1.6933973739770638,"log2_fc":0.044651185183757505,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R23","label":"R23","pathway":"Other","kind":"flux","median_a":0.20856100106463057,"median_b":0.12094520902560346,"ci_low_a":-0.0741601447276109,"ci_high_a":0.45414813168864254,"ci_low_b":-0.08760185675784653,"ci_high_b":0.34563904967700254,"reversed":false,"delta_median":-0.08776400905181848,"ci_low":-0.43637187195588045,"ci_high":0.2725907265233873,"log2_fc":-0.760799324678026,"p_gt":0.30333333333333334,"p_dir":0.6966666666666667,"sig":false},{"id":"R24","label":"R24","pathway":"Other","kind":"flux","median_a":34.857172259847616,"median_b":35.89980189109316,"ci_low_a":34.2247369019876,"ci_high_a":35.58002628036005,"ci_low_b":35.630501633076626,"ci_high_b":36.10558286649739,"reversed":false,"delta_median":1.039134288467256,"ci_low":0.26828482804879156,"ci_high":1.6905293753825754,"log2_fc":0.04183111281176392,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R25","label":"R25","pathway":"Other","kind":"flux","median_a":34.87677857885531,"median_b":35.88726621368337,"ci_low_a":34.24656891325055,"ci_high_a":35.53058444106631,"ci_low_b":35.657846512628836,"ci_high_b":36.10928561012448,"reversed":false,"delta_median":1.019130204422904,"ci_low":0.3847640891168247,"ci_high":1.7204587173090722,"log2_fc":0.041515088838724665,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R26","label":"R26","pathway":"Other","kind":"flux","median_a":2.6889681073826353,"median_b":11.202219015039478,"ci_low_a":2.2069058941017623,"ci_high_a":3.0984617943985566,"ci_low_b":10.914748928432566,"ci_high_b":11.485274002311199,"reversed":false,"delta_median":8.486302852397184,"ci_low":8.007602348203173,"ci_high":9.036949916193826,"log2_fc":2.0570698958530973,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R27","label":"R27","pathway":"Other","kind":"flux","median_a":37.592900163755274,"median_b":47.08960479296176,"ci_low_a":36.953237346067844,"ci_high_a":38.14449235085857,"ci_low_b":46.851547713410326,"ci_high_b":47.31143736096928,"reversed":false,"delta_median":9.497226725474526,"ci_low":8.88101316964558,"ci_high":10.204261007800344,"log2_fc":0.3252776670488524,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R28","label":"R28","pathway":"Other","kind":"flux","median_a":14.66810924503394,"median_b":10.728653728146504,"ci_low_a":13.846654391990288,"ci_high_a":15.467614631086786,"ci_low_b":10.550136810093596,"ci_high_b":10.913734727958014,"reversed":false,"delta_median":-3.937025718058899,"ci_low":-4.798622491169144,"ci_high":-3.080133871063676,"log2_fc":-0.4518886873742758,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R29","label":"R29","pathway":"Other","kind":"flux","median_a":52.236389982334956,"median_b":57.80727691732211,"ci_low_a":51.21555406623516,"ci_high_a":53.108243610595366,"ci_low_b":57.646978082034934,"ci_high_b":57.991441590413565,"reversed":false,"delta_median":5.565160969436377,"ci_low":4.712926906254037,"ci_high":6.6721040188736565,"log2_fc":0.14614177436519396,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R30","label":"R30","pathway":"Other","kind":"flux","median_a":1.4467376280410056,"median_b":0.04968844989294992,"ci_low_a":0.7967252556211891,"ci_high_a":2.114072697760084,"ci_low_b":-0.02150221065079895,"ci_high_b":0.1308378948004493,"reversed":false,"delta_median":-1.4101750591871542,"ci_low":-2.033170858579218,"ci_high":-0.7456014314719189,"log2_fc":-4.904179893224665,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R31","label":"R31","pathway":"Other","kind":"flux","median_a":3.8744234929801733,"median_b":2.183319262968436,"ci_low_a":3.630932435334734,"ci_high_a":4.157770580321021,"ci_low_b":2.1269927118920866,"ci_high_b":2.2416137950876185,"reversed":false,"delta_median":-1.6818810856870008,"ci_low":-1.9736778868070712,"ci_high":-1.4382331370725634,"log2_fc":-0.8270134283617584,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R32","label":"R32","pathway":"Other","kind":"flux","median_a":10.821101831729717,"median_b":8.55208490215616,"ci_low_a":10.1556098106599,"ci_high_a":11.482607844757462,"ci_low_b":8.394508470308192,"ci_high_b":8.696164016370073,"reversed":false,"delta_median":-2.2769352170175488,"ci_low":-2.980378742986121,"ci_high":-1.5715355179583583,"log2_fc":-0.34108253251589904,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R33","label":"R33","pathway":"Other","kind":"flux","median_a":53.73933005431067,"median_b":57.84940958913573,"ci_low_a":52.9392924082341,"ci_high_a":54.547829211111484,"ci_low_b":57.73016322560629,"ci_high_b":58.00067236799118,"reversed":false,"delta_median":4.115092046848716,"ci_low":3.366243014046348,"ci_high":4.948051608561074,"log2_fc":0.1064735148480715,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R34","label":"R34","pathway":"Other","kind":"flux","median_a":53.77990065430009,"median_b":57.85297267728903,"ci_low_a":52.89841075949694,"ci_high_a":54.575088103479686,"ci_low_b":57.7039637274573,"ci_high_b":58.00234807633376,"reversed":false,"delta_median":4.0647039832308,"ci_low":3.234312483969638,"ci_high":4.985656468101693,"log2_fc":0.10587483229365557,"p_gt":1.0,"p_dir":1.0,"sig":true},{"id":"R35","label":"R35","pathway":"Other","kind":"flux","median_a":50.132783759161356,"median_b":44.334078439383575,"ci_low_a":49.19786187603881,"ci_high_a":50.89740752794292,"ci_low_b":44.16326453675148,"ci_high_b":44.501526979472544,"reversed":false,"delta_median":-5.7873000977376385,"ci_low":-6.582636676441024,"ci_high":-4.919985186354922,"log2_fc":-0.17642499709475637,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R36","label":"R36","pathway":"Other","kind":"flux","median_a":3.8642246870682753,"median_b":2.184609385513103,"ci_low_a":3.5739266441230426,"ci_high_a":4.194166619934194,"ci_low_b":2.1286992066740495,"ci_high_b":2.2465943596859375,"reversed":false,"delta_median":-1.6773974262630953,"ci_low":-1.9986891826504922,"ci_high":-1.389428316773209,"log2_fc":-0.8240703640761208,"p_gt":0.0,"p_dir":1.0,"sig":true},{"id":"R37","label":"R37","pathway":"Other","kind":"flux","median_a":100.00000000000001,"median_b":99.7849925203641,"ci_low_a":99.99999999999999,"ci_high_a":100.00000000000004,"ci_low_b":94.0094415783546,"ci_high_b":107.26800234907402,"reversed":false,"delta_median":-0.21500747963592204,"ci_low":-5.9905584216454235,"ci_high":7.268002349074018,"log2_fc":0.0018357055325833652,"p_gt":0.48,"p_dir":0.52,"sig":false}]</script>
+<script>
+(function() {
+  window.fxTip = function(evt, htmlText) {
+    var el = document.getElementById('fx-tooltip');
+    if (!el) return;
+    el.innerHTML = htmlText;
+    el.style.display = 'block';
+    var pad = 14;
+    var x = evt.clientX + pad;
+    var y = evt.clientY + pad;
+    if (x + el.offsetWidth > window.innerWidth - 10) x = evt.clientX - el.offsetWidth - pad;
+    if (y + el.offsetHeight > window.innerHeight - 10) y = evt.clientY - el.offsetHeight - pad;
+    el.style.left = Math.max(8, x) + 'px';
+    el.style.top = Math.max(8, y) + 'px';
+  };
+  window.fxHideTip = function() {
+    var el = document.getElementById('fx-tooltip');
+    if (el) el.style.display = 'none';
+  };
+  window.fxEsc = function(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  };
+  window.fxFmt = function(v, digits) {
+    if (v == null || !isFinite(v)) return '—';
+    var d = digits == null ? 2 : digits;
+    var av = Math.abs(v);
+    if (av > 0 && av < 0.01) return v.toExponential(2);
+    return Number(v).toFixed(d);
+  };
+  window.fxDownloadSvg = function(svgId, filename) {
+    var svg = document.getElementById(svgId);
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    var src = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+    var blob = new Blob([src], {type: 'image/svg+xml;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename || (svgId + '.svg');
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+  };
+  window.fxDownloadJson = function(obj, filename) {
+    var blob = new Blob([JSON.stringify(obj, null, 2)], {type: 'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename || 'fluxxy_data.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+  };
+  window.fxBindTabs = function(selector, targetAttr, onSwitch) {
+    var btns = document.querySelectorAll(selector);
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var tgt = btn.getAttribute(targetAttr);
+        btns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+        if (onSwitch) onSwitch(tgt);
+      });
+    });
+  };
+})();
+
+
+    (function(){
+      var allRows = JSON.parse(document.getElementById('fx-data').textContent);
+      var maxR = 40;
+      var mode = 'dumbbell';
+      var pwOrder = ['Nutrient Uptake','Uptake','Glycolysis','Pentose Phosphate','PPP','Fermentation','Mito. Transport','TCA Fuel Entry','Anaplerosis','TCA Cycle','Lipogenesis','Redox','Biosynthesis','Overflow','Respiration','Central','Pools','Other'];
+      function pwRank(pw) {
+        var idx = pwOrder.indexOf(pw || 'Other');
+        return idx >= 0 ? idx : 99;
+      }
+      function filtered() {
+        var sigOnly = document.getElementById('diff-sig-only').checked;
+        var kind = document.getElementById('diff-kind').value;
+        return allRows.filter(function(r){
+          if (sigOnly && !r.sig) return false;
+          if (kind !== 'all' && r.kind !== kind) return false;
+          return true;
+        });
+      }
+      function render() {
+        var rows = filtered();
+        var el = document.getElementById('diff-chart');
+        if (!rows.length) { el.innerHTML = '<div style="padding:24px;color:#57534e">No entries match the current filter.</div>'; return; }
+        if (mode === 'dumbbell') {
+          var dRows = rows.filter(function(r){ return r.median_a != null && r.median_b != null; });
+          if (!dRows.length) { el.innerHTML = '<div style="padding:24px;color:#57534e">Per-condition medians unavailable; switch to Forest or Effect vs. Certainty.</div>'; return; }
+          dRows.sort(function(a,b){
+            var ra = pwRank(a.pathway), rb = pwRank(b.pathway);
+            if (ra !== rb) return ra - rb;
+            return Math.abs(b.delta_median) - Math.abs(a.delta_median);
+          });
+          dRows = dRows.slice(0, maxR);
+          var lo = 0, hi = 0;
+          dRows.forEach(function(r){
+            lo = Math.min(lo, r.median_a, r.median_b, r.ci_low_a != null ? r.ci_low_a : r.median_a, r.ci_low_b != null ? r.ci_low_b : r.median_b);
+            hi = Math.max(hi, r.median_a, r.median_b, r.ci_high_a != null ? r.ci_high_a : r.median_a, r.ci_high_b != null ? r.ci_high_b : r.median_b);
+          });
+          var span = (hi - lo) || 1; lo -= span * 0.06; hi += span * 0.06;
+          var w = 840, pl = 205, pr = 135, pt = 22, pb = 38, rh = 25, gh = 22;
+          var items = [], lastPw = null, yCur = pt;
+          dRows.forEach(function(r){
+            var pw = r.pathway || 'Central';
+            if (pw !== lastPw) { items.push({kind:'grp', label:pw, y:yCur}); yCur += gh; lastPw = pw; }
+            items.push({kind:'row', r:r, y:yCur}); yCur += rh;
+          });
+          var h = yCur + pb;
+          var sx = function(v){ return pl + (v - lo) / (hi - lo) * (w - pl - pr); };
+          var p = ['<svg id="diff-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+          if (lo < 0) {
+            var xZero = sx(0);
+            p.push('<rect x="'+pl+'" y="'+pt+'" width="'+Math.max(0, xZero-pl).toFixed(1)+'" height="'+(h-pt-pb)+'" fill="#f3f1eb"/>');
+          }
+          p.push('<line x1="'+sx(0).toFixed(1)+'" y1="'+pt+'" x2="'+sx(0).toFixed(1)+'" y2="'+(h-pb)+'" stroke="#8c877e" stroke-dasharray="4,3"/>');
+          items.forEach(function(it){
+            if (it.kind === 'grp') {
+              if (it.y > pt) p.push('<line x1="10" y1="'+(it.y+2)+'" x2="'+(w-10)+'" y2="'+(it.y+2)+'" stroke="#efede8"/>');
+              p.push('<text x="10" y="'+(it.y+16)+'" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#8c877e">'+fxEsc(it.label.toUpperCase())+'</text>');
+            } else {
+              var r = it.r, cy = it.y + rh * 0.5;
+              var col = !r.sig ? '#8C877E' : (r.delta_median >= 0 ? '#2E6F68' : '#B9382C');
+              var xa = sx(r.median_a), xb = sx(r.median_b);
+              var tip = '<b>'+fxEsc(r.label)+'</b> ('+fxEsc(r.id)+')<br>A549 1% FBS: '+fxFmt(r.median_a,2)+'<br>A549 20% FBS: '+fxFmt(r.median_b,2)+'<br>&Delta; = '+(r.delta_median>=0?'+':'')+fxFmt(r.delta_median,2)+' (P='+(r.p_gt*100).toFixed(0)+'%)';
+              p.push('<text x="'+(pl-10)+'" y="'+(cy+3.5).toFixed(1)+'" text-anchor="end" font-size="11.2" fill="#141413">'+fxEsc(r.label)+'</text>');
+              if (r.ci_low_b != null && r.ci_high_b != null) {
+                p.push('<line x1="'+sx(r.ci_low_b).toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+sx(r.ci_high_b).toFixed(1)+'" y2="'+cy.toFixed(1)+'" stroke="'+col+'" stroke-width="1.5" stroke-opacity="0.32"/>');
+              }
+              p.push('<line x1="'+xa.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+xb.toFixed(1)+'" y2="'+cy.toFixed(1)+'" stroke="'+col+'" stroke-width="2.4" stroke-opacity="0.72"/>');
+              p.push('<circle cx="'+xa.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="4" fill="#fff" stroke="#57534e" stroke-width="1.5" style="cursor:pointer" onmousemove="fxTip(event,\''+tip.replace(/'/g,"\\'")+'\')" onmouseout="fxHideTip()"/>');
+              p.push('<circle cx="'+xb.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="4.5" fill="'+col+'" stroke="#fff" stroke-width="1" style="cursor:pointer" onmousemove="fxTip(event,\''+tip.replace(/'/g,"\\'")+'\')" onmouseout="fxHideTip()"/>');
+              var revTag = r.reversed ? ' ⇄' : '';
+              p.push('<text x="'+(w-pr+10)+'" y="'+(cy+3.5).toFixed(1)+'" font-size="10" font-family="SF Mono,Consolas,monospace" fill="'+col+'">'+fxFmt(r.median_a,1)+'→'+fxFmt(r.median_b,1)+revTag+'</text>');
+            }
+          });
+          p.push('<text x="'+((pl+w-pr)/2)+'" y="'+(h-12)+'" text-anchor="middle" font-size="11" fill="#57534e">Net Flux (○ A549 1% FBS &rarr; ● A549 20% FBS &middot; shaded &lt; 0 = reversed direction)</text></svg>');
+          el.innerHTML = p.join('');
+        } else if (mode === 'forest') {
+          rows.sort(function(a,b){ return Math.abs(b.delta_median) - Math.abs(a.delta_median); });
+          rows = rows.slice(0, maxR);
+          var w = 800, rh = 26, pl = 185, pr = 105, pt = 20, pb = 34, h = pt + pb + rows.length * rh;
+          var lo = 0, hi = 0;
+          rows.forEach(function(r){ lo = Math.min(lo, r.ci_low); hi = Math.max(hi, r.ci_high); });
+          if (hi <= lo) hi = lo + 1;
+          var sx = function(v){ return pl + (v - lo)/(hi - lo)*(w - pl - pr); };
+          var p = ['<svg id="diff-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+          p.push('<line x1="'+sx(0).toFixed(1)+'" y1="'+pt+'" x2="'+sx(0).toFixed(1)+'" y2="'+(h-pb)+'" stroke="#c8c4bc" stroke-dasharray="4,4"/>');
+          rows.forEach(function(r, i){
+            var cy = pt + (i + 0.5) * rh;
+            var col = !r.sig ? '#8C877E' : (r.delta_median >= 0 ? '#2E6F68' : '#B9382C');
+            var tip = fxEsc(r.label) + ' ('+fxEsc(r.id)+')<br>&Delta; = '+fxFmt(r.delta_median,3)+' ['+fxFmt(r.ci_low,3)+', '+fxFmt(r.ci_high,3)+']<br>P(B&gt;A) = '+(r.p_gt*100).toFixed(1)+'%';
+            p.push('<text x="'+(pl-10)+'" y="'+(cy+4).toFixed(1)+'" text-anchor="end" font-size="11.5" fill="#141413">'+fxEsc(r.label)+'</text>');
+            p.push('<line x1="'+sx(r.ci_low).toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+sx(r.ci_high).toFixed(1)+'" y2="'+cy.toFixed(1)+'" stroke="'+col+'" stroke-width="2.5" stroke-opacity="0.48"/>');
+            p.push('<circle cx="'+sx(r.delta_median).toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="4.5" fill="'+col+'" style="cursor:pointer" onmousemove="fxTip(event,\''+tip.replace(/'/g,"\\'")+'\')" onmouseout="fxHideTip()"/>');
+            p.push('<text x="'+(w-pr+10)+'" y="'+(cy+4).toFixed(1)+'" font-size="10.5" fill="'+col+'">P='+(r.p_gt*100).toFixed(0)+'%</text>');
+          });
+          p.push('<text x="'+((pl+w-pr)/2)+'" y="'+(h-10)+'" text-anchor="middle" font-size="11" fill="#57534e">Signed Difference &Delta; = B &minus; A (Median &amp; 95% CI)</text></svg>');
+          el.innerHTML = p.join('');
+        } else {
+          var w = 780, h = 380, pl = 56, pr = 30, pt = 24, pb = 42;
+          var xvals = rows.map(function(r){ return r.delta_median; });
+          var xmax = Math.max(1.0, Math.max.apply(null, xvals.map(Math.abs)) * 1.15);
+          var sx = function(v){ return pl + (v + xmax)/(2*xmax)*(w - pl - pr); };
+          var sy = function(p){ return h - pb - ((Math.max(0.5, Math.min(1.0, p)) - 0.5)/0.5)*(h - pt - pb); };
+          var p = ['<svg id="diff-svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'];
+          p.push('<rect x="'+pl+'" y="'+pt+'" width="'+(w-pl-pr)+'" height="'+(h-pt-pb)+'" fill="#fafaf7" stroke="#e4e2dc"/>');
+          p.push('<line x1="'+sx(0).toFixed(1)+'" y1="'+pt+'" x2="'+sx(0).toFixed(1)+'" y2="'+(h-pb)+'" stroke="#c8c4bc" stroke-dasharray="4,4"/>');
+          p.push('<line x1="'+pl+'" y1="'+sy(0.95).toFixed(1)+'" x2="'+(w-pr)+'" y2="'+sy(0.95).toFixed(1)+'" stroke="#9a6b2f" stroke-dasharray="4,4"/>');
+          p.push('<text x="'+(w-pr-6)+'" y="'+(sy(0.95)-5).toFixed(1)+'" text-anchor="end" font-size="10" fill="#9a6b2f">95% directional certainty</text>');
+          rows.forEach(function(r){
+            var col = !r.sig ? '#8C877E' : (r.delta_median >= 0 ? '#2E6F68' : '#B9382C');
+            var cx = sx(r.delta_median), cy = sy(r.p_dir);
+            var tip = fxEsc(r.label)+'<br>&Delta; = '+fxFmt(r.delta_median,3)+'<br>Certainty = '+(r.p_dir*100).toFixed(1)+'%';
+            p.push('<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(r.sig?5.5:4)+'" fill="'+col+'" fill-opacity="0.82" style="cursor:pointer" onmousemove="fxTip(event,\''+tip.replace(/'/g,"\\'")+'\')" onmouseout="fxHideTip()"/>');
+            if (r.sig) p.push('<text x="'+(cx+7).toFixed(1)+'" y="'+(cy+3).toFixed(1)+'" font-size="10" fill="#141413">'+fxEsc(r.id)+'</text>');
+          });
+          p.push('<text x="'+((pl+w-pr)/2)+'" y="'+(h-10)+'" text-anchor="middle" font-size="11" fill="#57534e">Signed Shift &Delta; = B &minus; A</text>');
+          p.push('<text x="16" y="'+((pt+h-pb)/2)+'" text-anchor="middle" font-size="11" fill="#57534e" transform="rotate(-90 16 '+((pt+h-pb)/2)+')">Posterior Certainty max(P, 1&minus;P)</text></svg>');
+          el.innerHTML = p.join('');
+        }
+      }
+      fxBindTabs('.diff-mode', 'data-mode', function(m){ mode = m; render(); });
+      document.getElementById('diff-sig-only').addEventListener('change', render);
+      document.getElementById('diff-kind').addEventListener('change', render);
+      render();
+    })();
+    </script>
+</body>
+</html>

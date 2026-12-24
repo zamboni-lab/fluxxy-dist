@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fluxml xmlns="http://www.13cflux.net/fluxml">
+  <info>
+    <name>renal_spatial_mfa</name>
+    <comment>Custom network renal_spatial_mfa</comment>
+  </info>
+  <reactionnetwork>
+    <metabolitepools>
+      <pool id="Glc_ext" atoms="6"/>
+      <pool id="Lac_ext" atoms="3"/>
+      <pool id="Ac_ext" atoms="2"/>
+      <pool id="BHB_ext" atoms="4"/>
+      <pool id="Ole_ext" atoms="2"/>
+      <pool id="Gln_ext" atoms="5"/>
+      <pool id="Pyr_c" atoms="3"/>
+      <pool id="AcCoA_m" atoms="2"/>
+      <pool id="OAC_m" atoms="4"/>
+      <pool id="Cit_m" atoms="6"/>
+      <pool id="AKG_m" atoms="5"/>
+      <pool id="Mal_m" atoms="4" symmetric="true"/>
+      <pool id="CO2_m" atoms="1"/>
+    </metabolitepools>
+    <reaction id="EX_glc" bidirectional="false">
+      <reduct id="Glc_ext" cfg="C#a C#b C#c C#d C#e C#f"/>
+      <rproduct id="Pyr_c" cfg="C#c C#b C#a"/>
+      <rproduct id="Pyr_c" cfg="C#d C#e C#f"/>
+    </reaction>
+    <reaction id="EX_lac" bidirectional="false">
+      <reduct id="Lac_ext" cfg="C#a C#b C#c"/>
+      <rproduct id="Pyr_c" cfg="C#a C#b C#c"/>
+    </reaction>
+    <reaction id="EX_lac_out" bidirectional="false">
+      <reduct id="Pyr_c" cfg="C#a C#b C#c"/>
+    </reaction>
+    <reaction id="PDH" bidirectional="false">
+      <reduct id="Pyr_c" cfg="C#a C#b C#c"/>
+      <rproduct id="AcCoA_m" cfg="C#b C#c"/>
+      <rproduct id="CO2_m" cfg="C#a"/>
+    </reaction>
+    <reaction id="PC" bidirectional="false">
+      <reduct id="Pyr_c" cfg="C#a C#b C#c"/>
+      <reduct id="CO2_m" cfg="C#d"/>
+      <rproduct id="OAC_m" cfg="C#a C#b C#c C#d"/>
+    </reaction>
+    <reaction id="EX_ac" bidirectional="false">
+      <reduct id="Ac_ext" cfg="C#a C#b"/>
+      <rproduct id="AcCoA_m" cfg="C#a C#b"/>
+    </reaction>
+    <reaction id="EX_bhb" bidirectional="false">
+      <reduct id="BHB_ext" cfg="C#a C#b C#c C#d"/>
+      <rproduct id="AcCoA_m" cfg="C#a C#b"/>
+      <rproduct id="AcCoA_m" cfg="C#c C#d"/>
+    </reaction>
+    <reaction id="EX_ole" bidirectional="false">
+      <reduct id="Ole_ext" cfg="C#a C#b"/>
+      <rproduct id="AcCoA_m" cfg="C#a C#b"/>
+    </reaction>
+    <reaction id="EX_gln" bidirectional="false">
+      <reduct id="Gln_ext" cfg="C#a C#b C#c C#d C#e"/>
+      <rproduct id="AKG_m" cfg="C#a C#b C#c C#d C#e"/>
+    </reaction>
+    <reaction id="CS" bidirectional="false">
+      <reduct id="OAC_m" cfg="C#a C#b C#c C#d"/>
+      <reduct id="AcCoA_m" cfg="C#e C#f"/>
+      <rproduct id="Cit_m" cfg="C#d C#c C#b C#a C#e C#f"/>
+    </reaction>
+    <reaction id="IDH" bidirectional="false">
+      <reduct id="Cit_m" cfg="C#a C#b C#c C#d C#e C#f"/>
+      <rproduct id="AKG_m" cfg="C#a C#b C#c C#d C#e"/>
+      <rproduct id="CO2_m" cfg="C#f"/>
+    </reaction>
+    <reaction id="OGDH" bidirectional="false">
+      <reduct id="AKG_m" cfg="C#a C#b C#c C#d C#e"/>
+      <rproduct id="Mal_m" cfg="C#b C#c C#d C#e"/>
+      <rproduct id="CO2_m" cfg="C#a"/>
+    </reaction>
+    <reaction id="MDH" bidirectional="false">
+      <reduct id="Mal_m" cfg="C#a C#b C#c C#d"/>
+      <rproduct id="OAC_m" cfg="C#a C#b C#c C#d"/>
+    </reaction>
+    <reaction id="PEPCK" bidirectional="false">
+      <reduct id="OAC_m" cfg="C#a C#b C#c C#d"/>
+      <rproduct id="Pyr_c" cfg="C#a C#b C#c"/>
+      <rproduct id="CO2_m" cfg="C#d"/>
+    </reaction>
+    <reaction id="EX_co2" bidirectional="false">
+      <reduct id="CO2_m" cfg="C#a"/>
+    </reaction>
+  </reactionnetwork>
+  <constraints>
+    <net>
+      <textual>EX_glc &gt;= 0;
+        EX_glc &lt;= 12;
+        EX_lac &gt;= 0;
+        EX_lac &lt;= 18;
+        EX_lac_out &gt;= 0;
+        EX_lac_out &lt;= 25;
+        PDH &gt;= 0;
+        PDH &lt;= 18;
+        PC &gt;= 0;
+        PC &lt;= 8;
+        EX_ac &gt;= 0;
+        EX_ac &lt;= 10;
+        EX_bhb &gt;= 0;
+        EX_bhb &lt;= 12;
+        EX_ole &gt;= 0;
+        EX_ole &lt;= 15;
+        EX_gln &gt;= 0;
+        EX_gln &lt;= 10;
+        CS &gt;= 0;
+        CS &lt;= 30;
+        IDH &gt;= 0;
+        IDH &lt;= 30;
+        OGDH &gt;= 0;
+        OGDH &lt;= 35;
+        MDH &gt;= 0;
+        MDH &lt;= 35;
+        PEPCK &gt;= 0;
+        PEPCK &lt;= 18;
+        EX_co2 &gt;= 0;
+        EX_co2 &lt;= 80;</textual>
+    </net>
+  </constraints>
+  <configuration name="Glc" stationary="true">
+    <input pool="Ac_ext" type="isotopomer">
+      <label cfg="00" purity="1">1</label>
+    </input>
+    <input pool="BHB_ext" type="isotopomer">
+      <label cfg="0000" purity="1">1</label>
+    </input>
+    <input pool="Glc_ext" type="isotopomer">
+      <label cfg="000000" purity="1">0.55</label>
+      <label cfg="111111" purity="1">0.45</label>
+    </input>
+    <input pool="Gln_ext" type="isotopomer">
+      <label cfg="00000" purity="1">1</label>
+    </input>
+    <input pool="Lac_ext" type="isotopomer">
+      <label cfg="000" purity="1">1</label>
+    </input>
+    <input pool="Ole_ext" type="isotopomer">
+      <label cfg="00" purity="1">1</label>
+    </input>
+    <measurement>
+      <model>
+        <msgroup id="Mal_mdv">
+          <textual>Mal_m[1-4]#M0,1,2,3,4</textual>
+        </msgroup>
+        <fluxmeasurement>
+          <netflux id="fm_CS">
+            <textual>CS</textual>
+          </netflux>
+        </fluxmeasurement>
+      </model>
+      <data>
+        <datum id="Mal_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="4" stddev="0.015">0.000000</datum>
+        <datum id="fm_CS" stddev="1.2">12.000000</datum>
+      </data>
+    </measurement>
+  </configuration>
+  <configuration name="Lac" stationary="true">
+    <input pool="Ac_ext" type="isotopomer">
+      <label cfg="00" purity="1">1</label>
+    </input>
+    <input pool="BHB_ext" type="isotopomer">
+      <label cfg="0000" purity="1">1</label>
+    </input>
+    <input pool="Glc_ext" type="isotopomer">
+      <label cfg="000000" purity="1">1</label>
+    </input>
+    <input pool="Gln_ext" type="isotopomer">
+      <label cfg="00000" purity="1">1</label>
+    </input>
+    <input pool="Lac_ext" type="isotopomer">
+      <label cfg="000" purity="1">0.55</label>
+      <label cfg="111" purity="1">0.45</label>
+    </input>
+    <input pool="Ole_ext" type="isotopomer">
+      <label cfg="00" purity="1">1</label>
+    </input>
+    <measurement>
+      <model>
+        <msgroup id="Mal_mdv">
+          <textual>Mal_m[1-4]#M0,1,2,3,4</textual>
+        </msgroup>
+        <fluxmeasurement>
+          <netflux id="fm_CS">
+            <textual>CS</textual>
+          </netflux>
+        </fluxmeasurement>
+      </model>
+      <data>
+        <datum id="Mal_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="4" stddev="0.015">0.000000</datum>
+        <datum id="fm_CS" stddev="1.2">12.000000</datum>
+      </data>
+    </measurement>
+  </configuration>
+  <configuration name="Gln" stationary="true">
+    <input pool="Ac_ext" type="isotopomer">
+      <label cfg="00" purity="1">1</label>
+    </input>
+    <input pool="BHB_ext" type="isotopomer">
+      <label cfg="0000" purity="1">1</label>
+    </input>
+    <input pool="Glc_ext" type="isotopomer">
+      <label cfg="000000" purity="1">1</label>
+    </input>
+    <input pool="Gln_ext" type="isotopomer">
+      <label cfg="00000" purity="1">0.55</label>
+      <label cfg="11111" purity="1">0.45</label>
+    </input>
+    <input pool="Lac_ext" type="isotopomer">
+      <label cfg="000" purity="1">1</label>
+    </input>
+    <input pool="Ole_ext" type="isotopomer">
+      <label cfg="00" purity="1">1</label>
+    </input>
+    <measurement>
+      <model>
+        <msgroup id="Mal_mdv">
+          <textual>Mal_m[1-4]#M0,1,2,3,4</textual>
+        </msgroup>
+        <fluxmeasurement>
+          <netflux id="fm_CS">
+            <textual>CS</textual>
+          </netflux>
+        </fluxmeasurement>
+      </model>
+      <data>
+        <datum id="Mal_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="4" stddev="0.015">0.000000</datum>
+        <datum id="fm_CS" stddev="1.2">12.000000</datum>
+      </data>
+    </measurement>
+  </configuration>
+  <configuration name="Ac" stationary="true">
+    <input pool="Ac_ext" type="isotopomer">
+      <label cfg="00" purity="1">0.55</label>
+      <label cfg="11" purity="1">0.45</label>
+    </input>
+    <input pool="BHB_ext" type="isotopomer">
+      <label cfg="0000" purity="1">1</label>
+    </input>
+    <input pool="Glc_ext" type="isotopomer">
+      <label cfg="000000" purity="1">1</label>
+    </input>
+    <input pool="Gln_ext" type="isotopomer">
+      <label cfg="00000" purity="1">1</label>
+    </input>
+    <input pool="Lac_ext" type="isotopomer">
+      <label cfg="000" purity="1">1</label>
+    </input>
+    <input pool="Ole_ext" type="isotopomer">
+      <label cfg="00" purity="1">1</label>
+    </input>
+    <measurement>
+      <model>
+        <msgroup id="Mal_mdv">
+          <textual>Mal_m[1-4]#M0,1,2,3,4</textual>
+        </msgroup>
+        <fluxmeasurement>
+          <netflux id="fm_CS">
+            <textual>CS</textual>
+          </netflux>
+        </fluxmeasurement>
+      </model>
+      <data>
+        <datum id="Mal_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="4" stddev="0.015">0.000000</datum>
+        <datum id="fm_CS" stddev="1.2">12.000000</datum>
+      </data>
+    </measurement>
+  </configuration>
+  <configuration name="BHB" stationary="true">
+    <input pool="Ac_ext" type="isotopomer">
+      <label cfg="00" purity="1">1</label>
+    </input>
+    <input pool="BHB_ext" type="isotopomer">
+      <label cfg="0000" purity="1">0.55</label>
+      <label cfg="1111" purity="1">0.45</label>
+    </input>
+    <input pool="Glc_ext" type="isotopomer">
+      <label cfg="000000" purity="1">1</label>
+    </input>
+    <input pool="Gln_ext" type="isotopomer">
+      <label cfg="00000" purity="1">1</label>
+    </input>
+    <input pool="Lac_ext" type="isotopomer">
+      <label cfg="000" purity="1">1</label>
+    </input>
+    <input pool="Ole_ext" type="isotopomer">
+      <label cfg="00" purity="1">1</label>
+    </input>
+    <measurement>
+      <model>
+        <msgroup id="Mal_mdv">
+          <textual>Mal_m[1-4]#M0,1,2,3,4</textual>
+        </msgroup>
+        <fluxmeasurement>
+          <netflux id="fm_CS">
+            <textual>CS</textual>
+          </netflux>
+        </fluxmeasurement>
+      </model>
+      <data>
+        <datum id="Mal_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="4" stddev="0.015">0.000000</datum>
+        <datum id="fm_CS" stddev="1.2">12.000000</datum>
+      </data>
+    </measurement>
+  </configuration>
+  <configuration name="Ole" stationary="true">
+    <input pool="Ac_ext" type="isotopomer">
+      <label cfg="00" purity="1">1</label>
+    </input>
+    <input pool="BHB_ext" type="isotopomer">
+      <label cfg="0000" purity="1">1</label>
+    </input>
+    <input pool="Glc_ext" type="isotopomer">
+      <label cfg="000000" purity="1">1</label>
+    </input>
+    <input pool="Gln_ext" type="isotopomer">
+      <label cfg="00000" purity="1">1</label>
+    </input>
+    <input pool="Lac_ext" type="isotopomer">
+      <label cfg="000" purity="1">1</label>
+    </input>
+    <input pool="Ole_ext" type="isotopomer">
+      <label cfg="00" purity="1">0.55</label>
+      <label cfg="11" purity="1">0.45</label>
+    </input>
+    <measurement>
+      <model>
+        <msgroup id="Mal_mdv">
+          <textual>Mal_m[1-4]#M0,1,2,3,4</textual>
+        </msgroup>
+        <fluxmeasurement>
+          <netflux id="fm_CS">
+            <textual>CS</textual>
+          </netflux>
+        </fluxmeasurement>
+      </model>
+      <data>
+        <datum id="Mal_mdv" weight="0" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="1" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="2" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="3" stddev="0.015">0.000000</datum>
+        <datum id="Mal_mdv" weight="4" stddev="0.015">0.000000</datum>
+        <datum id="fm_CS" stddev="1.2">12.000000</datum>
+      </data>
+    </measurement>
+  </configuration>
+</fluxml>
